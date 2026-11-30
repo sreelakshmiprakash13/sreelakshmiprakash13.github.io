@@ -4,425 +4,335 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Property case cross-check, a concept</title>
+<title>Property file cross-check, a concept</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EEF2F1;
-  --sheet:#FFFFFF;
-  --ink:#172A3A;
-  --ink-2:#4A5B68;
-  --rule:#CBD5D8;
-  --blue:#2B5F8A;
-  --blue-wash:#E3ECF3;
-  --agree:#2E7D5B;
-  --agree-wash:#E2F0E8;
-  --review:#B7791F;
-  --review-wash:#F7EDD9;
-  --conflict:#A23B3B;
-  --conflict-wash:#F6E3E1;
-  --radius-s:4px;
-  --radius-m:8px;
+  --paper:#E9EFF1;
+  --sheet:#FBFCFC;
+  --ink:#1C2630;
+  --ink-2:#4F5E6A;
+  --line:#C9D4D9;
+  --plan:#1F4E79;
+  --plan-wash:#DCE7EF;
+  --agree:#2F7A4D;
+  --red:#B3261E;
+  --amber:#9A6200;
+  --marker:#FFE98A;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{
-  background:var(--paper);color:var(--ink);
-  font-family:"Public Sans",system-ui,sans-serif;font-size:15px;line-height:1.5;
-  font-variant-numeric:tabular-nums;
-}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--plan);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Shell */
-.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-.rail{background:var(--ink);color:#E8EEF1;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
-.desk{font-weight:700;font-size:15px;padding:0 10px 18px;line-height:1.3}
-.desk small{display:block;font-weight:400;color:#A9B8C2;font-size:12.5px;margin-top:2px}
-.rail button{background:none;border:0;text-align:left;padding:9px 10px;border-radius:var(--radius-s);cursor:pointer;color:#C9D6DD;font-weight:500}
-.rail button[aria-current="page"]{background:#24405A;color:#fff}
-.rail button:hover{color:#fff}
-.rail .count{float:right;font-weight:600;color:#fff}
-.rail-foot{margin-top:auto;font-size:12px;color:#8FA2AF;padding:10px}
-main{padding:28px 36px 40px;max-width:1180px;width:100%}
+/* Top bar: a plan-sheet title strip */
+.top{display:flex;align-items:stretch;gap:0;background:var(--sheet);border-bottom:2px solid var(--ink)}
+.brand{padding:12px 22px;border-right:1px solid var(--line);line-height:1.25}
+.brand b{display:block;font-size:15px}
+.brand span{font-size:12.5px;color:var(--ink-2)}
+.tabs{display:flex}
+.tabs button{background:none;border:0;border-right:1px solid var(--line);padding:0 22px;cursor:pointer;font-weight:600;color:var(--ink-2)}
+.tabs button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -4px 0 var(--plan)}
+main{max-width:1240px;margin:0 auto;padding:26px 28px 40px}
 .screen[hidden]{display:none}
-h1{font-size:22px;line-height:1.25;margin:0 0 4px;font-weight:700}
-.lede{color:var(--ink-2);margin:0 0 22px;max-width:68ch}
+h1{font-size:24px;line-height:1.2;margin:0 0 6px}
+.lede{color:var(--ink-2);margin:0 0 20px;max-width:70ch}
 
-/* Status marks: a stamp-like tag, not a pill */
-.route{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:2px 8px 2px 6px;border-left:3px solid currentColor;background:var(--sheet)}
-.route.pass{color:var(--agree);background:var(--agree-wash)}
-.route.lawyer,.route.valuer{color:var(--review);background:var(--review-wash)}
-.route.credit{color:var(--conflict);background:var(--conflict-wash)}
+/* Stamps: the routing decision, inked like a file stamp */
+.stamp{display:inline-block;border:3px double currentColor;padding:6px 12px 5px;transform:rotate(-4deg);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;line-height:1.15;background:rgba(255,255,255,.55)}
+.stamp small{display:block;font-size:11px;letter-spacing:.03em;font-weight:600;text-transform:none;margin-top:2px}
+.stamp.pass{color:var(--agree)}
+.stamp.lawyer,.stamp.valuer{color:var(--red)}
+.stamp.credit{color:var(--plan)}
+.stamp.mini{font-size:11.5px;padding:2px 7px;border-width:2px;border-style:solid;transform:rotate(-3deg);white-space:nowrap}
 
-/* Queue */
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.filters button{border:1px solid var(--rule);background:var(--sheet);padding:5px 12px;border-radius:var(--radius-s);cursor:pointer;font-size:13.5px}
-.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-table.queue{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--rule)}
-.queue th{text-align:left;font-size:12.5px;font-weight:600;color:var(--ink-2);padding:10px 14px;border-bottom:1px solid var(--rule);background:#F7F9F9}
-.queue td{padding:12px 14px;border-bottom:1px solid #E4EAEC;vertical-align:top}
-.queue tr.row{cursor:pointer}
-.queue tr.row:hover td{background:#F4F8FA}
-.queue .addr{font-weight:600}
-.queue .sub{color:var(--ink-2);font-size:13px}
-.queue .why{font-size:13.5px;color:var(--ink-2);max-width:40ch}
+/* Register */
+.filters{display:flex;gap:0;margin-bottom:12px;border:1px solid var(--line);width:max-content;max-width:100%;flex-wrap:wrap;background:var(--sheet)}
+.filters button{border:0;border-right:1px solid var(--line);background:none;padding:7px 14px;cursor:pointer;font-size:14px}
+.filters button:last-child{border-right:0}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+table.register{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--ink)}
+.register th{font-size:12.5px;text-align:left;color:var(--ink-2);font-weight:600;padding:9px 14px;border-bottom:1px solid var(--ink)}
+.register td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.register td.no{font-family:"Courier Prime",monospace;color:var(--ink-2);width:56px}
+.register tr.row{cursor:pointer}
+.register tr.row:hover td{background:#F2F7F9}
+.register .addr{font-weight:600}
+.register .sub{font-size:13px;color:var(--ink-2)}
+.register .why{font-size:13.5px;color:var(--ink-2)}
 
-/* Case header */
-.back{background:none;border:0;padding:0;color:var(--blue);cursor:pointer;font-weight:600;margin-bottom:14px}
-.casehead{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px;flex-wrap:wrap}
-.casehead .address{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:28px;line-height:1.2;margin:2px 0 6px;max-width:30ch}
-.casehead .facts{display:flex;gap:22px;color:var(--ink-2);font-size:14px;flex-wrap:wrap}
-.casehead .facts b{color:var(--ink);font-weight:600}
-.caseid{font-size:13px;color:var(--ink-2)}
+/* File cover */
+.back{background:none;border:0;padding:0;color:var(--plan);font-weight:600;cursor:pointer;margin-bottom:12px}
+.cover{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--sheet);border:1px solid var(--ink);border-left:10px solid var(--plan);padding:16px 22px;margin-bottom:18px}
+.cover .fileno{font-family:"Courier Prime",monospace;font-size:13.5px;color:var(--ink-2)}
+.cover .address{font-size:26px;font-weight:700;line-height:1.15;margin:2px 0 6px}
+.cover .facts{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.cover .facts b{color:var(--ink);font-weight:600}
 
-.casegrid{display:flex;flex-direction:column;gap:22px}
+.casebody{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:start}
 
-/* The cross-check matrix */
-.matrix{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-m);padding:6px 0 10px}
-.mx-head,.mx-row{display:grid;grid-template-columns:130px repeat(5,minmax(0,1fr));column-gap:14px;padding:0 18px}
-.mx-head{font-size:12.5px;color:var(--ink-2);font-weight:600;padding-top:10px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-.mx-row{position:relative;padding-top:16px;padding-bottom:16px;border-bottom:1px solid #EDF1F2;align-items:center}
-.mx-row:last-child{border-bottom:0}
-.mx-label{font-weight:600;font-size:14px;line-height:1.3}
-.mx-label small{display:block;font-weight:400;color:var(--ink-2);font-size:12px}
-/* the thread runs behind the document cells */
-.mx-label,.cell,.thread{grid-row:1}
-.thread{align-self:center;height:2px;margin:0 12px;background:var(--agree);opacity:.6}
-.st-mismatch .thread,.st-format .thread{background:repeating-linear-gradient(90deg,var(--conflict) 0 10px,transparent 10px 16px)}
-.st-lowconf .thread,.st-band .thread{background:repeating-linear-gradient(90deg,var(--review) 0 10px,transparent 10px 16px);opacity:.8}
-.cell{position:relative;z-index:1;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-s);padding:6px 8px;font-size:13.5px;line-height:1.3;min-height:44px;transition:transform .25s ease, border-color .25s}
-.cell .v{font-weight:600;word-break:break-word}
-.cell .c{display:block;font-size:11.5px;color:var(--ink-2);margin-top:2px}
-.cell.empty{background:transparent;border:0;min-height:0}
-.cell.off{border-color:var(--conflict);border-width:2px;transform:translateY(-9px);box-shadow:0 6px 0 -3px var(--conflict-wash)}
-.cell.off .c{color:var(--conflict);font-weight:600}
-.cell.low{border-color:var(--review);border-width:2px}
-.cell.low .c{color:var(--review);font-weight:600}
-.mx-note{grid-column:2 / -1;grid-row:2;font-size:12.5px;color:var(--ink-2);margin-top:8px}
-.mx-row.st-mismatch .mx-note,.mx-row.st-format .mx-note{color:var(--conflict)}
-.mx-row.st-lowconf .mx-note,.mx-row.st-band .mx-note{color:var(--review)}
+/* Examiner's check sheet */
+.checks{background:var(--sheet);border:1px solid var(--line);position:sticky;top:14px}
+.checks h2{font-size:15px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line)}
+.checks ol{list-style:none;margin:0;padding:0}
+.checks li button{display:grid;grid-template-columns:28px 1fr;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #E3E9EC;padding:10px 16px;cursor:pointer}
+.checks li button[aria-pressed="true"]{background:#FFF8D6}
+.mark{font-family:"Courier Prime",monospace;font-weight:700;font-size:19px;line-height:1.1}
+.mark.ok{color:var(--agree)} .mark.bad{color:var(--red)} .mark.low{color:var(--amber)}
+.checks .f{font-weight:600;font-size:14px;display:block}
+.checks .n{font-size:12.5px;color:var(--ink-2);display:block;line-height:1.35}
+.checks .n.bad{color:var(--red)} .checks .n.low{color:var(--amber)}
+.decide{padding:14px 16px;border-top:2px solid var(--ink)}
+.decide .say{font-size:14px;margin:12px 0 10px}
+.btn{display:block;width:100%;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 12px;font-weight:600;cursor:pointer;margin-top:8px;text-align:center}
+.btn.quiet{background:var(--sheet);color:var(--ink)}
+.history{padding:10px 16px 14px;border-top:1px solid var(--line);font-size:13px}
+.history h3{font-size:12.5px;color:var(--ink-2);margin:0 0 4px;font-weight:600}
+.history ol{margin:0;padding-left:18px}
+.history time{font-family:"Courier Prime",monospace;color:var(--ink-2)}
 
-/* Verdict panel */
-.verdict{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 280px;overflow:hidden}
-.verdict .top{border-right:1px solid var(--rule)}
-.verdict .trail{grid-column:1 / -1}
-.verdict .top{padding:16px 18px}
-.verdict .top.pass{background:var(--agree-wash)}
-.verdict .top.lawyer,.verdict .top.valuer{background:var(--review-wash)}
-.verdict .top.credit{background:var(--conflict-wash)}
-.verdict h2{font-size:17px;margin:0 0 4px}
-.verdict p{margin:0;font-size:14px;color:var(--ink-2)}
-.reasons{list-style:none;margin:0;padding:6px 18px 4px}
-.reasons li{padding:10px 0;border-bottom:1px solid #EDF1F2;font-size:14px}
-.reasons li:last-child{border-bottom:0}
-.reasons .who{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
-.actions{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-left:1px solid #EDF1F2}
-.btn{border-radius:var(--radius-s);padding:9px 14px;font-weight:600;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff;text-align:center}
-.btn.quiet{background:var(--sheet);color:var(--ink);border-color:var(--rule)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.trail{border-top:1px solid var(--rule);padding:12px 18px 16px;font-size:13px}
-.trail h3{font-size:13px;margin:0 0 6px;color:var(--ink-2);font-weight:600}
-.trail ol{margin:0;padding-left:18px}
-.trail li{margin:3px 0}
-.trail time{color:var(--ink-2)}
-.confnote{margin-top:18px;background:var(--blue-wash);border-left:3px solid var(--blue);padding:12px 14px;font-size:14px;max-width:72ch}
+/* Document facsimiles */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.doc{background:var(--sheet);border:1px solid var(--line);box-shadow:3px 3px 0 #D3DDE1;position:relative}
+.doc header{display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+.doc header b{color:var(--ink);font-size:14px}
+.doc .body{font-family:"Courier Prime",monospace;font-size:13.5px;line-height:1.75;padding:12px 14px 14px;color:#2A3440}
+.doc.wide{grid-column:1 / -1}
+.doc table{border-collapse:collapse;width:100%;font-family:"Courier Prime",monospace;font-size:13px}
+.doc td,.doc th{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}
+.doc th{font-weight:700;background:#F1F5F6}
+.fv{border-bottom:2px solid var(--agree);padding:0 1px;cursor:pointer;transition:background .15s}
+.fv.bad{border-bottom:2px solid var(--red);color:var(--red);font-weight:700}
+.fv.low{border-bottom:2px dashed var(--amber)}
+.fv.sel{background:var(--marker)}
+.fv.fixed{border-bottom-style:double}
+.fv.n{white-space:nowrap}
+.margin{display:block;font-family:"Instrument Sans",sans-serif;font-size:12px;color:var(--red);margin-top:6px}
+.docs.focus .doc:not(.has-sel){opacity:.55}
 
-/* Query drawer */
-.scrim{position:fixed;inset:0;background:rgba(23,42,58,.35);display:none}
+.note{margin-top:16px;padding:12px 16px;background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--red);font-size:14px;max-width:76ch}
+
+/* Query slip */
+.scrim{position:fixed;inset:0;background:rgba(28,38,48,.4);display:none;z-index:4}
 .scrim.open{display:block}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--sheet);box-shadow:-2px 0 0 var(--rule);transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:5}
-.drawer.open{transform:none}
-.drawer header{padding:18px 20px;border-bottom:1px solid var(--rule)}
-.drawer header h2{margin:0;font-size:18px}
-.drawer .body{padding:16px 20px;overflow:auto;flex:1}
-.drawer label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 4px}
-.drawer .to{font-weight:600}
-.drawer textarea{width:100%;min-height:170px;border:1px solid var(--rule);border-radius:var(--radius-s);padding:10px;font-size:14px;line-height:1.5}
-.evid{border:1px solid var(--rule);border-radius:var(--radius-s);font-size:13.5px}
-.evid div{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-bottom:1px solid #EDF1F2}
-.evid div:last-child{border-bottom:0}
-.evid .bad{color:var(--conflict);font-weight:600}
-.drawer footer{padding:14px 20px;border-top:1px solid var(--rule);display:flex;gap:8px;justify-content:flex-end}
+.slip{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);opacity:0;pointer-events:none;width:min(520px,94vw);max-height:92vh;overflow:auto;background:var(--sheet);border:1px solid var(--ink);z-index:5;transition:opacity .2s,transform .2s}
+.slip.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.slip header{padding:14px 18px;border-bottom:2px dashed var(--ink)}
+.slip h2{margin:0;font-size:17px}
+.slip .body{padding:12px 18px}
+.slip label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:10px 0 4px}
+.slip .evid{font-family:"Courier Prime",monospace;font-size:13.5px;border:1px solid var(--line)}
+.slip .evid div{display:flex;justify-content:space-between;gap:10px;padding:5px 9px;border-bottom:1px solid #E3E9EC}
+.slip .evid div:last-child{border-bottom:0}
+.slip .evid .bad{color:var(--red);font-weight:700}
+.slip textarea{width:100%;min-height:130px;border:1px solid var(--line);padding:9px;font-size:14px;line-height:1.5}
+.slip footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
+.slip footer .btn{width:auto;margin:0}
 
-/* Rules */
-.rules{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
-.setting{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-m);padding:16px 18px;margin-bottom:12px}
-.setting h3{margin:0 0 2px;font-size:15px}
-.setting p{margin:0 0 10px;color:var(--ink-2);font-size:13.5px;max-width:62ch}
-.setting .ctl{display:flex;align-items:center;gap:14px}
-.setting input[type=range]{flex:1;accent-color:var(--blue)}
-.setting output{font-weight:700;min-width:58px;text-align:right}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--radius-s);overflow:hidden}
-.seg button{border:0;background:var(--sheet);padding:6px 12px;cursor:pointer;font-size:13.5px}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.order{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-m);padding:16px 18px;margin-top:18px}
-.order h3{margin:0 0 6px;font-size:15px}
-.order ol{margin:0;padding-left:20px;font-size:14px}
-.order li{margin:6px 0}
-.impact{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-m);position:sticky;top:20px}
-.impact .top{padding:16px 18px;border-bottom:1px solid var(--rule)}
-.impact h2{font-size:16px;margin:0 0 2px}
-.impact .top p{margin:0;color:var(--ink-2);font-size:13px}
-.bars{padding:14px 18px 6px}
-.bar{display:grid;grid-template-columns:110px 1fr 22px;gap:10px;align-items:center;margin-bottom:10px;font-size:13.5px}
-.bar .track{display:block;height:12px;background:#E4EAEC;border-radius:2px;overflow:hidden}
-.bar .fill{display:block;height:100%;transition:width .3s ease}
-.bar b{text-align:right}
-.changes{padding:4px 18px 16px;font-size:13px;color:var(--ink-2)}
+/* Pass policy */
+.policy{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.sheet{background:var(--sheet);border:1px solid var(--ink);padding:22px 26px}
+.sheet h2{font-size:18px;margin:0 0 2px}
+.sheet .meta{font-size:13px;color:var(--ink-2);margin:0 0 14px}
+.sheet ol{margin:0;padding-left:22px}
+.sheet li{margin:0 0 14px;line-height:1.7;max-width:62ch}
+.blank{width:4.2em;border:0;border-bottom:2px solid var(--plan);background:#F3F7FA;text-align:center;font-weight:700;color:var(--plan);padding:0 2px}
+.sheet select{border:0;border-bottom:2px solid var(--plan);background:#F3F7FA;font-weight:700;color:var(--plan)}
+.trays{background:var(--sheet);border:1px solid var(--line);position:sticky;top:14px}
+.trays h2{font-size:15px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tray{padding:10px 16px;border-bottom:1px solid #E3E9EC}
+.tray h3{font-size:13.5px;margin:0 0 6px;display:flex;justify-content:space-between}
+.tray .files{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}
+.tab{font-family:"Courier Prime",monospace;font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-top:3px solid var(--plan);background:#F7FAFB}
+.tab.moved{border-top-color:var(--red);background:#FCEDEA}
+.empty{font-size:12.5px;color:var(--ink-2)}
+.changes{padding:10px 16px 14px;font-size:13px;color:var(--ink-2)}
 .changes ul{margin:4px 0 0;padding-left:18px}
 
-footer.concept{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-2)}
+footer.concept{max-width:1240px;margin:0 auto;padding:14px 28px 30px;font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line)}
 
-/* Responsive */
 @media (max-width:1000px){
-  .casegrid,.rules{grid-template-columns:1fr}
-  .impact{position:static}
-  .verdict{grid-template-columns:1fr}
-  .verdict .top{border-right:0;border-bottom:1px solid var(--rule)}
-  .actions{border-left:0}
+  .casebody,.policy{grid-template-columns:1fr}
+  .checks,.trays{position:static}
 }
-@media (max-width:760px){
-  .shell{grid-template-columns:1fr}
-  .rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px;gap:2px}
-  .desk{padding:0 8px 0 0;flex-basis:100%;margin-bottom:6px}
-  .rail-foot{display:none}
-  .rail .count{float:none;margin-left:6px}
-  main{padding:20px 16px 32px}
-  .casehead .address{font-size:23px}
-  table.queue thead{display:none}
-  table.queue,.queue tbody,.queue tr,.queue td{display:block;width:100%}
-  .queue tr.row{border-bottom:1px solid var(--rule);padding:10px 0}
-  .queue td{border:0;padding:3px 14px}
-  .mx-head{display:none}
-  .mx-row{grid-template-columns:1fr 1fr;row-gap:8px;padding:14px}
-  .thread{display:none}
-  .mx-label{grid-row:auto}
-  .cell{grid-row:auto}
-  .mx-note{grid-row:auto}
-  .mx-label{grid-column:1 / -1}
-  .cell::before{content:attr(data-doc);display:block;font-size:11.5px;color:var(--ink-2);margin-bottom:2px}
-  .cell.off{transform:none}
-  .cell.empty{display:none}
-  .mx-note{grid-column:1 / -1;margin-top:2px}
+@media (max-width:700px){
+  .top{flex-wrap:wrap}
+  .brand{border-right:0;width:100%;border-bottom:1px solid var(--line);padding:10px 16px}
+  .tabs{width:100%}
+  .tabs button{flex:1;padding:10px 8px}
+  main{padding:18px 14px 30px}
+  .cover{grid-template-columns:1fr;border-left-width:6px;padding:14px 16px}
+  .cover .address{font-size:21px}
+  .docs{grid-template-columns:1fr}
+  table.register thead{display:none}
+  table.register,.register tbody,.register tr,.register td{display:block;width:100%}
+  .register tr.row{border-bottom:1px solid var(--line);padding:8px 0}
+  .register td{border:0;padding:3px 14px}
+  .register td.no{display:none}
+  .sheet{padding:16px}
 }
 </style>
 </head>
 <body>
-<div class="shell">
-  <nav class="rail" aria-label="Main">
-    <div class="desk">Property cases<small>Credit desk, sample lender</small></div>
-    <button type="button" data-go="queue" aria-current="page">Cases waiting <span class="count" id="navCount"></span></button>
-    <button type="button" data-go="rules">Check rules</button>
-    <div class="rail-foot">All names, addresses and figures here are fictional.</div>
+<div class="top">
+  <div class="brand"><b>Property files</b><span>Credit desk, sample lender</span></div>
+  <nav class="tabs" aria-label="Main">
+    <button type="button" data-go="register" aria-current="page">Inward register</button>
+    <button type="button" data-go="policy">Pass policy</button>
   </nav>
-
-  <main>
-    <!-- Queue -->
-    <section class="screen" id="queue">
-      <h1>Cases waiting for a decision</h1>
-      <p class="lede">Every case is checked across the sale deed, EC, legal opinion, valuer report and instant estimate. A case passes only when the documents agree. If they don't, it goes to the person who can fix it.</p>
-      <div class="filters" role="group" aria-label="Filter cases">
-        <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="pass" aria-pressed="false">Ready for you</button>
-        <button type="button" data-f="lawyer" aria-pressed="false">With lawyer</button>
-        <button type="button" data-f="valuer" aria-pressed="false">With valuer</button>
-        <button type="button" data-f="credit" aria-pressed="false">Needs your call</button>
-      </div>
-      <table class="queue">
-        <thead><tr><th>Property</th><th>Loan</th><th>Where it is</th><th>Why</th></tr></thead>
-        <tbody id="queueBody"></tbody>
-      </table>
-    </section>
-
-    <!-- Case -->
-    <section class="screen" id="case" hidden>
-      <button type="button" class="back" data-go="queue">Back to cases</button>
-      <div class="casehead">
-        <div>
-          <div class="caseid" id="cId"></div>
-          <div class="address" id="cAddr"></div>
-          <div class="facts" id="cFacts"></div>
-        </div>
-        <div id="cRoute"></div>
-      </div>
-      <div class="casegrid">
-        <aside class="verdict" aria-live="polite">
-          <div class="top" id="vTop"><h2 id="vTitle"></h2><p id="vSub"></p></div>
-          <ul class="reasons" id="vReasons"></ul>
-          <div class="actions" id="vActions"></div>
-          <div class="trail"><h3>Case history</h3><ol id="vTrail"></ol></div>
-        </aside>
-        <div>
-          <div class="matrix" role="table" aria-label="Cross-check of documents">
-            <div class="mx-head" role="row">
-              <span role="columnheader">Field</span>
-              <span role="columnheader">Sale deed</span>
-              <span role="columnheader">EC</span>
-              <span role="columnheader">Legal opinion</span>
-              <span role="columnheader">Valuer report</span>
-              <span role="columnheader">Instant estimate</span>
-            </div>
-            <div id="mxRows"></div>
-          </div>
-          <div class="confnote" id="confNote" hidden></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Rules -->
-    <section class="screen" id="rules" hidden>
-      <h1>Check rules for this lender</h1>
-      <p class="lede">Set how close the documents must be before a case passes on its own. Every change is logged. The panel on the right shows what the change would do to today's cases.</p>
-      <div class="rules">
-        <div>
-          <div class="setting">
-            <h3>Area difference allowed</h3>
-            <p>Site extent and built-up area can differ a little between the deed and the valuer's measurement. Above this, the case goes to the valuer (built-up) or the lawyer (site extent).</p>
-            <div class="ctl"><input type="range" id="rArea" min="0" max="20" step="1" aria-label="Area difference allowed, percent"><output id="oArea"></output></div>
-          </div>
-          <div class="setting">
-            <h3>Valuation band around the instant estimate</h3>
-            <p>If the valuer's market value is further than this from the instant estimate, the valuer is asked to explain.</p>
-            <div class="ctl"><input type="range" id="rBand" min="5" max="40" step="1" aria-label="Valuation band, percent"><output id="oBand"></output></div>
-          </div>
-          <div class="setting">
-            <h3>Owner name matching</h3>
-            <p>Deeds and ECs often write initials differently ("K. Lakshmamma", "Lakshmamma K"). Allowing initials treats these as the same person when the full names match.</p>
-            <div class="seg" role="group" aria-label="Owner name matching"><button type="button" data-name="initials" aria-pressed="true">Allow initials</button><button type="button" data-name="strict" aria-pressed="false">Exact only</button></div>
-          </div>
-          <div class="setting">
-            <h3>Reading confidence floor</h3>
-            <p>A value read below this level is sent for a look even when the documents agree. Confidence never lets a case skip a failed check: a confident read that disagrees with the other documents is still routed.</p>
-            <div class="ctl"><input type="range" id="rConf" min="0.80" max="0.99" step="0.01" aria-label="Reading confidence floor"><output id="oConf"></output></div>
-          </div>
-          <div class="order">
-            <h3>How a case is decided</h3>
-            <ol>
-              <li>Check each value's format (for example, a survey number looks like 112/3).</li>
-              <li>Compare the same field across every document that states it.</li>
-              <li>Send any field read below the confidence floor for a look.</li>
-              <li>Compare the valuer's value with the instant estimate.</li>
-              <li>Title fields go to the lawyer; physical fields and value go to the valuer. If both are needed, the case comes to the credit officer to decide.</li>
-              <li>No problems left: the case is ready for the credit officer, with every check shown.</li>
-            </ol>
-          </div>
-        </div>
-        <aside class="impact" aria-live="polite">
-          <div class="top"><h2>Today's cases with these rules</h2><p id="iSub"></p></div>
-          <div class="bars" id="iBars"></div>
-          <div class="changes" id="iChanges"></div>
-        </aside>
-      </div>
-    </section>
-
-    <footer class="concept">Concept by Sreelakshmi Prakash, not affiliated with Navanc. Sample data is fictional.</footer>
-  </main>
 </div>
 
-<!-- Query drawer -->
+<main>
+  <section class="screen" id="register">
+    <h1>Files waiting for a decision</h1>
+    <p class="lede">Each file is read across the sale deed, EC, legal opinion, valuer report and instant estimate. It reaches you only when they agree. When they don't, it goes to the person who can correct it, with the reason written on the file.</p>
+    <div class="filters" role="group" aria-label="Filter files">
+      <button type="button" data-f="all" aria-pressed="true">All files</button>
+      <button type="button" data-f="pass" aria-pressed="false">Cleared for you</button>
+      <button type="button" data-f="lawyer" aria-pressed="false">With lawyer</button>
+      <button type="button" data-f="valuer" aria-pressed="false">With valuer</button>
+      <button type="button" data-f="credit" aria-pressed="false">Your call</button>
+    </div>
+    <table class="register">
+      <thead><tr><th>No.</th><th>Property</th><th>Loan</th><th>Status</th><th>Reason on file</th></tr></thead>
+      <tbody id="regBody"></tbody>
+    </table>
+  </section>
+
+  <section class="screen" id="file" hidden>
+    <button type="button" class="back" data-go="register">Back to the register</button>
+    <div class="cover">
+      <div>
+        <div class="fileno" id="cNo"></div>
+        <div class="address" id="cAddr"></div>
+        <div class="facts" id="cFacts"></div>
+      </div>
+      <div id="cStamp"></div>
+    </div>
+    <div class="casebody">
+      <aside class="checks" aria-live="polite">
+        <h2>Check sheet</h2>
+        <ol id="checkList"></ol>
+        <div class="decide" id="decide"></div>
+        <div class="history"><h3>File history</h3><ol id="hist"></ol></div>
+      </aside>
+      <div>
+        <div class="docs" id="docs"></div>
+        <div class="note" id="note" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="policy" hidden>
+    <h1>When a file may pass on its own</h1>
+    <p class="lede">This lender's pass policy, written the way a credit policy is. Change a figure and the trays on the right show where today's files would go.</p>
+    <div class="policy">
+      <div class="sheet">
+        <h2>Auto-pass policy for property files</h2>
+        <p class="meta">Sample lender. Every change is kept in the policy log.</p>
+        <ol>
+          <li>A file passes to the credit desk on its own only when every field agrees across all documents that state it, and each value has the expected format (a survey number reads like 112/3).</li>
+          <li>Site extent and built-up area may differ by up to <input class="blank" id="pArea" type="number" min="0" max="20" step="1" aria-label="Area difference allowed, percent">% between the deed and the valuer's measurement.</li>
+          <li>The valuer's market value may sit up to <input class="blank" id="pBand" type="number" min="5" max="40" step="1" aria-label="Valuation band, percent">% from the instant estimate.</li>
+          <li>Owner names match when <select id="pName" aria-label="Owner name matching"><option value="initials">the full names agree, with initials written in any order</option><option value="strict">every word matches exactly</option></select>.</li>
+          <li>Any value read below <input class="blank" id="pConf" type="number" min="0.80" max="0.99" step="0.01" aria-label="Reading confidence floor"> confidence goes to a person even when the documents agree. Confidence never lets a file skip a failed check.</li>
+          <li>Title fields go to the lawyer; built-up area, boundaries and value go to the valuer. A file that needs both comes to the credit officer.</li>
+        </ol>
+      </div>
+      <aside class="trays" aria-live="polite">
+        <h2>Today's files under this policy</h2>
+        <div id="trayList"></div>
+        <div class="changes" id="changes"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="concept">Concept by Sreelakshmi Prakash, not affiliated with Navanc. All names, addresses and figures are fictional.</footer>
+
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-  <header><h2 id="dTitle">Ask the lawyer about one field</h2></header>
+<section class="slip" id="slip" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <header><h2 id="sTitle">Query slip</h2></header>
   <div class="body">
-    <label>To</label><div class="to" id="dTo"></div>
-    <label>What the documents say</label><div class="evid" id="dEvid"></div>
-    <label for="dMsg">Message</label><textarea id="dMsg"></textarea>
+    <label>To</label><div id="sTo"></div>
+    <label>What the documents say</label><div class="evid" id="sEvid"></div>
+    <label for="sMsg">Question</label><textarea id="sMsg"></textarea>
   </div>
-  <footer><button type="button" class="btn quiet" id="dCancel">Cancel</button><button type="button" class="btn" id="dSend">Send query</button></footer>
-</aside>
+  <footer><button type="button" class="btn quiet" id="sCancel">Cancel</button><button type="button" class="btn" id="sSend">Send query</button></footer>
+</section>
 
 <script>
-/* ---------- Sample cases (fictional) ---------- */
+/* ---------- Sample files (fictional) ---------- */
 const DOCS = [
-  {key:"deed", name:"Sale deed"},
-  {key:"ec",   name:"EC"},
-  {key:"legal",name:"Legal opinion"},
-  {key:"val",  name:"Valuer report"},
-  {key:"est",  name:"Instant estimate"}
+  {key:"deed", name:"Sale deed"}, {key:"ec", name:"EC"}, {key:"legal", name:"Legal opinion"},
+  {key:"val", name:"Valuer report"}, {key:"est", name:"Instant estimate"}
 ];
 const FIELDS = [
-  {key:"owner",  label:"Owner name",       kind:"title",    owner:"lawyer"},
-  {key:"survey", label:"Survey number",    kind:"title",    owner:"lawyer"},
-  {key:"extent", label:"Site extent",      unit:"sq ft", kind:"title", owner:"lawyer"},
-  {key:"builtup",label:"Built-up area",    unit:"sq ft", kind:"physical", owner:"valuer"},
-  {key:"bounds", label:"Boundaries",       kind:"physical", owner:"valuer"},
-  {key:"value",  label:"Market value",     unit:"Rs lakh", kind:"value", owner:"valuer"}
+  {key:"owner",  label:"Owner name",    owner:"lawyer"},
+  {key:"survey", label:"Survey number", owner:"lawyer"},
+  {key:"extent", label:"Site extent",   unit:"sq ft", owner:"lawyer"},
+  {key:"builtup",label:"Built-up area", unit:"sq ft", owner:"valuer"},
+  {key:"bounds", label:"Boundaries",    owner:"valuer"},
+  {key:"value",  label:"Market value",  owner:"valuer"}
 ];
-// v = value read, c = reading confidence, p = page in the document
 const CASES = [
-  {id:"PC-2041", addr:"Site 14, 3rd Cross, Vidyaranyapura, Bengaluru", borrower:"Lakshmamma K", loan:"Loan against property", amount:"Rs 38 lakh",
-   data:{
-    owner:{deed:{v:"LAKSHMAMMA K",c:.99,p:1},ec:{v:"K. Lakshmamma",c:.98,p:1},legal:{v:"Smt. K Lakshmamma",c:.99,p:2}},
+  {id:"PC-2041", addr:"Site 14, 3rd Cross, Vidyaranyapura, Bengaluru", borrower:"Lakshmamma K", loan:"Loan against property", amount:"Rs 38 lakh", deedNo:"BNG-VDP-1187/2019",
+   data:{owner:{deed:{v:"LAKSHMAMMA K",c:.99,p:1},ec:{v:"K. Lakshmamma",c:.98,p:1},legal:{v:"Smt. K Lakshmamma",c:.99,p:2}},
     survey:{deed:{v:"172/3",c:1.00,p:2},ec:{v:"112/3",c:.99,p:1},legal:{v:"112/3",c:.99,p:2},val:{v:"112/3",c:.97,p:1}},
     extent:{deed:{v:1200,c:.99,p:2},ec:{v:1200,c:.98,p:1},legal:{v:1200,c:.99,p:3}},
     builtup:{deed:{v:1050,c:.98,p:3},val:{v:1082,c:.97,p:2}},
     bounds:{deed:{v:"E road, W site 13, N site 9, S drain",c:.96,p:2},val:{v:"E road, W site 13, N site 9, S drain",c:.95,p:2}},
-    value:{val:{v:64.0,c:.99,p:4},est:{v:61.5,c:1,p:1}}
-   }},
-  {id:"PC-2043", addr:"Flat 302, Block B, Hennur Road, Bengaluru", borrower:"Divya Nair", loan:"Home loan", amount:"Rs 52 lakh",
-   data:{
-    owner:{deed:{v:"Divya Nair",c:.99,p:1},ec:{v:"DIVYA NAIR",c:.99,p:1},legal:{v:"Divya Nair",c:.99,p:2}},
+    value:{val:{v:64.0,c:.99,p:4},est:{v:61.5,c:1,p:1}}}},
+  {id:"PC-2043", addr:"Flat 302, Block B, Hennur Road, Bengaluru", borrower:"Divya Nair", loan:"Home loan", amount:"Rs 52 lakh", deedNo:"BNG-HNR-0412/2021",
+   data:{owner:{deed:{v:"Divya Nair",c:.99,p:1},ec:{v:"DIVYA NAIR",c:.99,p:1},legal:{v:"Divya Nair",c:.99,p:2}},
     survey:{deed:{v:"45/1A",c:.99,p:2},ec:{v:"45/1A",c:.98,p:1},legal:{v:"45/1A",c:.99,p:2},val:{v:"45/1A",c:.98,p:1}},
     extent:{deed:{v:1340,c:.99,p:2},ec:{v:1340,c:.98,p:1},legal:{v:1340,c:.99,p:3}},
     builtup:{deed:{v:1180,c:.98,p:3},val:{v:1165,c:.97,p:2}},
     bounds:{deed:{v:"E corridor, W open, N flat 301, S lift",c:.96,p:2},val:{v:"E corridor, W open, N flat 301, S lift",c:.96,p:2}},
-    value:{val:{v:78.0,c:.99,p:4},est:{v:74.0,c:1,p:1}}
-   }},
-  {id:"PC-2047", addr:"No. 8, Gandhi Nagar, Hosur Road, Anekal", borrower:"Suresh Babu R", loan:"Loan against property", amount:"Rs 45 lakh",
-   data:{
-    owner:{deed:{v:"Suresh Babu R",c:.99,p:1},ec:{v:"R. Suresh Babu",c:.98,p:1},legal:{v:"Suresh Babu R",c:.99,p:2}},
+    value:{val:{v:78.0,c:.99,p:4},est:{v:74.0,c:1,p:1}}}},
+  {id:"PC-2047", addr:"No. 8, Gandhi Nagar, Hosur Road, Anekal", borrower:"Suresh Babu R", loan:"Loan against property", amount:"Rs 45 lakh", deedNo:"ANK-0921/2017",
+   data:{owner:{deed:{v:"Suresh Babu R",c:.99,p:1},ec:{v:"R. Suresh Babu",c:.98,p:1},legal:{v:"Suresh Babu R",c:.99,p:2}},
     survey:{deed:{v:"88/2",c:.99,p:2},ec:{v:"88/2",c:.99,p:1},legal:{v:"88/2",c:.99,p:2},val:{v:"88/2",c:.98,p:1}},
     extent:{deed:{v:2400,c:.99,p:2},ec:{v:2400,c:.98,p:1},legal:{v:2400,c:.99,p:3}},
     builtup:{deed:{v:1900,c:.98,p:3},val:{v:1935,c:.97,p:2}},
     bounds:{deed:{v:"E road, W site 7, N site 11, S road",c:.96,p:2},val:{v:"E road, W site 7, N site 11, S road",c:.95,p:2}},
-    value:{val:{v:92.0,c:.99,p:4},est:{v:71.5,c:1,p:1}}
-   }},
-  {id:"PC-2050", addr:"Site 3, Sri Krishna Layout, Tumakuru Road, Nelamangala", borrower:"Ramesh Gowda H", loan:"Loan against property", amount:"Rs 30 lakh",
-   data:{
-    owner:{deed:{v:"H Ramesh Gowda",c:.99,p:1},ec:{v:"Ramesh Gowda H.",c:.98,p:1},legal:{v:"Sri H. Ramesh Gowda",c:.99,p:2}},
+    value:{val:{v:92.0,c:.99,p:4},est:{v:71.5,c:1,p:1}}}},
+  {id:"PC-2050", addr:"Site 3, Sri Krishna Layout, Nelamangala", borrower:"Ramesh Gowda H", loan:"Loan against property", amount:"Rs 30 lakh", deedNo:"NLM-0233/2020",
+   data:{owner:{deed:{v:"H Ramesh Gowda",c:.99,p:1},ec:{v:"Ramesh Gowda H.",c:.98,p:1},legal:{v:"Sri H. Ramesh Gowda",c:.99,p:2}},
     survey:{deed:{v:"19/4",c:.99,p:2},ec:{v:"19/4",c:.99,p:1},legal:{v:"19/4",c:.99,p:2},val:{v:"19/4",c:.98,p:1}},
     extent:{deed:{v:1500,c:.99,p:2},ec:{v:1500,c:.98,p:1},legal:{v:1500,c:.99,p:3}},
     builtup:{deed:{v:980,c:.98,p:3},val:{v:1010,c:.97,p:2}},
     bounds:{deed:{v:"E site 2, W site 4, N road, S site 12",c:.96,p:2},val:{v:"E site 2, W site 4, N road, S site 12",c:.95,p:2}},
-    value:{val:{v:41.0,c:.99,p:4},est:{v:39.0,c:1,p:1}}
-   }},
-  {id:"PC-2052", addr:"No. 41, 5th Main, RT Nagar, Bengaluru", borrower:"Mohammed Irfan", loan:"Home loan", amount:"Rs 64 lakh",
-   data:{
-    owner:{deed:{v:"Mohammed Irfan",c:.99,p:1},ec:{v:"Mohammed Imran",c:.97,p:1},legal:{v:"Mohammed Irfan",c:.99,p:2}},
+    value:{val:{v:41.0,c:.99,p:4},est:{v:39.0,c:1,p:1}}}},
+  {id:"PC-2052", addr:"No. 41, 5th Main, RT Nagar, Bengaluru", borrower:"Mohammed Irfan", loan:"Home loan", amount:"Rs 64 lakh", deedNo:"BNG-RTN-0778/2018",
+   data:{owner:{deed:{v:"Mohammed Irfan",c:.99,p:1},ec:{v:"Mohammed Imran",c:.97,p:1},legal:{v:"Mohammed Irfan",c:.99,p:2}},
     survey:{deed:{v:"203/7",c:.99,p:2},ec:{v:"203/7",c:.99,p:1},legal:{v:"203/7",c:.99,p:2},val:{v:"203/7",c:.98,p:1}},
     extent:{deed:{v:1800,c:.99,p:2},ec:{v:1800,c:.98,p:1},legal:{v:1800,c:.99,p:3}},
     builtup:{deed:{v:1220,c:.98,p:3},val:{v:1400,c:.97,p:2}},
     bounds:{deed:{v:"E road, W no. 40, N no. 42, S lane",c:.96,p:2},val:{v:"E road, W no. 40, N no. 42, S lane",c:.95,p:2}},
-    value:{val:{v:96.0,c:.99,p:4},est:{v:90.0,c:1,p:1}}
-   }},
-  {id:"PC-2055", addr:"Plot 26, Phase 2, KIADB Layout, Doddaballapur", borrower:"Priya Shetty", loan:"Secured working capital", amount:"Rs 70 lakh",
-   data:{
-    owner:{deed:{v:"Priya Shetty",c:.99,p:1},ec:{v:"PRIYA SHETTY",c:.99,p:1},legal:{v:"Priya Shetty",c:.99,p:2}},
+    value:{val:{v:96.0,c:.99,p:4},est:{v:90.0,c:1,p:1}}}},
+  {id:"PC-2055", addr:"Plot 26, Phase 2, KIADB Layout, Doddaballapur", borrower:"Priya Shetty", loan:"Secured working capital", amount:"Rs 70 lakh", deedNo:"DBP-1450/2022",
+   data:{owner:{deed:{v:"Priya Shetty",c:.99,p:1},ec:{v:"PRIYA SHETTY",c:.99,p:1},legal:{v:"Priya Shetty",c:.99,p:2}},
     survey:{deed:{v:"312/1",c:.99,p:2},ec:{v:"312/1",c:.99,p:1},legal:{v:"312/1",c:.99,p:2},val:{v:"312/1",c:.98,p:1}},
     extent:{deed:{v:4000,c:.99,p:2},ec:{v:4000,c:.98,p:1},legal:{v:4000,c:.99,p:3}},
     builtup:{deed:{v:2600,c:.98,p:3},val:{v:2650,c:.97,p:2}},
     bounds:{deed:{v:"E plot 25, W road, N plot 31, S nala",c:.96,p:2},val:{v:"E plot 25, W road, N plot 31, S nala",c:.81,p:2}},
-    value:{val:{v:120.0,c:.99,p:4},est:{v:112.0,c:1,p:1}}
-   }}
+    value:{val:{v:120.0,c:.99,p:4},est:{v:112.0,c:1,p:1}}}}
 ];
 
-/* ---------- Lender rules ---------- */
-const DEFAULT_RULES = {areaTol:5, valueBand:15, nameMode:"initials", confFloor:0.95};
-let rules = {...DEFAULT_RULES};
+/* ---------- The lender's policy ---------- */
+const CURRENT = {areaTol:5, valueBand:15, nameMode:"initials", confFloor:0.95};
+let policy = {...CURRENT};
 
 /* ---------- Comparing values ---------- */
 const HONORIFICS = ["SMT","SRI","SHRI","MR","MRS","MS","DR"];
-function nameTokens(s){
-  return s.toUpperCase().replace(/[.,]/g," ").split(/\s+/).filter(t => t && !HONORIFICS.includes(t));
-}
+const nameTokens = s => s.toUpperCase().replace(/[.,]/g," ").split(/\s+/).filter(t => t && !HONORIFICS.includes(t));
 function sameName(a, b, mode){
   const ta = nameTokens(a), tb = nameTokens(b);
   if (mode === "strict") return ta.join(" ") === tb.join(" ");
-  // Allow initials: full words must match (in any order); initials must match too.
   const full = t => t.filter(x => x.length > 1).sort().join(" ");
   const init = t => t.filter(x => x.length === 1).sort().join("");
   return full(ta) !== "" && full(ta) === full(tb) && init(ta) === init(tb);
@@ -436,58 +346,46 @@ const FORMAT = {
   bounds: v => String(v).length > 5
 };
 
-/* ---------- The routing rule ----------
-   For each field: format first, then agreement across documents, then
-   the confidence floor. Confidence can only add a review; it never lets
-   a value that failed the format or agreement check through. */
-function checkCase(c, r){
+/* ---------- The decision rule ----------
+   Per field: format, then agreement across documents, then the
+   confidence floor. Confidence can only add a review. */
+function checkFile(c, r){
   const results = [];
   for (const f of FIELDS){
     const entries = Object.entries(c.data[f.key] || {});
     const res = {field:f, status:"ok", off:[], low:[], note:""};
-
     if (f.key === "value"){
       const val = c.data.value.val.v, est = c.data.value.est.v;
       const gap = Math.abs(val - est) / est * 100;
-      if (gap > r.valueBand){
-        res.status = "band"; res.off = ["val"];
-        res.note = `Valuer's value is ${gap.toFixed(0)}% from the instant estimate (band ${r.valueBand}%).`;
-      } else res.note = `Within ${r.valueBand}% of the instant estimate (${gap.toFixed(0)}% apart).`;
+      if (gap > r.valueBand){ res.status = "band"; res.off = ["val"]; res.note = `Valuer's figure is ${gap.toFixed(0)}% from the instant estimate; policy allows ${r.valueBand}%.`; }
+      else res.note = `${gap.toFixed(0)}% from the instant estimate, within ${r.valueBand}%.`;
       results.push(res); continue;
     }
-
-    // 1. Format
     const badFormat = entries.filter(([,x]) => !FORMAT[f.key](x.v)).map(([d]) => d);
-    if (badFormat.length){ res.status = "format"; res.off = badFormat; res.note = "Value doesn't look like a valid " + f.label.toLowerCase() + "."; results.push(res); continue; }
-
-    // 2. Agreement: find the value most documents share; flag the ones that differ
+    if (badFormat.length){ res.status = "format"; res.off = badFormat; res.note = "Doesn't look like a valid " + f.label.toLowerCase() + "."; results.push(res); continue; }
     let same;
     if (f.key === "owner") same = (a,b) => sameName(a,b,r.nameMode);
     else if (f.key === "survey") same = (a,b) => normSurvey(a) === normSurvey(b);
     else if (f.key === "bounds") same = (a,b) => normText(a) === normText(b);
     else same = (a,b) => Math.abs(a-b) / Math.min(a,b) * 100 <= r.areaTol;
-
     let best = [];
-    for (const [d1, x1] of entries){
+    for (const [, x1] of entries){
       const group = entries.filter(([,x2]) => same(x1.v, x2.v)).map(([d]) => d);
       if (group.length > best.length) best = group;
     }
     const differ = entries.map(([d]) => d).filter(d => !best.includes(d));
     if (differ.length){
       res.status = "mismatch"; res.off = differ;
-      const names = differ.map(d => DOCS.find(x => x.key === d).name).join(", ");
-      res.note = `${names} disagree${differ.length === 1 ? "s" : ""} with the other documents.`;
+      const names = differ.map(d => DOCS.find(x => x.key === d).name);
+      const others = best.map(d => DOCS.find(x => x.key === d).name);
+      res.note = `${names.join(", ")} differs from ${others.join(", ")}.`;
       results.push(res); continue;
     }
-
-    // 3. Confidence floor (only adds a look, never removes one)
     const low = entries.filter(([,x]) => x.c < r.confFloor).map(([d]) => d);
-    if (low.length){ res.status = "lowconf"; res.low = low; res.note = `Read below the ${r.confFloor.toFixed(2)} confidence floor, so a person should look.`; }
-    else res.note = entries.length > 1 ? `All ${entries.length} documents agree.` : "";
+    if (low.length){ res.status = "lowconf"; res.low = low; res.note = `${low.map(d => DOCS.find(x => x.key === d).name).join(", ")} read at ${entries.find(([d]) => d === low[0])[1].c.toFixed(2)}, below ${Number(r.confFloor).toFixed(2)}.`; }
+    else res.note = entries.length > 1 ? `Agrees across ${entries.length} documents.` : "";
     results.push(res);
   }
-
-  // 4. Who fixes it
   const problems = results.filter(x => x.status !== "ok");
   const owners = new Set(problems.map(x => x.field.owner));
   let route = "pass";
@@ -496,12 +394,10 @@ function checkCase(c, r){
   return {route, results, problems};
 }
 
-/* ---------- Case state (history, queries) ---------- */
+/* ---------- File state ---------- */
 const state = {};
-CASES.forEach(c => state[c.id] = {trail:[{t:"09:12", e:"All five reports received"}], query:null, resolved:false});
-
-function effectiveCase(c){
-  // After the lawyer confirms, the misread deed value is corrected.
+CASES.forEach(c => state[c.id] = {hist:[{t:"09:12", e:"All five documents received"}], query:null, resolved:false});
+function effective(c){
   if (c.id === "PC-2041" && state[c.id].resolved){
     const copy = JSON.parse(JSON.stringify(c));
     copy.data.survey.deed = {v:"112/3", c:1, p:2, fixed:true};
@@ -510,229 +406,236 @@ function effectiveCase(c){
   return c;
 }
 function routeOf(c){
+  const res = checkFile(effective(c), policy);
   const s = state[c.id];
-  const res = checkCase(effectiveCase(c), rules);
-  if (s.query && !s.resolved) return {...res, route: s.query.to};
-  return res;
+  return (s.query && !s.resolved) ? {...res, route:s.query.to} : res;
 }
 
-/* ---------- Rendering ---------- */
-const ROUTE_TEXT = {pass:"Ready for you", lawyer:"With lawyer", valuer:"With valuer", credit:"Needs your call"};
+/* ---------- Words ---------- */
+const STAMP = {pass:"Cleared for credit", lawyer:"Sent to lawyer", valuer:"Sent to valuer", credit:"Your call"};
+const FILTER = {pass:"Cleared for you", lawyer:"With lawyer", valuer:"With valuer", credit:"Your call"};
 const $ = id => document.getElementById(id);
-let current = null, filter = "all";
+const fmtNum = n => Number(n).toLocaleString("en-IN");
+const now = () => new Date().toTimeString().slice(0,5);
+let current = null, filter = "all", selField = null;
 
 function show(id){
   document.querySelectorAll(".screen").forEach(s => s.hidden = s.id !== id);
-  document.querySelectorAll(".rail button").forEach(b => b.setAttribute("aria-current", (b.dataset.go === id || (id === "case" && b.dataset.go === "queue")) ? "page" : "false"));
-  if (id === "queue") renderQueue();
-  if (id === "rules") renderRules();
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-current", (b.dataset.go === id || (id === "file" && b.dataset.go === "register")) ? "page" : "false"));
+  if (id === "register") renderRegister();
+  if (id === "policy") renderPolicy();
   window.scrollTo(0,0);
 }
 
-function whyLine(res){
-  if (!res.problems.length) return "Every field agrees across the documents.";
-  const n = res.problems.map((p,i) => i ? p.field.label.toLowerCase() : p.field.label);
-  return (n.length > 1 ? n.slice(0,-1).join(", ") + " and " + n[n.length-1] : n[0]) + (n.length === 1 ? " needs a look." : " need a look.");
+function reasonLine(c, res){
+  const s = state[c.id];
+  if (s.query && !s.resolved) return `Query sent on ${s.query.field}.`;
+  if (!res.problems.length) return "All six fields agree.";
+  return res.problems.map(p => p.field.label + ": " + p.note).join(" ");
 }
 
-function renderQueue(){
-  const body = $("queueBody"); body.innerHTML = "";
-  let waiting = 0;
-  CASES.forEach(c => {
+function renderRegister(){
+  const body = $("regBody"); body.innerHTML = "";
+  CASES.forEach((c, i) => {
     const res = routeOf(c);
-    if (res.route !== "pass") waiting++;
     if (filter !== "all" && res.route !== filter) return;
     const tr = document.createElement("tr"); tr.className = "row"; tr.tabIndex = 0;
-    tr.innerHTML = `<td><div class="addr">${c.addr}</div><div class="sub">${c.id}, ${c.borrower}</div></td>
+    tr.innerHTML = `<td class="no">${String(i+1).padStart(3,"0")}</td>
+      <td><div class="addr">${c.addr}</div><div class="sub">${c.id}, ${c.borrower}</div></td>
       <td>${c.loan}<div class="sub">${c.amount}</div></td>
-      <td><span class="route ${res.route}">${ROUTE_TEXT[res.route]}</span></td>
-      <td class="why">${state[c.id].query && !state[c.id].resolved ? "Query sent: " + state[c.id].query.field : whyLine(res)}</td>`;
-    tr.addEventListener("click", () => openCase(c.id));
-    tr.addEventListener("keydown", e => { if (e.key === "Enter") openCase(c.id); });
+      <td><span class="stamp mini ${res.route}">${STAMP[res.route]}</span></td>
+      <td class="why">${reasonLine(c, res)}</td>`;
+    tr.addEventListener("click", () => openFile(c.id));
+    tr.addEventListener("keydown", e => { if (e.key === "Enter") openFile(c.id); });
     body.appendChild(tr);
   });
-  if (!body.children.length) body.innerHTML = `<tr><td colspan="4">No cases here right now.</td></tr>`;
-  $("navCount").textContent = CASES.length;
+  if (!body.children.length) body.innerHTML = `<tr><td colspan="5">No files here right now.</td></tr>`;
 }
 
-function fmt(f, v){
-  if (typeof v === "number") return f.key === "value" ? "Rs " + v.toFixed(1) + " lakh" : v.toLocaleString("en-IN") + " " + (f.unit || "");
-  return v;
+/* ---------- Document facsimiles ---------- */
+function statusFor(res, field, doc){
+  const r = res.results.find(x => x.field.key === field);
+  if (r.off.includes(doc)) return "bad";
+  if (r.low.includes(doc)) return "low";
+  return "";
+}
+function fv(c, res, field, doc, text){
+  const x = c.data[field][doc];
+  const st = statusFor(res, field, doc);
+  const title = doc === "est" ? "From location data" : (x.fixed ? "Corrected by lawyer" : `Read at ${x.c.toFixed(2)}, page ${x.p}`);
+  return `<span class="fv ${st} ${x.fixed ? "fixed" : ""} ${field === "bounds" || field === "owner" ? "" : "n"}" data-field="${field}" title="${title}" tabindex="0">${text}</span>`;
+}
+function marginNote(res, doc){
+  const notes = res.results.filter(r => r.off.includes(doc) || r.low.includes(doc))
+    .map(r => `${r.field.label}: ${r.status === "lowconf" ? "low reading confidence" : r.status === "band" ? "outside the valuation band" : "does not match the other documents"}`);
+  return notes.length ? `<span class="margin">${notes.join("; ")}</span>` : "";
+}
+function renderDocs(c, res){
+  const d = c.data;
+  const deed = `<article class="doc" data-doc="deed"><header><b>Sale deed</b><span>Doc. ${c.deedNo}</span></header><div class="body">
+    This deed of sale is executed in favour of ${fv(c,res,"owner","deed",d.owner.deed.v)}, conveying all that piece of land bearing
+    Survey No. ${fv(c,res,"survey","deed",d.survey.deed.v)}, measuring ${fv(c,res,"extent","deed",fmtNum(d.extent.deed.v)+" sq ft")},
+    with a built-up area of ${fv(c,res,"builtup","deed",fmtNum(d.builtup.deed.v)+" sq ft")}, bounded ${fv(c,res,"bounds","deed",d.bounds.deed.v)}.
+    ${marginNote(res,"deed")}</div></article>`;
+  const ec = `<article class="doc" data-doc="ec"><header><b>Encumbrance certificate</b><span>Form 15, 13 years</span></header><div class="body">
+    <table><tr><th>Sy. No.</th><th>Extent</th><th>Executant / claimant</th></tr>
+    <tr><td>${fv(c,res,"survey","ec",d.survey.ec.v)}</td><td>${fv(c,res,"extent","ec",fmtNum(d.extent.ec.v)+" sq ft")}</td><td>${fv(c,res,"owner","ec",d.owner.ec.v)}</td></tr></table>
+    ${marginNote(res,"ec")}</div></article>`;
+  const legal = `<article class="doc" data-doc="legal"><header><b>Legal opinion</b><span>Panel lawyer</span></header><div class="body">
+    I have examined the title of ${fv(c,res,"owner","legal",d.owner.legal.v)} to the property bearing Sy. No. ${fv(c,res,"survey","legal",d.survey.legal.v)},
+    measuring ${fv(c,res,"extent","legal",fmtNum(d.extent.legal.v)+" sq ft")}. Subject to the originals listed overleaf, the title is clear and marketable.
+    ${marginNote(res,"legal")}</div></article>`;
+  const val = `<article class="doc" data-doc="val"><header><b>Valuer report</b><span>Site visit, geo-tagged</span></header><div class="body">
+    Sy. No. ${fv(c,res,"survey","val",d.survey.val.v)}. Built-up area measured on site: ${fv(c,res,"builtup","val",fmtNum(d.builtup.val.v)+" sq ft")}.
+    Boundaries as found: ${fv(c,res,"bounds","val",d.bounds.val.v)}. Fair market value: ${fv(c,res,"value","val","Rs "+d.value.val.v.toFixed(1)+" lakh")}.
+    ${marginNote(res,"val")}</div></article>`;
+  const est = `<article class="doc wide" data-doc="est"><header><b>Instant estimate</b><span>From location data, no visit</span></header><div class="body">
+    Estimated fair market value for this location: ${fv(c,res,"value","est","Rs "+d.value.est.v.toFixed(1)+" lakh")}.</div></article>`;
+  $("docs").innerHTML = deed + ec + legal + val + est;
+  $("docs").querySelectorAll(".fv").forEach(el => {
+    el.addEventListener("click", () => selectField(el.dataset.field));
+    el.addEventListener("keydown", e => { if (e.key === "Enter") selectField(el.dataset.field); });
+  });
+}
+function selectField(key){
+  selField = (selField === key) ? null : key;
+  document.querySelectorAll(".fv").forEach(el => el.classList.toggle("sel", el.dataset.field === selField));
+  document.querySelectorAll(".doc").forEach(d => d.classList.toggle("has-sel", !!d.querySelector(`.fv[data-field="${selField}"]`)));
+  $("docs").classList.toggle("focus", !!selField);
+  document.querySelectorAll("#checkList button").forEach(b => b.setAttribute("aria-pressed", b.dataset.field === selField));
 }
 
-function openCase(id){
+function openFile(id){
   current = CASES.find(c => c.id === id);
-  show("case");
-  renderCase();
+  show("file");
+  const res = routeOf(current);
+  selField = null;
+  renderFile();
+  if (res.problems.length) selectField(res.problems[0].field.key);
 }
 
-function renderCase(){
-  const c = current, s = state[c.id];
-  const eff = effectiveCase(c);
-  const res = checkCase(eff, rules);
-  const route = (s.query && !s.resolved) ? s.query.to : res.route;
-
-  $("cId").textContent = c.id;
+function renderFile(){
+  const c = current, s = state[c.id], eff = effective(c);
+  const res = checkFile(eff, policy);
+  const sent = s.query && !s.resolved;
+  const route = sent ? s.query.to : res.route;
+  $("cNo").textContent = `File ${c.id}`;
   $("cAddr").textContent = c.addr;
   $("cFacts").innerHTML = `<span>Borrower <b>${c.borrower}</b></span><span><b>${c.loan}</b></span><span><b>${c.amount}</b></span>`;
-  $("cRoute").innerHTML = `<span class="route ${route}">${ROUTE_TEXT[route]}</span>`;
+  const sub = sent ? `Query on ${s.query.field}, ${s.query.t}` : (res.problems.length ? res.problems.map(p => p.field.label).join(", ") : "All fields agree");
+  $("cStamp").innerHTML = `<span class="stamp ${route}">${STAMP[route]}<small>${sub}</small></span>`;
 
-  // matrix
-  const rows = $("mxRows"); rows.innerHTML = "";
-  res.results.forEach(r => {
-    const row = document.createElement("div");
-    row.className = "mx-row st-" + r.status; row.setAttribute("role","row");
-    let html = `<div class="mx-label" role="rowheader">${r.field.label}${r.field.unit ? `<small>${r.field.unit}</small>` : ""}</div>`;
-    const stated = DOCS.map((d,i) => eff.data[r.field.key][d.key] ? i : -1).filter(i => i >= 0);
-    if (stated.length > 1) html += `<div class="thread" aria-hidden="true" style="grid-column:${stated[0]+2} / ${stated[stated.length-1]+3}"></div>`;
-    DOCS.forEach((d,i) => {
-      const x = eff.data[r.field.key][d.key];
-      if (!x){ html += `<div class="cell empty" role="cell" aria-label="${d.name}: not stated" style="grid-column:${i+2}"></div>`; return; }
-      const cls = r.off.includes(d.key) ? "off" : (r.low.includes(d.key) ? "low" : "");
-      const conf = d.key === "est" ? "From location data" : (x.fixed ? "Corrected by lawyer" : `Read at ${x.c.toFixed(2)}, p. ${x.p}`);
-      html += `<div class="cell ${cls}" role="cell" data-doc="${d.name}" style="grid-column:${i+2}"><span class="v">${fmt(r.field, x.v)}</span><span class="c">${conf}</span></div>`;
-    });
-    html += `<div class="mx-note">${r.note}</div>`;
-    row.innerHTML = html;
-    rows.appendChild(row);
-  });
+  $("checkList").innerHTML = res.results.map(r => {
+    const m = r.status === "ok" ? ["ok","✓"] : (r.status === "lowconf" ? ["low","?"] : ["bad","✕"]);
+    const cls = r.status === "ok" ? "" : m[0];
+    return `<li><button type="button" data-field="${r.field.key}" aria-pressed="false"><span class="mark ${m[0]}" aria-hidden="true">${m[1]}</span><span><span class="f">${r.field.label}</span><span class="n ${cls}">${r.note}</span></span></button></li>`;
+  }).join("");
+  $("checkList").querySelectorAll("button").forEach(b => b.addEventListener("click", () => selectField(b.dataset.field)));
 
-  // the point of the concept, shown only where it applies
-  const surveyRow = res.results.find(r => r.field.key === "survey");
-  const note = $("confNote");
-  if (c.id === "PC-2041" && surveyRow.status === "mismatch"){
-    note.hidden = false;
-    note.innerHTML = "The sale deed's survey number was read at confidence 1.00, higher than the three documents that agree. A check on confidence alone would have passed it. Comparing the documents caught it.";
-  } else note.hidden = true;
-
-  // verdict
-  const top = $("vTop"); top.className = "top " + route;
-  const sent = s.query && !s.resolved;
-  $("vTitle").textContent = sent ? "Waiting for the " + s.query.to : (route === "pass" ? "Ready for your decision" : (route === "credit" ? "Two people needed: your call" : "Sent to the " + route));
-  $("vSub").textContent = sent ? "Your query is with them. The case rechecks itself when they reply." :
-    route === "pass" ? "Every check below passed. The evidence for each field is below." :
-    route === "credit" ? "Both title and physical fields disagree. Decide who goes first, or query both." :
-    "Only the " + route + " can fix what's below. Nothing else on this case needs attention.";
-
-  const ul = $("vReasons"); ul.innerHTML = "";
-  if (!res.problems.length) ul.innerHTML = `<li>No open problems.<span class="who">${res.results.length} fields checked across ${DOCS.length} sources</span></li>`;
-  res.problems.forEach(p => {
-    const li = document.createElement("li");
-    li.innerHTML = `<b>${p.field.label}</b>: ${p.note}<span class="who">Fixed by the ${p.field.owner}</span>`;
-    ul.appendChild(li);
-  });
-
-  const act = $("vActions"); act.innerHTML = "";
+  const dec = $("decide"); dec.innerHTML = "";
+  const say = document.createElement("p"); say.className = "say";
+  if (sent) say.textContent = `Waiting for the ${s.query.to}. The file rechecks itself when the reply comes in.`;
+  else if (route === "pass") say.textContent = "Every field agrees. The evidence is marked in each document.";
+  else if (route === "credit") say.textContent = "Both title and physical fields disagree. Decide who to ask first.";
+  else say.textContent = `Only the ${route} can correct this. Nothing else on the file needs attention.`;
+  dec.appendChild(say);
   if (sent){
-    const b = button("Lawyer replied: confirm 112/3", "btn", () => resolveQuery());
-    if (c.id !== "PC-2041") b.textContent = "Mark reply received";
-    act.appendChild(b);
+    dec.appendChild(btn(c.id === "PC-2041" ? "Lawyer replied: original deed reads 112/3" : "Mark reply received", "", resolveQuery));
   } else if (route === "pass"){
-    act.appendChild(button("Approve property checks", "btn", () => { s.trail.push({t:now(), e:"Property checks approved by credit officer"}); renderCase(); }));
+    dec.appendChild(btn("Approve property checks", "", () => { s.hist.push({t:now(), e:"Property checks approved"}); renderFile(); }));
   } else {
-    res.problems.forEach(p => act.appendChild(button(`Ask the ${p.field.owner} about ${p.field.label.toLowerCase()}`, "btn", () => openQuery(p, res))));
-    act.appendChild(button("Override with a reason", "btn quiet", () => {
+    res.problems.forEach(p => dec.appendChild(btn(`Query the ${p.field.owner} on ${p.field.label.toLowerCase()}`, "", () => openSlip(p))));
+    dec.appendChild(btn("Override with a reason", "quiet", () => {
       if ($("ovr")) return;
-      const box = document.createElement("div");
-      box.innerHTML = `<label for="ovr" style="font-size:13px;font-weight:600;color:var(--ink-2)">Reason (kept in the case history)</label>
-        <textarea id="ovr" style="width:100%;min-height:70px;margin-top:4px;border:1px solid var(--rule);border-radius:4px;padding:8px"></textarea>`;
-      const save = button("Save override", "btn", () => {
-        const why = $("ovr").value.trim();
-        if (!why){ $("ovr").focus(); return; }
-        s.trail.push({t:now(), e:"Override: " + why}); renderCase();
-      });
-      act.appendChild(box); act.appendChild(save); $("ovr").focus();
+      const t = document.createElement("textarea"); t.id = "ovr"; t.setAttribute("aria-label","Reason for override");
+      t.style.cssText = "width:100%;min-height:64px;margin-top:10px;border:1px solid var(--line);padding:8px";
+      dec.appendChild(t);
+      dec.appendChild(btn("Save override", "", () => { const w = t.value.trim(); if (!w){ t.focus(); return; } s.hist.push({t:now(), e:"Override: " + w}); renderFile(); }));
+      t.focus();
     }));
   }
+  $("hist").innerHTML = s.hist.map(h => `<li><time>${h.t}</time> ${h.e}</li>`).join("");
 
-  const ol = $("vTrail"); ol.innerHTML = "";
-  s.trail.forEach(x => { const li = document.createElement("li"); li.innerHTML = `<time>${x.t}</time> ${x.e}`; ol.appendChild(li); });
+  renderDocs(eff, res);
+  const survey = res.results.find(r => r.field.key === "survey");
+  const note = $("note");
+  if (c.id === "PC-2041" && survey.status === "mismatch"){
+    note.hidden = false;
+    note.textContent = "The deed's survey number was read at confidence 1.00, more sure than any of the three documents that agree with each other. A check on confidence alone would have cleared it. Reading the documents against each other caught it.";
+  } else note.hidden = true;
+  const keep = selField; selField = null; if (keep) selectField(keep);
 }
+function btn(label, cls, fn){ const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls; b.textContent = label; b.addEventListener("click", fn); return b; }
 
-function button(label, cls, fn){ const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = label; b.addEventListener("click", fn); return b; }
-function now(){ const d = new Date(); return d.toTimeString().slice(0,5); }
-
-/* ---------- Query drawer ---------- */
+/* ---------- Query slip ---------- */
 let pending = null;
-function openQuery(problem, res){
-  const c = current, eff = effectiveCase(c);
-  pending = problem;
-  const who = problem.field.owner;
-  $("dTitle").textContent = `Ask the ${who} about one field`;
-  $("dTo").textContent = who === "lawyer" ? "Lawyer on this case (legal opinion)" : "Valuer on this case (valuer report)";
-  const ev = $("dEvid"); ev.innerHTML = "";
-  DOCS.forEach(d => {
-    const x = eff.data[problem.field.key][d.key]; if (!x) return;
+function openSlip(problem){
+  const c = effective(current); pending = problem;
+  $("sTitle").textContent = `Query slip to the ${problem.field.owner}`;
+  $("sTo").textContent = problem.field.owner === "lawyer" ? "Panel lawyer who wrote the legal opinion" : "Valuer who visited the site";
+  $("sEvid").innerHTML = DOCS.filter(d => c.data[problem.field.key][d.key]).map(d => {
+    const x = c.data[problem.field.key][d.key];
     const bad = problem.off.includes(d.key) || problem.low.includes(d.key);
-    const row = document.createElement("div");
-    row.innerHTML = `<span>${d.name}${x.p && d.key !== "est" ? ", p. " + x.p : ""}</span><span class="${bad ? "bad" : ""}">${fmt(problem.field, x.v)}</span>`;
-    ev.appendChild(row);
-  });
-  $("dMsg").value = problem.field.key === "survey"
-    ? `Case ${c.id}: the sale deed reads survey number ${eff.data.survey.deed.v}, while the EC, your legal opinion and the valuer report read ${eff.data.survey.ec.v}. Please confirm the correct survey number from the original deed, and whether your opinion covers it.`
-    : `Case ${c.id}: ${problem.note} Please confirm the correct ${problem.field.label.toLowerCase()} and update your report if needed.`;
-  $("scrim").classList.add("open"); $("drawer").classList.add("open");
-  $("dMsg").focus();
+    const v = typeof x.v === "number" ? (problem.field.key === "value" ? "Rs " + x.v.toFixed(1) + " lakh" : fmtNum(x.v) + " sq ft") : x.v;
+    return `<div><span>${d.name}${d.key !== "est" ? ", p. " + x.p : ""}</span><span class="${bad ? "bad" : ""}">${v}</span></div>`;
+  }).join("");
+  $("sMsg").value = problem.field.key === "survey"
+    ? `File ${current.id}: the sale deed reads Sy. No. ${c.data.survey.deed.v}; the EC, your legal opinion and the valuer report read ${c.data.survey.ec.v}. Please confirm the survey number from the original deed and whether your opinion covers it.`
+    : `File ${current.id}: ${problem.note} Please confirm the correct ${problem.field.label.toLowerCase()} and update your report if needed.`;
+  $("scrim").classList.add("open"); $("slip").classList.add("open"); $("sMsg").focus();
 }
-function closeQuery(){ $("scrim").classList.remove("open"); $("drawer").classList.remove("open"); pending = null; }
-$("dCancel").addEventListener("click", closeQuery);
-$("scrim").addEventListener("click", closeQuery);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeQuery(); });
-$("dSend").addEventListener("click", () => {
+function closeSlip(){ $("scrim").classList.remove("open"); $("slip").classList.remove("open"); pending = null; }
+$("sCancel").addEventListener("click", closeSlip);
+$("scrim").addEventListener("click", closeSlip);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSlip(); });
+$("sSend").addEventListener("click", () => {
   const s = state[current.id];
-  s.query = {to: pending.field.owner, field: pending.field.label.toLowerCase()};
-  s.trail.push({t:now(), e:`Query sent to ${pending.field.owner}: ${pending.field.label.toLowerCase()}`});
-  closeQuery(); renderCase();
+  s.query = {to:pending.field.owner, field:pending.field.label.toLowerCase(), t:now()};
+  s.hist.push({t:now(), e:`Query slip sent to the ${pending.field.owner}: ${pending.field.label.toLowerCase()}`});
+  closeSlip(); renderFile();
 });
 function resolveQuery(){
   const s = state[current.id];
   if (current.id === "PC-2041"){
     s.resolved = true;
-    s.trail.push({t:now(), e:"Lawyer confirmed survey number 112/3 from the original deed"});
-    s.trail.push({t:now(), e:"Case rechecked: all fields agree"});
-  } else {
-    s.trail.push({t:now(), e:`Reply received from ${s.query.to}`});
-    s.query = null;
-  }
-  renderCase();
+    s.hist.push({t:now(), e:"Lawyer confirmed Sy. No. 112/3 from the original deed"});
+    s.hist.push({t:now(), e:"File rechecked: all fields agree"});
+  } else { s.hist.push({t:now(), e:`Reply received from the ${s.query.to}`}); s.query = null; }
+  renderFile();
 }
 
-/* ---------- Rules screen ---------- */
-function renderRules(){
-  $("rArea").value = rules.areaTol; $("oArea").textContent = rules.areaTol + "%";
-  $("rBand").value = rules.valueBand; $("oBand").textContent = rules.valueBand + "%";
-  $("rConf").value = rules.confFloor; $("oConf").textContent = Number(rules.confFloor).toFixed(2);
-  document.querySelectorAll("[data-name]").forEach(b => b.setAttribute("aria-pressed", b.dataset.name === rules.nameMode));
-
-  const counts = {pass:0, lawyer:0, valuer:0, credit:0};
-  const changes = [];
+/* ---------- Pass policy ---------- */
+function renderPolicy(){
+  $("pArea").value = policy.areaTol; $("pBand").value = policy.valueBand;
+  $("pConf").value = Number(policy.confFloor).toFixed(2); $("pName").value = policy.nameMode;
+  renderTrays();
+}
+function renderTrays(){
+  const trays = {pass:[], lawyer:[], valuer:[], credit:[]}, moved = [];
   CASES.forEach(c => {
-    const now = checkCase(c, rules).route;
-    const before = checkCase(c, DEFAULT_RULES).route;
-    counts[now]++;
-    if (now !== before) changes.push(`${c.id}: ${ROUTE_TEXT[before].toLowerCase()} to ${ROUTE_TEXT[now].toLowerCase()}`);
+    const nowR = checkFile(c, policy).route, before = checkFile(c, CURRENT).route;
+    trays[nowR].push({id:c.id, moved: nowR !== before});
+    if (nowR !== before) moved.push(`${c.id} moves from "${FILTER[before].toLowerCase()}" to "${FILTER[nowR].toLowerCase()}"`);
   });
-  $("iSub").textContent = `${CASES.length} sample cases, checked again with the settings on the left.`;
-  const colors = {pass:"var(--agree)", lawyer:"var(--review)", valuer:"var(--review)", credit:"var(--conflict)"};
-  $("iBars").innerHTML = Object.keys(counts).map(k =>
-    `<div class="bar"><span>${ROUTE_TEXT[k]}</span><span class="track"><span class="fill" style="width:${counts[k]/CASES.length*100}%;background:${colors[k]}"></span></span><b>${counts[k]}</b></div>`).join("");
-  $("iChanges").innerHTML = changes.length
-    ? `Compared with the current rules:<ul>${changes.map(x => `<li>${x}</li>`).join("")}</ul>`
-    : "No case changes route compared with the current rules.";
+  $("trayList").innerHTML = Object.keys(trays).map(k => `<div class="tray"><h3><span>${FILTER[k]}</span><span>${trays[k].length}</span></h3><div class="files">${
+    trays[k].length ? trays[k].map(f => `<span class="tab ${f.moved ? "moved" : ""}">${f.id}</span>`).join("") : `<span class="empty">No files</span>`}</div></div>`).join("");
+  $("changes").innerHTML = moved.length ? `Against the lender's current policy:<ul>${moved.map(m => `<li>${m}</li>`).join("")}</ul>` : "Same as the lender's current policy.";
 }
-$("rArea").addEventListener("input", e => { rules.areaTol = +e.target.value; renderRules(); });
-$("rBand").addEventListener("input", e => { rules.valueBand = +e.target.value; renderRules(); });
-$("rConf").addEventListener("input", e => { rules.confFloor = +e.target.value; renderRules(); });
-document.querySelectorAll("[data-name]").forEach(b => b.addEventListener("click", () => { rules.nameMode = b.dataset.name; renderRules(); }));
+function clamp(el, v){ const n = Number(v); return Math.min(Number(el.max), Math.max(Number(el.min), isNaN(n) ? Number(el.min) : n)); }
+$("pArea").addEventListener("input", e => { policy.areaTol = clamp(e.target, e.target.value); renderPolicyTrays(); });
+$("pBand").addEventListener("input", e => { policy.valueBand = clamp(e.target, e.target.value); renderPolicyTrays(); });
+$("pConf").addEventListener("input", e => { policy.confFloor = clamp(e.target, e.target.value); renderPolicyTrays(); });
+$("pName").addEventListener("change", e => { policy.nameMode = e.target.value; renderPolicyTrays(); });
+function renderPolicyTrays(){ renderTrays(); }
 
 /* ---------- Navigation ---------- */
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
 document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
   filter = b.dataset.f;
   document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  renderQueue();
+  renderRegister();
 }));
-renderQueue();
+renderRegister();
 </script>
 </body>
 </html>
