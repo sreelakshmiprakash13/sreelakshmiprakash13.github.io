@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Credit memo review concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working desk tool for a branch credit officer; calm, exact, nothing decorative.
+   IDEA: the credit memo as a typeset document, reviewed like a marked-up file: a red-pencil margin
+         marks the lines that need the officer, and every line opens its exhibit (audio, statement, photo).
+   PICTURE: the memo page itself, with the evidence viewer docked beside it (waveform, statement, photo crop).
+   COLOUR/TYPE: stamp-ink blue band, white paper, red pencil for flags, ledger green for matched;
+         Instrument Sans for the tool, Newsreader for the memo text.
+   LAYOUT: app bar, then document (left) and evidence viewer (right, sticky); stacks under 980px. */
+:root{color-scheme:light;--desk:#eceef3;--paper:#fff;--ink:#1a1f36;--mute:#5d6480;--rule:#e1e4ec;
+--stamp:#2a3eb1;--stamp2:#1d2c86;--pencil:#cf3a2e;--pencilbg:#fff3f1;--ledger:#13795b;--ledgerbg:#e8f5f0;--hl:#ffe88a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px;border-radius:6px}
+.bar{background:var(--stamp);color:#fff}
+.bar .in{max-width:1240px;margin:0 auto;padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.brand{font-weight:700;letter-spacing:.2px;margin-right:auto}
+.brand small{font-weight:400;opacity:.8;margin-left:8px}
+.sla{font-size:13px;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px}
+.need{font-size:13px;font-weight:600;background:#fff;color:var(--pencil);padding:5px 10px;border-radius:999px}
+.need.clear{color:var(--ledger)}
+.approve{background:#fff;color:var(--stamp2);border:0;border-radius:8px;padding:9px 16px;font-weight:700;min-height:40px}
+.approve[disabled]{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(3vw,14px) 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+.page{background:var(--paper);border-radius:4px;box-shadow:0 1px 0 var(--rule),0 12px 30px -18px rgba(26,31,54,.35);padding:30px 34px 26px 54px;position:relative}
+.page h1{font:600 26px/1.15 "Newsreader",Georgia,serif;margin:0 0 4px}
+.meta{color:var(--mute);font-size:13px;margin:0 0 18px}
+.page h2{font:600 13px/1.3 "Instrument Sans",sans-serif;color:var(--mute);margin:22px 0 4px;letter-spacing:.2px}
+.ln{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 8px;margin:0 -8px;border-top:1px solid var(--rule);
+  font:16px/1.4 "Newsreader",Georgia,serif;cursor:pointer;border-radius:4px;width:calc(100% + 16px);text-align:left;background:none;border-left:0;border-right:0;border-bottom:0}
+.ln:hover{background:#f6f7fb}.ln[aria-pressed=true]{background:#eef0fb}
+.ln .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ln .s{grid-column:1/-1;font:12.5px/1.3 "Instrument Sans",sans-serif;color:var(--mute)}
+.ln.flag .s{color:var(--pencil);font-weight:600}
+.ln.flag::before{content:"";position:absolute;left:-30px;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--pencil)}
+.ln.flag::after{content:attr(data-n);position:absolute;left:-46px;top:9px;font:700 12px/1 "Instrument Sans";color:var(--pencil)}
+.ln.done .v{color:var(--ledger)}
+.foot{color:var(--mute);font-size:12.5px;margin-top:16px}
+aside{position:sticky;top:12px}
+.viewer{background:var(--paper);border-radius:10px;border:1px solid var(--rule);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--rule)}
+.tabs button{flex:1;background:none;border:0;padding:12px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--stamp);border-bottom-color:var(--stamp)}
+.pane{padding:18px 20px 20px}
+.pane h3{font-size:17px;margin:0 0 2px;line-height:1.3}
+.why{color:var(--mute);font-size:14px;margin:0 0 14px}
+.ex{border:1px solid var(--rule);border-radius:8px;padding:12px;margin:0 0 12px}
+.ex .lab{font-size:12.5px;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.wave{display:flex;align-items:center;gap:10px}
+.play{width:36px;height:36px;border-radius:50%;border:0;background:var(--stamp);color:#fff;flex:none;display:grid;place-items:center}
+.wave svg{width:100%;height:44px;display:block}
+.quote{font:16px/1.45 "Newsreader",Georgia,serif;margin:8px 0 0}
+.quote mark{background:var(--hl);padding:0 2px}
+.bars{display:grid;gap:5px}
+.b{display:grid;grid-template-columns:34px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.b i{height:10px;border-radius:2px;background:#aeb7e6}.b.avg i{background:var(--pencil)}.b span:last-child{text-align:right}
+.ref{position:relative;height:0}
+.opts{display:grid;gap:8px;margin:4px 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;accent-color:var(--stamp)}
+.opt:has(input:checked){border-color:var(--stamp);background:#f2f3fd}
+.opt small{display:block;color:var(--mute)}
+.ratio{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:10px 12px;background:#f6f7fb;border-radius:8px}
+.ratio b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}.ratio .over{color:var(--pencil)}
+.ratio span{font-size:13px;color:var(--mute)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pri{background:var(--stamp);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
+.pri[disabled]{opacity:.45;cursor:not-allowed}
+.sec{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 14px;min-height:44px}
+.photo{width:100%;height:auto;display:block;border-radius:6px}
+.chars{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.chars span{width:28px;height:36px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:5px;font:600 18px/1 "Instrument Sans"}
+.chars span.bad{border-color:var(--pencil);color:var(--pencil);background:var(--pencilbg)}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.check em{font-style:normal;font-size:12.5px;color:var(--ledger);font-weight:600}.check em.no{color:var(--pencil)}
+textarea{width:100%;font:16px/1.5 "Instrument Sans";border:1px solid var(--rule);border-radius:8px;padding:10px;min-height:92px;resize:vertical}
+.msg{font-size:14px;font-weight:600;color:var(--ledger);margin:10px 0 0}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+.log time{color:var(--mute);font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.okline{color:var(--ledger);font-weight:600;font-size:14px;margin:4px 0 0}
+footer{max-width:1240px;margin:26px auto 0;padding:14px max(3vw,14px) 24px;color:var(--mute);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;display:none}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}.page{padding:24px 18px 20px 40px}}
+@media(max-width:980px){.ln.flag::before{left:-16px}.ln.flag::after{left:-30px}}
+@media(max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}.brand small{display:none}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p .8s ease}@keyframes p{from{background:#e3e7ff}to{background:transparent}}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <div class="brand">Credit desk<small>Erode branch</small></div>
+  <span class="sla">Sanction due today, 5:00 pm</span>
+  <span class="need" id="need">3 lines need you</span>
+  <button class="approve" id="approve" disabled>Approve memo</button>
+</div></div>
+
+<div class="wrap">
+<main class="page" aria-label="Credit appraisal memo">
+  <h1>Credit appraisal memo</h1>
+  <p class="meta">Kaveri Handloom Works, Erode. Working capital Rs 8,00,000 over 24 months. Field visit by Arun K., 28 Nov, 11:02 to 11:16. Sample case with invented data.</p>
+  <div id="memo"></div>
+  <p class="foot">Generated from the visit audio, 6 photos and 4 documents. Lines are cleared by source checks, never by model confidence alone. Tap any line to see where it came from.</p>
+</main>
+
+<aside>
+  <div class="viewer">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tEv" aria-selected="true">Evidence</button>
+      <button role="tab" id="tLog" aria-selected="false">Decision log</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </div>
+</aside>
+</div>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with AbleCredit. The case, people and figures are invented to show the review flow.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const S={sales:null,pan:null,gap:null};
+const log=[['11:41','Memo generated from visit audio, 6 photos and 4 documents']];
+const months=[['Jun',318000],['Jul',262000],['Aug',241000],['Sep',276000],['Oct',301000],['Nov',312000]];
+const L=[
+ {sec:'Applicant'},
+ {id:'name',k:'Applicant',v:'R. Selvi',s:'Matched: Aadhaar and visit audio 00:31',a:['Aadhaar card','Name: R. Selvi'],b:['Visit audio 00:31','"My name is Selvi, R. Selvi"']},
+ {id:'pan',k:'PAN',v:'BXRPS1O42K',flag:'pan',n:'1',s:'Format check failed: character 7 should be a digit'},
+ {id:'res',k:'Residence',v:'Owned',s:'Matched: property tax receipt and visit audio 01:05',a:['Property tax receipt','Owner: R. Selvi, 2025-26'],b:['Visit audio 01:05','"The house is ours, in my name"']},
+ {sec:'Business'},
+ {id:'vin',k:'Business vintage',v:'9 years',s:'Matched: Udyam certificate and visit audio 02:10',a:['Udyam certificate','Registered 2017'],b:['Visit audio 02:10','"We started the looms in 2017"']},
+ {id:'loom',k:'Looms at site',v:'6',s:'Matched: photos 3 and 4 and visit audio 04:05',a:['Photos 3 and 4','6 looms counted'],b:['Visit audio 04:05','"Six looms, two are power looms"']},
+ {sec:'Financials (monthly)'},
+ {id:'sales',k:'Sales',v:'Rs 4,20,000',flag:'sales',n:'2',s:'Sources disagree: bank credits average 32% lower'},
+ {id:'pur',k:'Purchases',v:'Rs 2,10,000',s:'Matched: supplier bills and visit audio 07:15',a:['Supplier bills, Sep to Nov','Average Rs 2,08,600'],b:['Visit audio 07:15','"Yarn and dye, about two lakh ten"']},
+ {id:'hh',k:'Other household income',v:'Not recorded',flag:'gap',n:'3',s:'Policy topic not asked in the visit'},
+ {sec:'Obligations and eligibility'},
+ {id:'emi',k:'Existing EMIs',v:'Rs 18,400',s:'Matched: bureau report and visit audio 09:30',a:['Bureau report','2 active loans, Rs 18,400'],b:['Visit audio 09:30','"One gold loan, one two-wheeler loan"']},
+ {id:'new',k:'Proposed EMI',v:'Rs 38,900',s:'From loan terms: Rs 8,00,000, 24 months'},
+ {id:'dsr',k:'Debt service ratio',v:'27%',s:'Computed: EMIs over sales minus purchases; policy cap 60%'}
+];
+let sel='sales',tab='ev',pick=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'Rs '+Number(n).toLocaleString('en-IN');
+const dsr=s=>Math.round((18400+38900)/(s-210000)*100);
+const now=()=>new Date().toTimeString().slice(0,5);
+const open=k=>S[k]===null||S[k]==='ask'||S[k]==='retake'||S[k]==='asked';
+function salesVal(){return S.sales&&S.sales!=='ask'?+S.sales:420000}
+function memo(){
+ $('memo').innerHTML=L.map(l=>{
+  if(l.sec)return `<h2>${esc(l.sec)}</h2>`;
+  let v=l.v,s=l.s,cls='ln';
+  if(l.flag){if(open(l.flag))cls+=' flag';else cls+=' done'}
+  if(l.id==='pan'&&S.pan==='fix'){v='BXRPS1042K';s='Corrected by you after format check on photo 2'}
+  if(l.id==='sales'&&S.sales&&S.sales!=='ask'){v=inr(S.sales);s=S.sales==='420000'?'Kept visit figure, decided by you':'Bank average used, decided by you'}
+  if(l.id==='hh'&&S.gap==='answered'){v='Rs 12,000';s='Confirmed by Arun K. after your question'}
+  if(l.id==='dsr'){const r=dsr(salesVal());v=r+'%';if(r>60){cls+=' flag';s='Above the 60% policy cap'}}
+  return `<button class="${cls}" data-id="${l.id}" data-n="${l.n||''}" aria-pressed="${sel===l.id}"><span>${esc(l.k)}</span><span class="v">${esc(v)}</span><span class="s">${esc(s)}</span></button>`}).join('');
+ document.querySelectorAll('.ln').forEach(b=>b.onclick=()=>{sel=b.dataset.id;tab='ev';render();if(innerWidth<980)$('pane').scrollIntoView({behavior:'smooth',block:'start'})});
+ const n=['sales','pan','gap'].filter(open).length+(dsr(salesVal())>60?1:0);
+ $('need').textContent=n?`${n} line${n>1?'s':''} need${n>1?'':'s'} you`:'All lines cleared';$('need').classList.toggle('clear',!n);
+ $('approve').disabled=n>0||S.approved;
+}
+function wave(){let r='';for(let i=0;i<90;i++){const h=8+Math.abs(Math.sin(i*1.7)*Math.cos(i*.37))*30;const hot=i>=41&&i<=47;
+ r+=`<rect x="${i*4}" y="${22-h/2}" width="2.4" height="${h}" rx="1" fill="${hot?'#cf3a2e':'#aeb7e6'}"/>`}
+ return `<svg viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true">${r}<line x1="164" x2="164" y1="0" y2="44" stroke="#1a1f36" stroke-width="1.5"/></svg>`}
+function pane(){
+ if(tab==='log'){$('pane').innerHTML=`<h3>Decision log</h3><p class="why">Every change records the line, your choice, its source and the time. This stays with the file for audit.</p><ol class="log">${log.map(([t,m])=>`<li><time>${esc(t)}</time><span>${esc(m)}</span></li>`).join('')}</ol>`;return}
+ const l=L.find(x=>x.id===sel);let h='';
+ if(sel==='sales'){
+  const avg=285000;
+  h=`<h3>Monthly sales: two sources disagree</h3><p class="why">The memo took the figure from the visit. Bank credits for the last 6 months average 32% lower.</p>
+  <div class="ex"><div class="lab"><span>Visit audio, 06:42 of 14:20 (Tamil, translated)</span><span>Arun K. asked about average sales</span></div>
+   <div class="wave"><button class="play" aria-label="Play clip" id="play">&#9654;</button>${wave()}</div>
+   <p class="quote">"In a normal month we sell <mark>around four lakh twenty</mark>, more before Pongal."</p></div>
+  <div class="ex"><div class="lab"><span>Bank statement, monthly credits</span><span>Avg ${inr(avg)}</span></div>
+   <div class="bars">${months.map(([m,v])=>`<div class="b"><span>${m}</span><i style="width:${Math.round(v/420000*100)}%"></i><span>${(v/1e5).toFixed(2)} L</span></div>`).join('')}<div class="b avg"><span>Avg</span><i style="width:68%"></i><span>2.85 L</span></div></div></div>
+  <div class="opts" id="opts">
+   <label class="opt"><input type="radio" name="s" value="420000" ${pick==='420000'?'checked':''}><span><b>Keep visit figure, Rs 4,20,000</b><small>Seasonal peak or cash sales may explain the gap</small></span></label>
+   <label class="opt"><input type="radio" name="s" value="285000" ${pick==='285000'?'checked':''}><span><b>Use bank average, Rs 2,85,000</b><small>The conservative figure</small></span></label>
+   <label class="opt"><input type="radio" name="s" value="ask" ${pick==='ask'?'checked':''}><span><b>Ask Arun to check the sales book</b><small>Line stays open until he replies</small></span></label></div>
+  <div class="ratio"><span>Debt service ratio with this figure</span><b id="r">${pick&&pick!=='ask'?dsr(+pick)+'%':'27%'}</b><span id="rn">policy cap 60%</span></div>
+  <div class="act"><button class="pri" id="save" ${pick?'':'disabled'}>Save decision</button></div>`}
+ else if(sel==='pan'){
+  h=`<h3>PAN fails the format rule</h3><p class="why">A PAN is 5 letters, 4 digits and 1 letter. Character 7 was read as the letter O, so the model's confident read can't be trusted here.</p>
+  <div class="ex"><div class="lab"><span>Photo 2, geo-tagged at the shop, 11:08</span><span>Glare on the number</span></div>
+  <svg class="photo" viewBox="0 0 480 200" role="img" aria-label="PAN card photo crop with the number boxed"><defs><linearGradient id="g" x1="0" x2="1"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+   <rect width="480" height="200" rx="8" fill="#dfe3ec"/><rect x="18" y="16" width="444" height="168" rx="10" fill="#c9d3e6"/><rect x="36" y="36" width="76" height="92" rx="6" fill="#aab6cf"/>
+   <rect x="132" y="42" width="190" height="10" rx="5" fill="#9ba8c4"/><rect x="132" y="64" width="140" height="10" rx="5" fill="#9ba8c4"/><rect x="132" y="86" width="160" height="10" rx="5" fill="#9ba8c4"/>
+   <text x="140" y="155" font-family="Instrument Sans,sans-serif" font-size="25" font-weight="700" fill="#1a1f36" letter-spacing="3">BXRPS1O42K</text>
+   <rect x="248" y="128" width="25" height="36" rx="4" fill="none" stroke="#cf3a2e" stroke-width="3"/><rect width="480" height="200" fill="url(#g)"/></svg></div>
+  <div class="chars">${'BXRPS1O42K'.split('').map((c,i)=>`<span class="${i===6?'bad':''}">${c}</span>`).join('')}</div>
+  <p class="why">Suggested: BXRPS1042K. Compare with the card before confirming.</p>
+  <div class="act"><button class="pri" id="fix" ${S.pan==='fix'?'disabled':''}>Confirm BXRPS1042K</button><button class="sec" id="retake">Ask for a new photo</button></div>`}
+ else if(sel==='gap'){
+  h=`<h3>Policy topic not covered in the visit</h3><p class="why">Your MSME policy asks for other household income on every file. Nothing in the 14-minute recording covers it.</p>
+  <ul class="check"><li>Business model<em>01:12</em></li><li>Sales and purchases<em>06:42</em></li><li>Existing loans<em>09:30</em></li><li>Other household income<em class="no">not asked</em></li></ul>
+  ${S.gap==='answered'?`<p class="msg">Arun K. replied: spouse earns Rs 12,000 a month (simulated reply). Line cleared.</p>`:
+   `<label for="q" class="why" style="display:block;margin:14px 0 6px">Question to Arun K., edit before sending</label><textarea id="q">Please confirm other household income for R. Selvi (spouse's work, rent, any other source), with an amount per month.</textarea>
+   <div class="act"><button class="pri" id="ask" ${S.gap==='asked'?'disabled':''}>${S.gap==='asked'?'Waiting for reply':'Send to Arun K.'}</button></div>`}`}
+ else if(l.a){
+  h=`<h3>${esc(l.k)}: matched</h3><p class="why">Two independent sources agree, so this line needed no review.</p>
+  <div class="pair"><div class="ex"><div class="lab"><span>${esc(l.a[0])}</span></div>${esc(l.a[1])}</div><div class="ex"><div class="lab"><span>${esc(l.b[0])}</span></div><span class="quote" style="margin:0">${esc(l.b[1])}</span></div></div>
+  <p class="okline">Cleared by source match</p>`}
+ else if(sel==='dsr'&&dsr(salesVal())>60){h=`<h3>Debt service ratio above the policy cap</h3><p class="why">With the bank average as sales, the ratio is ${dsr(salesVal())}% against a 60% cap. The memo can't be approved as it stands.</p><div class="act"><button class="sec" id="back">Review the sales decision</button></div>`}
+ else{h=`<h3>${esc(l.k)}</h3><p class="why">${esc(l.s)}.</p>`}
+ $('pane').innerHTML=h;bindPane();
+}
+function bindPane(){
+ const o=$('opts');if(o)o.onchange=e=>{pick=e.target.value;const r=pick==='ask'?null:dsr(+pick);$('r').textContent=r===null?'open':r+'%';$('r').className=r!==null&&r>60?'over':'';$('rn').textContent=r!==null&&r>60?'above the 60% policy cap':'policy cap 60%';$('save').disabled=false};
+ const sv=$('save');if(sv)sv.onclick=()=>{S.sales=pick;log.push([now(),pick==='ask'?'Sales: asked Arun K. to check the sales book':`Sales set to ${inr(pick)} (${pick==='420000'?'visit audio 06:42':'bank statement, 6-month average'})`]);toast('Decision saved to the log');next()};
+ const f=$('fix');if(f)f.onclick=()=>{S.pan='fix';log.push([now(),'PAN corrected to BXRPS1042K after format check on photo 2']);toast('PAN corrected');next()};
+ const rt=$('retake');if(rt)rt.onclick=()=>{S.pan='retake';log.push([now(),'PAN: asked Arun K. for a new photo of the card']);toast('Photo request sent (simulated)');render()};
+ const a=$('ask');if(a)a.onclick=()=>{S.gap='asked';log.push([now(),'Other household income: question sent to Arun K.']);render();
+  setTimeout(()=>{S.gap='answered';log.push([now(),'Arun K. replied: spouse earns Rs 12,000 a month (simulated)']);toast('Arun K. replied');render()},2500)};
+ const bk=$('back');if(bk)bk.onclick=()=>{S.sales=null;pick=null;sel='sales';log.push([now(),'Sales decision reopened']);render()};
+ const p=$('play');if(p)p.onclick=()=>toast('Plays 06:36 to 06:50 of the visit recording (not included in this concept)');
+}
+function next(){const n=['sales','pan','gap'].find(open);if(n)sel=n;render()}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+function render(){memo();$('tEv').setAttribute('aria-selected',tab==='ev');$('tLog').setAttribute('aria-selected',tab==='log');pane()}
+$('tEv').onclick=()=>{tab='ev';render()};$('tLog').onclick=()=>{tab='log';render()};
+$('approve').onclick=()=>{S.approved=true;log.push([now(),'Memo approved by you and sent for sanction']);tab='log';render();toast('Memo approved and sent for sanction')};
+render();
+}
+</script>
+</body>
+</html>
