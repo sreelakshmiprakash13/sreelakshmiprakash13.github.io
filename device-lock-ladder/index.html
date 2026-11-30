@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Restriction ladder for financed devices (concept)</title>
+<style>
+  :root{
+    --paper:#fbfdff; --ink:#1a1f29; --slate:#3f4550; --mute:#6b7280; --rule:#d9dee7;
+    --blue:#0d53d8; --mist:#edf2fb; --hold:#a15c07; --holdbg:#fff6e8;
+    --ok:#067647; --okbg:#ebf8f0; --stop:#b42318;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+  a{color:var(--blue)}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--slate)}
+  .bar b{color:var(--ink);font-weight:600}
+  .sample{background:var(--mist);color:var(--blue);padding:3px 10px;border-radius:999px;font-size:13px}
+
+  main{max-width:1120px;margin:0 auto;padding:28px 28px 40px}
+  .acct{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:24px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+  .acct h1{font-size:28px;font-weight:400;line-height:1.2;margin:0 0 4px}
+  .acct p{margin:0;color:var(--slate);font-size:14px}
+  .fig{font-size:13px;color:var(--mute)}
+  .fig strong{display:block;font-size:24px;font-weight:500;color:var(--ink)}
+  .fig strong.late{color:var(--stop)}
+
+  /* the ruler */
+  .ruler{padding:34px 0 18px}
+  .ruler h2,.col h2{font-size:17px;font-weight:600;margin:0 0 4px}
+  .ruler .help{margin:0 0 26px;color:var(--slate);font-size:14px}
+  .track{position:relative;height:118px;margin:0 14px}
+  .base{position:absolute;left:0;right:0;top:58px;height:4px;background:var(--rule);border-radius:2px}
+  .zone{position:absolute;top:58px;height:4px}
+  .z1{left:0;width:33.333%;background:#c8d1e0}
+  .z2{left:33.333%;width:33.333%;background:#f2c98a}
+  .z3{left:66.666%;width:33.334%;background:#e8a29b}
+  .gate{position:absolute;top:22px;bottom:22px;width:0;border-left:2px dashed var(--slate)}
+  .gate > span{position:absolute;top:74px;left:6px;font-size:12px;color:var(--slate);white-space:nowrap}
+  .tick{position:absolute;top:96px;font-size:12px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+  .short{display:none}
+  .tick.start{transform:none}.tick.end{transform:translateX(-100%)}
+  .pin{position:absolute;top:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--ink);white-space:nowrap}
+  .pin i{display:block;width:2px;height:22px;background:var(--blue);margin-top:2px}
+    .pin.miss{top:65px;color:var(--stop);font-size:13px;line-height:1;background:var(--paper);padding:2px 1px}
+  .pin.paid{top:66px;width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--paper)}
+  .marker{position:absolute;top:44px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;pointer-events:none;box-shadow:0 0 0 4px var(--paper)}
+  input[type=range]{position:absolute;left:-14px;right:-14px;width:calc(100% + 28px);top:40px;height:40px;margin:0;opacity:0;cursor:ew-resize}
+  .todayline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--slate)}
+  .todayline strong{color:var(--ink);font-size:16px}
+  .stepper{margin-left:auto;display:flex;gap:6px}
+  .stepper button{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:5px 12px;color:var(--ink)}
+
+  .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding-top:26px;border-top:1px solid var(--rule)}
+  .col .help{margin:0 0 18px;color:var(--slate);font-size:14px}
+
+  /* the ladder: each step sits one rung lower */
+  .rung{position:relative;padding:14px 16px 14px 18px;border-left:4px solid var(--rule);margin-bottom:10px;background:#fff}
+  .rung:nth-child(2){margin-left:22px}
+  .rung:nth-child(3){margin-left:44px}
+  .rung h3{font-size:15px;font-weight:600;margin:0 0 2px}
+  .rung p{margin:0;font-size:14px;color:var(--slate)}
+  .rung .why{margin-top:8px;font-size:13.5px}
+  .rung.allowed{border-left-color:var(--blue)}
+  .rung.waiting{border-left-color:var(--hold)}
+  .rung.waiting .why{color:var(--hold)}
+  .rung.applied{border-left-color:var(--stop)}
+  .rung.applied .why{color:var(--stop)}
+  .rung.restoring{border-left-color:var(--ok)}
+  .rung.restoring .why{color:var(--ok)}
+  .rung button{margin-top:10px;border:0;border-radius:8px;padding:8px 14px;background:var(--blue);color:#fff}
+  .never{margin:18px 0 0;padding:12px 16px;background:var(--okbg);color:var(--ok);font-size:14px;border-radius:10px}
+  .never strong{color:var(--ink);font-weight:600}
+
+  .pay{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+  .pay h3{font-size:15px;margin:0 0 8px;font-weight:600}
+  .pay button{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:8px;color:var(--ink)}
+  .pay button span{display:block;font-size:13px;color:var(--mute)}
+  .clock{display:none;align-items:center;gap:14px;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--okbg)}
+  .clock.on{display:flex}
+  .clock svg{flex:none}
+  .clock p{margin:0;font-size:14px;color:var(--ink)}
+
+  .log{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .log li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+  .log li .d{color:var(--mute);font-size:13px}
+  .log li em{font-style:normal;display:block;color:var(--slate);font-size:13px;margin-top:2px}
+  .log li.new{animation:flash 1.6s ease-out}
+  @keyframes flash{from{background:var(--mist)}to{background:transparent}}
+
+  /* confirm sheet */
+  .veil{position:fixed;inset:0;background:rgba(26,31,41,.45);display:none;align-items:center;justify-content:center;padding:20px}
+  .veil.on{display:flex}
+  .sheet{background:#fff;max-width:520px;width:100%;border-radius:14px;padding:24px}
+  .sheet h3{margin:0 0 4px;font-size:19px;font-weight:600}
+  .sheet > p{margin:0 0 16px;color:var(--slate);font-size:14px}
+  .checks{list-style:none;padding:0;margin:0 0 18px}
+  .checks li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+  .checks li b{color:var(--ok)}
+  .actions{display:flex;gap:10px;justify-content:flex-end}
+  .actions button{border-radius:8px;padding:9px 16px;border:1px solid var(--rule);background:#fff;color:var(--ink)}
+  .actions .go{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  footer{max-width:1120px;margin:0 auto;padding:18px 28px 36px;color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+  footer p{margin:0 0 4px}
+
+  @media (max-width:860px){
+    .acct{grid-template-columns:1fr 1fr}
+    .acct > div:first-child{grid-column:1/-1}
+    .cols{grid-template-columns:1fr;gap:28px}
+    .rung:nth-child(2){margin-left:12px}.rung:nth-child(3){margin-left:24px}
+    .pin{font-size:11px}
+    .gate > span{font-size:11px}
+    .long{display:none}.short{display:inline}
+    .bar{padding:12px 16px}main{padding:20px 16px 32px}footer{padding:16px}
+  }
+  @media (prefers-reduced-motion:reduce){.log li.new{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div>Device loans / <b>DL-20431</b></div>
+  <span class="sample">Sample data</span>
+</div>
+
+<main>
+  <section class="acct">
+    <div>
+      <h1>Sample borrower</h1>
+      <p>Android phone financed by this loan. IMEI ending 4157, matched at sale. Agreement clause 7.2 sets the restriction order.</p>
+    </div>
+    <div class="fig">EMI<strong>₹1,499</strong>6 months, Autopay</div>
+    <div class="fig">Overdue<strong class="late" id="overdue">₹2,998</strong><span id="overdueNote">2 EMIs</span></div>
+    <div class="fig">Days past due<strong id="dpdBig">34</strong><span id="dpdNote">since EMI 2 failed</span></div>
+  </section>
+
+  <section class="ruler" aria-labelledby="rulerTitle">
+    <h2 id="rulerTitle">Where this account is</h2>
+    <p class="help">Drag the dark marker to see what the rules allow on any day. Flags above the line are notices served; marks below are failed debits.</p>
+    <div class="track" id="track">
+      <div class="base"></div>
+      <div class="zone z1"></div><div class="zone z2"></div><div class="zone z3"></div>
+      <div class="gate" style="left:33.333%"><span><span class="long">Day 30: first step possible</span><span class="short">Day 30</span></span></div>
+      <div class="gate" style="left:66.666%"><span><span class="long">Day 60: full set possible</span><span class="short">Day 60</span></span></div>
+      <div id="pins"></div>
+      <div class="tick start" style="left:0">Day 0</div>
+      <div class="tick end" style="left:100%">Day 90</div>
+      <div class="marker" id="marker">34</div>
+      <input type="range" id="day" min="0" max="90" value="34" aria-label="Days past due">
+    </div>
+    <div class="todayline">
+      <strong id="todayText">Day 34</strong>
+      <span id="todaySub"></span>
+      <div class="stepper">
+        <button type="button" data-jump="-1" aria-label="One day earlier">−1 day</button>
+        <button type="button" data-jump="1" aria-label="One day later">+1 day</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="col">
+      <h2>What you can do today</h2>
+      <p class="help">Each step opens only when its day has come and a notice naming it has been served. The order comes from the loan agreement.</p>
+      <div id="ladder"></div>
+      <p class="never"><strong>Never restricted:</strong> incoming calls, SMS, emergency SOS, government alerts, and the UPI app the borrower needs to pay.</p>
+
+      <div class="pay">
+        <h3>Record a payment</h3>
+        <button type="button" id="payFull">Autopay retry succeeds: ₹2,998<span>Clears the overdue. Restore must finish within one hour.</span></button>
+        <button type="button" id="payPart">Partial recovery from account: ₹900<span>Reduces the overdue. Steps already applied stay.</span></button>
+        <div class="clock" id="clock" role="status" aria-live="polite">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" fill="none" stroke="#cfe9da" stroke-width="5"/>
+            <circle id="arc" cx="22" cy="22" r="19" fill="none" stroke="#067647" stroke-width="5" stroke-dasharray="119.4" stroke-dashoffset="0" transform="rotate(-90 22 22)" stroke-linecap="round"/>
+          </svg>
+          <p id="clockText"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h2>Evidence log</h2>
+      <p class="help">Written on every event and step, never edited. This is what compliance shows when asked why a phone was restricted.</p>
+      <ul class="log" id="log"></ul>
+    </div>
+  </section>
+</main>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h3 id="sheetTitle">Apply step</h3>
+    <p id="sheetSub"></p>
+    <ul class="checks" id="checks"></ul>
+    <div class="actions">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="button" class="go" id="confirm">Apply step</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Concept by Sreelakshmi Prakash, not affiliated with RocketPay. Sample data only; no real borrower, device or lender.</p>
+  <p>Day thresholds summarised from RBI's recovery directions of 6 Aug 2026 (for NBFCs, in force from 1 Jan 2027). The steps shown are an example; each loan agreement sets its own order.</p>
+</footer>
+
+<script>
+const EMI = 1499;
+
+// Account history, in days past the first missed due date.
+const NOTICES = [
+  { day: 6,  text: "Notice of dues served by SMS and email", namesSteps: [1, 2, 3] },
+  { day: 25, text: "Second notice served: step 1 possible from day 30", namesSteps: [1, 2, 3] }
+];
+const MISSED = [ { day: 0, text: "EMI 2 Autopay debit failed" }, { day: 3, text: "Retry failed" }, { day: 30, text: "EMI 3 debit failed" }, { day: 60, text: "EMI 4 debit failed" } ];
+
+const STEPS = [
+  { id: 1, minDay: 30, title: "Payment reminder on unlock",
+    what: "Full-screen reminder with the amount due and a pay button each time the phone is unlocked. Dismissable after 10 seconds." },
+  { id: 2, minDay: 30, after: { step: 1, days: 7 }, title: "Restrict non-essential apps",
+    what: "Blocks new app installs, games and video apps. Banking, UPI and maps stay open." },
+  { id: 3, minDay: 60, title: "Full agreed set, including outgoing calls",
+    what: "Outgoing calls limited to emergency numbers, on top of steps 1 and 2." }
+];
+
+const state = { day: 34, applied: {}, paid: 0, payments: [], restoreAt: null, restored: false, events: [] };
+
+function overdueOn(day) {
+  const emisMissed = day >= 60 ? 3 : day >= 30 ? 2 : 1;
+  return Math.max(0, emisMissed * EMI - state.paid);
+}
+
+function noticesBy(day) { return NOTICES.filter(n => n.day <= day); }
+
+// Decides what an officer may do with one step on a given day.
+// step: { id, minDay, after?: { step, days } }   e.g. step 2 needs step 1 applied 7 days earlier
+// ctx:  { day, overdue (rupees), notices: [{ day, namesSteps: [ids] }], applied: { stepId: dayApplied } }
+// Return { state: "allowed" | "waiting" | "applied", reason: "text the officer sees" }
+function stepStatus(step, ctx) {
+  if (ctx.applied[step.id] !== undefined) return { state: "applied", reason: "Applied on day " + ctx.applied[step.id] + "." };
+  if (ctx.overdue === 0) return { state: "waiting", reason: "Nothing overdue. No step needed." };
+  const notice = ctx.notices.find(n => n.namesSteps.includes(step.id));
+  if (!notice) return { state: "waiting", reason: "Waiting: no notice naming this step has been served." };
+  if (ctx.day < step.minDay) return { state: "waiting", reason: "Waiting until day " + step.minDay + "." };
+  if (step.after) {
+    const prev = ctx.applied[step.after.step];
+    if (prev === undefined) return { state: "waiting", reason: "Waiting: step " + step.after.step + " must be applied first." };
+    if (ctx.day < prev + step.after.days) return { state: "waiting", reason: "Waiting until day " + (prev + step.after.days) + ", " + step.after.days + " days after step " + step.after.step + "." };
+  }
+  return { state: "allowed", reason: "Allowed today. Notice served on day " + notice.day + "." };
+}
+
+const fmt = n => "₹" + n.toLocaleString("en-IN");
+
+function render() {
+  const day = state.day;
+  const overdue = overdueOn(day);
+  const pct = d => (d / 90) * 100;
+
+  document.getElementById("marker").style.left = pct(day) + "%";
+  document.getElementById("marker").textContent = day;
+  document.getElementById("day").value = day;
+  document.getElementById("dpdBig").textContent = overdue ? day : 0;
+  document.getElementById("dpdNote").textContent = overdue ? "since EMI 2 failed" : "overdue cleared";
+  document.getElementById("overdue").textContent = fmt(overdue);
+  document.getElementById("overdue").classList.toggle("late", overdue > 0);
+  const emis = Math.round(overdue / EMI * 10) / 10;
+  document.getElementById("overdueNote").textContent = overdue ? (Number.isInteger(emis) ? emis + " EMIs" : "part of " + Math.ceil(emis) + " EMIs") : "nothing due";
+  document.getElementById("todayText").textContent = "Day " + day;
+  const zone = day < 30 ? "Notices only. No restriction before day 30." : day < 60 ? "Gradual steps allowed once notices are served." : "The full agreed set is allowed.";
+  document.getElementById("todaySub").textContent = zone;
+
+  const pins = NOTICES.map(n => `<div class="pin" style="left:${pct(n.day)}%"><span class="long">Notice, day ${n.day}</span><span class="short">Notice</span><i></i></div>`)
+    .concat(MISSED.map(m => `<div class="pin miss" style="left:${pct(m.day)}%" title="${m.text}">✕</div>`))
+    .concat(state.payments.map(p => `<div class="pin paid" style="left:${pct(p.day)}%" title="Paid ${fmt(p.amt)}"></div>`));
+  document.getElementById("pins").innerHTML = pins.join("");
+
+  const ctx = { day, overdue, notices: noticesBy(day), applied: state.applied };
+  document.getElementById("ladder").innerHTML = STEPS.map(s => {
+    let st = stepStatus(s, ctx);
+    if (state.applied[s.id] !== undefined && state.restoreAt !== null) {
+      st = state.restored
+        ? { state: "restoring", reason: "Restored " + state.restoreMins + " min after payment, within the one-hour limit." }
+        : { state: "restoring", reason: "Overdue cleared. Restore queued." };
+    }
+    const btn = st.state === "allowed" ? `<button type="button" data-apply="${s.id}">Review and apply step ${s.id}</button>` : "";
+    return `<div class="rung ${st.state}"><h3>Step ${s.id}: ${s.title}</h3><p>${s.what}</p><p class="why">${st.reason}</p>${btn}</div>`;
+  }).join("");
+
+  const log = [];
+  MISSED.filter(m => m.day <= day).forEach(m => log.push({ day: m.day, text: m.text }));
+  noticesBy(day).forEach(n => log.push({ day: n.day, text: n.text, note: "Names steps " + n.namesSteps.join(", ") + " and the days they can start." }));
+  state.events.filter(e => e.day <= day).forEach(e => log.push(e));
+  log.sort((a, b) => b.day - a.day || (b.seq || 0) - (a.seq || 0));
+  document.getElementById("log").innerHTML = log.map(e =>
+    `<li class="${e.fresh ? "new" : ""}"><span class="d">Day ${e.day}</span><span>${e.text}${e.note ? `<em>${e.note}</em>` : ""}</span></li>`).join("");
+  state.events.forEach(e => e.fresh = false);
+
+  document.getElementById("payFull").innerHTML = overdue ? `Autopay retry succeeds: ${fmt(overdue)}<span>Clears the overdue. Restore must finish within one hour.</span>` : `Autopay retry<span>Nothing overdue.</span>`;
+  document.getElementById("payPart").innerHTML = overdue ? `Partial recovery from account: ${fmt(Math.min(900, overdue))}<span>Reduces the overdue. Steps already applied stay.</span>` : `Partial recovery<span>Nothing overdue.</span>`;
+  document.getElementById("payFull").disabled = overdue === 0;
+  document.getElementById("payPart").disabled = overdue === 0;
+}
+
+let seq = 0;
+function addEvent(text, note) { state.events.push({ day: state.day, text, note, seq: ++seq, fresh: true }); }
+
+document.getElementById("day").addEventListener("input", e => { state.day = +e.target.value; render(); });
+document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+  state.day = Math.min(90, Math.max(0, state.day + +b.dataset.jump)); render();
+}));
+
+let pending = null;
+document.getElementById("ladder").addEventListener("click", e => {
+  const id = e.target.dataset.apply; if (!id) return;
+  pending = STEPS.find(s => s.id === +id);
+  const n = noticesBy(state.day).filter(x => x.namesSteps.includes(pending.id));
+  document.getElementById("sheetTitle").textContent = "Apply step " + pending.id + ": " + pending.title;
+  document.getElementById("sheetSub").textContent = "These checks are saved to the evidence log with the step.";
+  const checks = [
+    "Device was financed by this loan (IMEI ending 4157 matched at sale)",
+    "Agreement clause 7.2 allows this step in this order",
+    "Notice naming this step served on day " + n[0].day,
+    "Day " + state.day + " is on or after day " + pending.minDay,
+    "Incoming calls, SMS, SOS, government alerts and UPI stay open"
+  ];
+  document.getElementById("checks").innerHTML = checks.map(c => `<li><b>✓</b><span>${c}</span></li>`).join("");
+  document.getElementById("veil").classList.add("on");
+  document.getElementById("confirm").focus();
+});
+function closeSheet() { document.getElementById("veil").classList.remove("on"); pending = null; }
+document.getElementById("cancel").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+document.getElementById("confirm").addEventListener("click", () => {
+  state.applied[pending.id] = state.day;
+  addEvent("Step " + pending.id + " applied: " + pending.title, "All 5 checks passed. Officer: sample user.");
+  closeSheet(); render();
+});
+
+document.getElementById("payPart").addEventListener("click", () => {
+  const amt = Math.min(900, overdueOn(state.day));
+  state.paid += amt; state.payments.push({ day: state.day, amt });
+  addEvent("Partial recovery " + fmt(amt) + " from account", "Overdue now " + fmt(overdueOn(state.day)) + ". Applied steps stay; the next step's dates do not move.");
+  render();
+});
+
+document.getElementById("payFull").addEventListener("click", () => {
+  const amt = overdueOn(state.day);
+  state.paid += amt; state.payments.push({ day: state.day, amt });
+  addEvent("Autopay retry succeeded: " + fmt(amt), "Overdue cleared.");
+  const hadSteps = Object.keys(state.applied).length > 0;
+  if (!hadSteps) { render(); return; }
+  state.restoreAt = Date.now(); state.restored = false;
+  addEvent("Restore started: one-hour limit running", "Payment realised at the bank; restore sent to the device.");
+  const clock = document.getElementById("clock"), arc = document.getElementById("arc"), txt = document.getElementById("clockText");
+  clock.classList.add("on");
+  let left = 60;
+  txt.textContent = "Restore running: 60 min left on the one-hour limit.";
+  render();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = setInterval(() => {
+    left -= 1;
+    arc.setAttribute("stroke-dashoffset", (119.4 * (60 - left) / 60).toFixed(1));
+    txt.textContent = "Restore running: " + left + " min left on the one-hour limit.";
+    if (left <= 58) {
+      clearInterval(tick);
+      state.restored = true; state.restoreMins = 60 - left;
+      txt.textContent = "Device confirmed restored " + state.restoreMins + " min after payment.";
+      addEvent("Device confirmed restored", "Took " + state.restoreMins + " min. Within the one-hour limit.");
+      render();
+    }
+  }, reduce ? 50 : 900);
+});
+
+render();
+</script>
+</body>
+</html>
