@@ -2,7 +2,7 @@
 :root{
   --bg:#F1EBE1; --paper:#FBF8F2; --ink:#2A1F1A; --muted:#6B5E54; --line:#DDD3C4;
   --accent:#2F5BEA; --accent-soft:#E4E9F8; --on-accent:#FFFFFF;
-  --indigo:#5C5F9E; --teal:#467366; --orange:#A9573A; --on-proj:#FBF8F2;
+  --indigo:#5C5F9E; --teal:#467366; --orange:#A9573A; --plum:#8A4A7A; --on-proj:#FBF8F2;
   --indigo-soft:#E4E9F8; --teal-soft:#E4E9F8; --orange-soft:#E4E9F8;
   --tape:#D9C7A8; --shadow:rgba(42,31,26,.16);
   --display:'Bricolage Grotesque',system-ui,sans-serif;
@@ -15,18 +15,19 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1A1512; --paper:#231C18; --ink:#F1EBE1; --muted:#B3A69B; --line:#3A302A;
   --accent:#8EA8FF; --accent-soft:#232B45; --on-accent:#1A1512;
-  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --on-proj:#1A1512;
+  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --plum:#C98DBB; --on-proj:#1A1512;
   --indigo-soft:#232B45; --teal-soft:#232B45; --orange-soft:#232B45;
   --tape:#5A4A36; --shadow:rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1A1512; --paper:#231C18; --ink:#F1EBE1; --muted:#B3A69B; --line:#3A302A;
   --accent:#8EA8FF; --accent-soft:#232B45; --on-accent:#1A1512;
-  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --on-proj:#1A1512;
+  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --plum:#C98DBB; --on-proj:#1A1512;
   --indigo-soft:#232B45; --teal-soft:#232B45; --orange-soft:#232B45;
   --tape:#5A4A36; --shadow:rgba(0,0,0,.5); color-scheme:dark}
 /* Two neutrals carry the page; cobalt is the one accent. The project's muted colour marks only its tab and header edge. */
 body.teal{--p:var(--teal)}
 body.orange{--p:var(--orange)}
+body.plum{--p:var(--plum)}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;

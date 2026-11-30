@@ -18,7 +18,7 @@ if(document.fonts&&document.fonts.load){document.fonts.load('1em Allura').then(f
 :root{
   --bg:#F1EBE1; --paper:#FBF8F2; --ink:#2A1F1A; --muted:#6B5E54; --line:#DDD3C4;
   --accent:#2F5BEA; --accent-soft:#E4E9F8; --on-accent:#FFFFFF;
-  --indigo:#5C5F9E; --teal:#467366; --orange:#A9573A; --on-proj:#FBF8F2;
+  --indigo:#5C5F9E; --teal:#467366; --orange:#A9573A; --plum:#8A4A7A; --on-proj:#FBF8F2;
   --indigo-soft:#E4E9F8; --teal-soft:#E4E9F8; --orange-soft:#E4E9F8;
   --tape:#D9C7A8; --shadow:rgba(42,31,26,.16); --dot:#DDD3C4;
   --display:'Bricolage Grotesque',system-ui,sans-serif;
@@ -30,13 +30,13 @@ if(document.fonts&&document.fonts.load){document.fonts.load('1em Allura').then(f
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1A1512; --paper:#231C18; --ink:#F1EBE1; --muted:#B3A69B; --line:#3A302A;
   --accent:#8EA8FF; --accent-soft:#232B45; --on-accent:#1A1512;
-  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --on-proj:#1A1512;
+  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --plum:#C98DBB; --on-proj:#1A1512;
   --indigo-soft:#232B45; --teal-soft:#232B45; --orange-soft:#232B45;
   --tape:#5A4A36; --shadow:rgba(0,0,0,.5); --dot:#2E2622; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1A1512; --paper:#231C18; --ink:#F1EBE1; --muted:#B3A69B; --line:#3A302A;
   --accent:#8EA8FF; --accent-soft:#232B45; --on-accent:#1A1512;
-  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --on-proj:#1A1512;
+  --indigo:#9A9DDB; --teal:#7FB3A4; --orange:#E0916F; --plum:#C98DBB; --on-proj:#1A1512;
   --indigo-soft:#232B45; --teal-soft:#232B45; --orange-soft:#232B45;
   --tape:#5A4A36; --shadow:rgba(0,0,0,.5); --dot:#2E2622; color-scheme:dark}
 
@@ -84,10 +84,11 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,78px);l
 h2 .s{font-family:var(--sig);font-weight:400;letter-spacing:0;color:var(--muted);font-size:.7em;margin-left:.2em}
 .sub{color:var(--muted);margin:12px 0 0}
 
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px}
 .fold{--c:var(--indigo);--cs:var(--indigo-soft);appearance:none;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
 .fold.teal{--c:var(--teal);--cs:var(--teal-soft)}
 .fold.orange{--c:var(--orange);--cs:var(--orange-soft)}
+.fold.plum{--c:var(--plum);--cs:var(--indigo-soft)}
 .icon{position:relative;aspect-ratio:1.32;max-width:100%;margin-bottom:16px}
 .icon .back{position:absolute;inset:8% 0 0 0;background:var(--c);border-radius:6px 16px 16px 16px;filter:brightness(.86)}
 .icon .back::before{content:"";position:absolute;left:0;top:-11%;width:40%;height:14%;background:inherit;border-radius:10px 14px 0 0}
@@ -102,7 +103,7 @@ h2 .s{font-family:var(--sig);font-weight:400;letter-spacing:0;color:var(--muted)
 .fold .name{display:block;font-family:var(--display);font-weight:800;font-size:clamp(19px,2vw,24px);line-height:1.15;letter-spacing:-.02em}
 .fold .tag{display:block;color:var(--muted);font-size:14px;margin-top:4px}
 .fold[aria-pressed="true"] .name{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:5px}
-@media (max-width:640px){.shelf{gap:12px;margin-top:28px}.icon .sheet span,.icon .front i{display:none}.fold .name{font-size:15px}.fold .tag{font-size:12px}}
+@media (max-width:640px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.icon .sheet span,.icon .front i{display:none}.fold .name{font-size:15px}.fold .tag{font-size:12px}}
 
 /* BOARD */
 .board{--c:var(--accent);--cs:var(--accent-soft);margin-top:34px;background:var(--paper);border-radius:26px;padding:clamp(20px,3.5vw,40px);box-shadow:0 1px 0 var(--line);position:relative}
@@ -292,7 +293,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 
 <section id="work">
   <h2>Work <span class="s">pick a folder</span></h2>
-  <p class="sub">Three solo projects across lending, AI and e-commerce. Each one goes from evidence to a decision and a way to test it.</p>
+  <p class="sub">Four solo projects across lending, AI, payments and e-commerce. Each one goes from evidence to a decision and a way to test it.</p>
 
   <div class="shelf" role="group" aria-label="Projects">
     <button class="fold" type="button" aria-pressed="true" aria-controls="p1" data-board="p1">
@@ -309,6 +310,11 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
       <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>37%</b><span>unhappy: cleaning gap</span></div><div class="front"><i>E-commerce</i></div></div>
       <span class="name">Dishwasher fit check</span>
       <span class="tag">Discovery and redesign · Aug 2026</span>
+    </button>
+    <button class="fold plum" type="button" aria-pressed="false" aria-controls="p4" data-board="p4">
+      <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>6 of 29</b><span>mistakes caught by limits alone</span></div><div class="front"><i>AI · Payments</i></div></div>
+      <span class="name">Did the agent buy what I asked for?</span>
+      <span class="tag">AI agent checkout check · Nov 2026</span>
     </button>
   </div>
 
@@ -406,6 +412,38 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
     <div class="change"><span class="lbl">What I'd do differently</span><p>Reviews only come from buyers. I'd add Amazon reviews, have a second person tag a sample, and time the 60 seconds with real shoppers.</p></div>
     <div class="collage"><span class="mono">From the work · Figma prototype</span><div class="pile phones"><img src="img/d1.webp" alt="Product page with the fit check entry"><img src="img/d2.webp" alt="Your cooking: household size and vessels"><img src="img/d4.webp" alt="Result: fit with prep, what will and will not clean"><img src="img/d5.webp" alt="Models that fit your answers"></div></div>
     <div class="links"><a class="main" href="case/dishwasher-fit-check.html">Read the case study</a><a href="https://www.figma.com/design/P4HUX6XmuZWohFMv94StlU">Prototype</a></div>
+  </article>
+
+  <!-- Board 4 -->
+  <article class="board plum" id="p4" hidden>
+    <div class="bhead"><h3>Did the AI agent buy what I asked for?</h3><span class="pill">Simulation · scripted and live agent</span></div>
+    <div class="grid">
+      <div class="col">
+        <div class="n"><span class="lbl">Problem</span><p>AI agents are starting to pay by UPI. The guardrails people talk about are money limits, but most grocery mistakes (wrong variant, an added item, a changed price) sit inside the budget.</p></div>
+        <div class="n"><span class="lbl">My role</span><p>Solo. I wrote the 16-requirement BRD, froze the test set before any rule existed, ran the live agent in Colab and labelled borderline orders blind. An AI builder coded the rules from my BRD.</p></div>
+        <div class="n"><span class="lbl">Decision</span><p>Compare what you asked for, the agent's cart and the store's checkout. Pay, ask, block or open a dispute, and ask only when something differs.</p></div>
+        <div class="n"><span class="lbl">Trade-off</span><p>More asks catch more mistakes but train people to tap approve. Ask rate is the guardrail.</p></div>
+      </div>
+      <div class="mock" aria-label="Results">
+        <div class="res">
+          <span class="lbl">40 held-out test orders</span>
+          <div class="v">29 of 29</div>
+          <div class="row"><span>Limits only</span><span>6 of 29</span></div>
+          <div class="row"><span>Full check</span><span>29 of 29</span></div>
+          <div class="row"><span>Correct orders stopped</span><span>0 of 8</span></div>
+          <div class="row"><span>Live agent flagged its own</span><span>0 of 13</span></div>
+        </div>
+        <div class="cap">Scripted orders test the rules' logic; the live run is small (13 wrong carts).</div>
+      </div>
+      <div class="measure">
+        <span class="lbl">How I'd test it next</span>
+        <div class="kpi"><b>Shadow mode</b><span>log what the check would do on a partner's agent orders, without stopping payments</span></div>
+        <div class="kpi"><b>Complaints</b><span>wrong-item complaints per agent order: the main metric</span></div>
+        <div class="kpi"><b>Ask rate</b><span>guardrail: if asks rise, people stop reading them</span></div>
+      </div>
+    </div>
+    <div class="change"><span class="lbl">What I'd do differently</span><p>Use a real store catalogue, and a different model for the shopping list than for the agent, so they don't share mistakes.</p></div>
+    <div class="links"><a class="main" href="case/agent-checkout.html">Read the case study</a><a href="https://claude.ai/artifact/MpcrxphcZJQLroVNQGkbkj">Replay app</a><a href="https://colab.research.google.com/drive/1-jFAIUSZ53OglmuLcSqlGxKPlylMV6pb?usp=sharing">Colab notebook</a></div>
   </article>
 </section>
 
