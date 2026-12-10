@@ -7,12 +7,13 @@
 <meta name="description" content="A KYC study across Navi, KreditBee and Money View: borrowers whose PAN is tied to an old mobile number hit a recovery gap many lending apps share. A self-serve account move with a live selfie and a reverse ₹1 UPI check, with an A/B test plan.">
 <meta property="og:title" content="Why borrowers who changed their phone number can't finish KYC">
 <meta property="og:image" content="https://sreelakshmiprakash13.github.io/og.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="case.css">
 </head>
 <body class="teal">
 <div class="wrap">
 <nav><a href="../#work">← All work</a><a href="../">Sreelakshmi Prakash</a><a href="../#contact">Contact</a></nav>
+<main>
 
 <header class="hero">
   <span class="tab"><span>KYC study</span><span>Fintech onboarding</span></span>
@@ -40,7 +41,7 @@
 </header>
 
 <section>
-  <h2><span class="n">01 · Problem</span>A common recovery gap at KYC</h2>
+  <h2><span class="n">Problem</span>A common recovery gap at KYC</h2>
   <p>Borrowers who changed their mobile number, or use two SIMs, try to sign up on the new number and are told their PAN is already in use. The PAN stays tied to an older account and number, and there is no self-serve way to re-link it. KreditBee's FAQ lists the two routes available today: log in with the old number, or email support. CKYC and Aadhaar OTPs go to the number on file, so the official records don't help either.</p>
   <div class="who">
     <div class="card"><span class="lbl">Who it's for</span><p>Returning borrowers with no active loan whose PAN is tied to an older account and a number they no longer have, or a second SIM.</p></div>
@@ -49,7 +50,7 @@
 </section>
 
 <section>
-  <h2><span class="n">02 · Evidence</span>40 reviews about the KYC step</h2>
+  <h2><span class="n">Evidence</span>40 reviews about the KYC step</h2>
   <p>I pulled 567 Play Store reviews that mention KYC (Sep–Oct 2026), analysed 102 of them, and found 40 about the KYC step itself. Every count below is out of those 40.</p>
   <div class="tablewrap"><table>
     <tr><th>What reviewers hit at KYC</th><th>Reviews (of 40)</th><th>Blocked</th></tr>
@@ -65,7 +66,7 @@
 </section>
 
 <section>
-  <h2><span class="n">03 · Options</span>Six options, one chosen</h2>
+  <h2><span class="n">Options</span>Six options, one chosen</h2>
   <div class="tablewrap"><table>
     <tr><th>Option</th><th>Verdict</th></tr>
     <tr><td>Log in with the old number</td><td>Kept as path A, only when the old number is still active</td></tr>
@@ -78,7 +79,7 @@
 </section>
 
 <section>
-  <h2><span class="n">04 · Solution</span>Move the account, safely</h2>
+  <h2><span class="n">Solution</span>Move the account, safely</h2>
   <div class="try" id="kycviewer">
     <span class="lbl">Try it</span><h3>Tap through the recovery flow</h3>
     <div class="viewer">
@@ -108,7 +109,7 @@
 </section>
 
 <section>
-  <h2><span class="n">05 · Metrics</span>How I'd know it works</h2>
+  <h2><span class="n">Metrics</span>How I'd know it works</h2>
   <div class="who">
     <div class="card"><span class="lbl">A/B test</span><p>Locked users only, split 50/50 when the lock is detected. <b>Primary metric:</b> KYC completed within 7 days. <b>Guardrails:</b> disputed recoveries or fraud flags within 30 days, KYC pass rate, approval rate, with a fraud stop rule.</p></div>
     <div class="card"><span class="lbl">Sample size</span><p>About 200 locked users per group to detect a lift from an assumed 10% to 20%, at 5% significance and 80% power. At a 1% lock rate that is about 40,000 KYC starts, so it needs a lender with real volume.</p></div>
@@ -117,7 +118,7 @@
 </section>
 
 <section>
-  <h2><span class="n">06 · Consent check</span>RBI and DPDP readiness</h2>
+  <h2><span class="n">Consent check</span>RBI and DPDP readiness</h2>
   <div class="tablewrap wide"><table>
     <tr><th>Check</th><th>App A</th><th>App B</th><th>App C</th></tr>
     <tr><td>Consent separate from terms</td><td>Bundled</td><td>Bundled</td><td>Separate, but all required</td></tr>
@@ -128,7 +129,7 @@
 </section>
 
 <section>
-  <h2><span class="n">07 · Limits</span>What this does and doesn't show</h2>
+  <h2><span class="n">Limits</span>What this does and doesn't show</h2>
   <ul>
     <li>Reviews show the gap exists, not how common it is. Only the lender can see how many KYC starts hit "PAN already in use".</li>
     <li>Reviews are self-selected, and keyword matching misses reviews in Hindi script. The tags were drafted with AI in a single pass.</li>
@@ -147,7 +148,10 @@
   <a href="ai-kyc-eval.html"><span class="mono">Previous project</span><b>When should a lender trust AI to read KYC documents?</b></a>
   <a href="dishwasher-fit-check.html"><span class="mono">Next project</span><b>Will a dishwasher work for my cooking and my kitchen?</b></a>
 </div>
+</main>
 <footer>© Sreelakshmi Prakash</footer>
 </div>
+<script src="../lightbox.js"></script>
+<script src="case.js"></script>
 </body>
 </html>

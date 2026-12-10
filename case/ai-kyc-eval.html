@@ -7,12 +7,13 @@
 <meta name="description" content="An evaluation of AI-read PAN and Aadhaar uploads and the routing rule it led to: format checks plus a 0.95 confidence floor auto-accepted 96% of 72 test uploads with zero wrong documents let through.">
 <meta property="og:title" content="When should a lender trust AI to read KYC documents?">
 <meta property="og:image" content="https://sreelakshmiprakash13.github.io/og.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="case.css">
 </head>
 <body>
 <div class="wrap">
 <nav><a href="../#work">← All work</a><a href="../">Sreelakshmi Prakash</a><a href="../#contact">Contact</a></nav>
+<main>
 
 <header class="hero">
   <span class="tab"><span>AI evaluation</span><span>Lending</span></span>
@@ -40,7 +41,7 @@
 </header>
 
 <section>
-  <h2><span class="n">01 · Problem</span>The question isn't "how accurate is the model?"</h2>
+  <h2><span class="n">Problem</span>The question isn't "how accurate is the model?"</h2>
   <p>In UAT on a lending platform, I saw that OCR was reliable on PDFs and less reliable on scanned copies, a common pattern for document OCR. Borrowers on the upload path send scans and phone photos, not clean PDFs.</p>
   <div class="who">
     <div class="card"><span class="lbl">Who it's for</span><p>Borrowers who reach the upload fallback because DigiLocker, Aadhaar OTP and CKYC didn't work for them, and the ops reviewers who check flagged documents.</p></div>
@@ -49,14 +50,14 @@
 </section>
 
 <section>
-  <h2><span class="n">02 · Method</span>A test set built so the hard cases are known</h2>
+  <h2><span class="n">Method</span>A test set built so the hard cases are known</h2>
   <p>12 fictional people and 24 specimen documents (12 PAN, 12 Aadhaar), each saved as a digital PDF, a simulated scan and a simulated phone photo: 72 uploads with a ground-truth answer key and no real data. I built in the hard cases on purpose: names with initials, look-alike characters (O and 0, I and 1, S and 5, B and 8), and dates where the day and month are both 12 or less.</p>
   <p>Model: Gemini 3.5 Flash-Lite, the low-cost tier a lender would run at volume. One structured-output prompt, locked before the run, and each file sent once (run on 29 Oct 2026). Every field scored by exact match. A document counts as correct only if every decision field is right.</p>
   <figure><img src="../img/e_examples.webp" alt="One specimen Aadhaar card as a digital PDF, a simulated scan and a simulated phone photo" width="1400" height="367" loading="lazy"><figcaption>One specimen card three ways: digital PDF, simulated scan, simulated phone photo.</figcaption></figure>
 </section>
 
 <section>
-  <h2><span class="n">03 · Results</span>Very accurate, and just as confident when wrong</h2>
+  <h2><span class="n">Results</span>Very accurate, and just as confident when wrong</h2>
   <div class="tablewrap wide"><table>
     <tr><th>Input type</th><th>Field accuracy</th><th>Document accuracy (95% range)</th><th>Cost per document</th></tr>
     <tr><td>PDF</td><td class="num">100% (120/120)</td><td class="num">100% (24/24), 86–100%</td><td class="num">₹0.10</td></tr>
@@ -68,7 +69,7 @@
 </section>
 
 <section>
-  <h2><span class="n">04 · Decision</span>Two rules, one chosen</h2>
+  <h2><span class="n">Decision</span>Two rules, one chosen</h2>
   <div class="tablewrap"><table>
     <tr><th>Rule (threshold 0.95)</th><th>Auto-accepted</th><th>Wrong documents let through</th></tr>
     <tr><td>A. Confidence only</td><td class="num">100% (72/72)</td><td class="num">3 (4.2%)</td></tr>
@@ -103,7 +104,7 @@
 </section>
 
 <section>
-  <h2><span class="n">05 · Launch plan</span>A pilot, not a launch</h2>
+  <h2><span class="n">Launch plan</span>A pilot, not a launch</h2>
   <ul>
     <li><b>Ship as a pilot:</b> AI extraction with format checks and a 0.95 confidence floor on the document-upload path, with a person spot-checking a random sample of auto-accepts to measure the real error rate.</li>
     <li><b>Hold back:</b> any rule that relies on confidence alone; auto-accepting addresses, which no format rule can check; and reading documents live on the onboarding screen (about 18 seconds per document was observed under load).</li>
@@ -112,7 +113,7 @@
 </section>
 
 <section>
-  <h2><span class="n">06 · Limits</span>What this does and doesn't prove</h2>
+  <h2><span class="n">Limits</span>What this does and doesn't prove</h2>
   <ul>
     <li>Zero errors in 69 auto-accepts still allows a true error rate up to about 4%. Showing it is below 1% needs about 300 checked uploads.</li>
     <li>I designed Rule B after seeing these same 72 uploads, and they are 24 documents in three formats from 12 people, not 72 independent samples.</li>
@@ -132,7 +133,10 @@
   <a href="../#work"><span class="mono">Back</span><b>All work</b></a>
   <a href="kyc-recovery-study.html"><span class="mono">Next project</span><b>Why borrowers who changed their number can't finish KYC</b></a>
 </div>
+</main>
 <footer>© Sreelakshmi Prakash</footer>
 </div>
+<script src="../lightbox.js"></script>
+<script src="case.js"></script>
 </body>
 </html>

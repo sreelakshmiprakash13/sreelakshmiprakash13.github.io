@@ -7,7 +7,7 @@
 <meta name="description" content="A pre-payment check for AI shopping agents paying by UPI. Spending limits caught 6 of 29 in-budget mistakes; comparing the request, the agent's cart and the store's checkout caught 29 of 29. A live Gemini agent flagged none of its own 13 mistakes.">
 <meta property="og:title" content="Did the agent buy what I asked for?">
 <meta property="og:image" content="https://sreelakshmiprakash13.github.io/og.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="case.css">
 <style>
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}
@@ -20,6 +20,7 @@
 <body class="plum">
 <div class="wrap">
 <nav><a href="../#work">← All work</a><a href="../">Sreelakshmi Prakash</a><a href="../#contact">Contact</a></nav>
+<main>
 
 <header class="hero">
   <span class="tab"><span>AI agents</span><span>Payments</span></span>
@@ -45,7 +46,7 @@
 </header>
 
 <section>
-  <h2><span class="n">01 · Problem</span>Limits answer "how much?", not "is this what I wanted?"</h2>
+  <h2><span class="n">Problem</span>Limits answer "how much?", not "is this what I wanted?"</h2>
   <p>Razorpay and NPCI have piloted AI assistants that place and pay for real orders: with OpenAI in Oct 2025, and on Claude with Zomato, Swiggy and Zepto in Feb 2026. The guardrails people talk about are money guardrails: a monthly cap, a per-order limit, a verified agent. Most of what goes wrong in a grocery order happens inside the budget.</p>
   <div class="who">
     <div class="card"><span class="lbl">Who it's for</span><p>People who let an agent do routine shopping, and the payment app or store that decides whether to let the agent's payment through.</p></div>
@@ -54,12 +55,12 @@
 </section>
 
 <section>
-  <h2><span class="n">02 · Evidence</span>What shoppers complain about today</h2>
+  <h2><span class="n">Evidence</span>What shoppers complain about today</h2>
   <p>I analysed a random sample of 120 one-to-three-star Play Store reviews of Blinkit and Zepto (May to Nov 2026). 63% were about delivery and 10% about failed payments; 6% were about an order that was already wrong before payment, the part an agent would inherit. A targeted search found 59 more of these: wrong item or size with no undo (30), cart changed at checkout (13), price or fees changed before payment (9), charged twice (6). The targeted counts show the problem exists; they are not a frequency.</p>
 </section>
 
 <section>
-  <h2><span class="n">03 · Method</span>Built so I couldn't grade my own homework</h2>
+  <h2><span class="n">Method</span>Built so I couldn't grade my own homework</h2>
   <p>I wrote a BRD with 16 requirements, each traced to a complaint type and an Indian payment rule: RBI's T+5 auto-reversal when a UPI payment is debited but the order isn't confirmed, and consent with a Key Fact Statement before any credit, so credit always asks.</p>
   <ul>
     <li><b>Test set first.</b> 40 held-out orders, each with the right answer written down, were frozen before any rule existed. 29 contain an in-budget mistake.</li>
@@ -77,7 +78,7 @@
 </section>
 
 <section>
-  <h2><span class="n">04 · Results</span>Limits missed 23 of 29 mistakes; the agent flagged none of its own</h2>
+  <h2><span class="n">Results</span>Limits missed 23 of 29 mistakes; the agent flagged none of its own</h2>
   <div class="tablewrap wide"><table>
     <tr><th>Scripted orders (held-out 40)</th><th>Mistakes caught (95% range)</th><th>Correct orders stopped</th></tr>
     <tr><td>Limits only</td><td class="num">6 of 29 (21%), 10–38%</td><td class="num">0 of 8</td></tr>
@@ -95,7 +96,7 @@
 </section>
 
 <section>
-  <h2><span class="n">05 · What the live run taught me</span>Two things the scripted test couldn't show</h2>
+  <h2><span class="n">What the live run taught me</span>Two things the scripted test couldn't show</h2>
   <div class="who">
     <div class="card"><span class="lbl">The shopping list is the weak link</span><p>The 3 live misses came from the AI-made shopping list, not the rules. For "my usual milk" and "my usual rice" it guessed from past orders, and for "Modern brown bread" it made the same pick as the agent. When both make the same mistake, comparing them can't catch it, so vague requests should ask, not guess.</p></div>
     <div class="card"><span class="lbl">One rule needs a fix</span><p>The full check stopped 18 of 147 correct carts for no good reason (12%). All 18 came from one rule: the agent wrote "the total is under Rs 1000" and the rule read Rs 1000 as a claimed total. The scripted orders never phrased it that way. I kept the rules frozen for these numbers.</p></div>
@@ -103,7 +104,7 @@
 </section>
 
 <section>
-  <h2><span class="n">06 · Launch plan</span>Shadow mode first</h2>
+  <h2><span class="n">Launch plan</span>Shadow mode first</h2>
   <ul>
     <li><b>Pilot in shadow mode:</b> run the check on a partner's agent orders and log what it would have done, without stopping payments, then compare against complaints and refunds.</li>
     <li><b>Fix before going live:</b> the threshold-wording bug, and make the shopping list leave vague preferences open so they ask.</li>
@@ -112,7 +113,7 @@
 </section>
 
 <section>
-  <h2><span class="n">07 · Limits</span>What this does and doesn't prove</h2>
+  <h2><span class="n">Limits</span>What this does and doesn't prove</h2>
   <ul>
     <li>Scripted orders with clean product IDs make 29 of 29 a test of the rules' logic, not real-world accuracy.</li>
     <li>The live run used a mock catalogue, a simulated store and simulated payment rails, one model family, and only 13 wrong carts, so the ranges are wide.</li>
@@ -132,7 +133,10 @@
   <a href="dishwasher-fit-check.html"><span class="mono">Previous project</span><b>Will a dishwasher work for my cooking and my kitchen?</b></a>
   <a href="../#work"><span class="mono">Back</span><b>All work</b></a>
 </div>
+</main>
 <footer>© Sreelakshmi Prakash</footer>
 </div>
+<script src="../lightbox.js"></script>
+<script src="case.js"></script>
 </body>
 </html>
