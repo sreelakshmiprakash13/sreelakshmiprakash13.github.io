@@ -153,5 +153,12 @@
 </div>
 <script src="../lightbox.js"></script>
 <script src="case.js"></script>
+<script>
+/* ANALYTICS LABELS: outbound links on this case study (prototype, PDFs, notebook, deck) */
+{var page=location.pathname.split('/').pop().replace('.html','');
+ document.querySelectorAll('.links a, .next a').forEach(function(a){var t=a.closest('.next')?(/^\s*previous/i.test(a.textContent)?'previous-project':'next-project'):a.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  a.setAttribute('data-goatcounter-click',page+'-'+t);a.setAttribute('data-goatcounter-title',page+'-'+t)});}
+</script>
+<script data-goatcounter="https://sreelakshmiprakash.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
