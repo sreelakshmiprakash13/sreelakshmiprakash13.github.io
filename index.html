@@ -401,9 +401,9 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 
   <div class="shelf" role="group" aria-label="Projects">
     <button class="fold on" type="button" aria-controls="p1" data-board="p1">
-      <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>96%</b><span>auto-accepted, 0 wrong</span></div><div class="front"><i>AI · Lending</i></div></div>
+      <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>95%</b><span>auto-accepted, 0 wrong</span></div><div class="front"><i>AI · Lending</i></div></div>
       <span class="name">When to trust AI with KYC</span>
-      <span class="tag">AI evaluation · Oct 2026</span>
+      <span class="tag">AI evaluation · Oct–Dec 2026</span>
     </button>
     <button class="fold teal" type="button" aria-controls="p2" data-board="p2">
       <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>6 of 40</b><span>KYC reviews: number-change gap</span></div><div class="front"><i>Fintech · Onboarding</i></div></div>
@@ -432,28 +432,28 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
         <div class="n"><span class="lbl">Problem</span><p>When instant KYC doesn’t go through, borrowers upload PAN and Aadhaar photos. A misread PAN that slips through is a fraud risk for the lender. Checking every upload by hand is slow.</p></div>
         <div class="n"><span class="lbl">My role</span><p>Solo. I framed the question, designed the test, ran it, and made the call.</p></div>
         <div class="n"><span class="lbl">Decision</span><p>Auto-accept only if free format checks pass and confidence is at least 0.95.</p></div>
-        <div class="n"><span class="lbl">Trade-off</span><p>Confidence alone auto-accepted all 72 but let 3 wrong PANs through. Adding format checks sends 3 more to a person and catches all 3.</p></div>
+        <div class="n"><span class="lbl">Trade-off</span><p>Confidence alone auto-accepted everything but let 11 wrong PANs through across two test runs. Adding format checks sends those 11 to a person and catches all of them.</p></div>
       </div>
       <div class="mock" aria-label="The routing rule">
         <div class="route">
-          <div class="st"><span>72 uploads</span><span>PDF · scan · photo</span></div>
+          <div class="st"><span>216 uploads, 2 runs</span><span>PDF · scan · photo</span></div>
           <div class="arrow">↓</div>
           <div class="st"><span>Format check</span><span>PAN · Aadhaar · DOB</span></div>
           <div class="arrow">↓</div>
           <div class="st"><span>Confidence</span><span>≥ 0.95</span></div>
           <div class="arrow">↓</div>
-          <div class="out"><div class="ok">69 auto-accepted</div><div class="rv">3 to a human</div></div>
+          <div class="out"><div class="ok">205 auto-accepted</div><div class="rv">11 to a human</div></div>
         </div>
-        <div class="cap">All 4 misreads came back at confidence 1.0, as sure as correct reads (0.995 on average). Confidence alone can't be the gate.</div>
+        <div class="cap">All 12 misreads came back at confidence 1.0, as sure as correct reads (0.995 on average). Confidence alone can't be the gate.</div>
       </div>
       <div class="measure">
         <span class="lbl">Results</span>
-        <div class="kpi"><b>96%</b><span>auto-accepted (69 of 72)</span></div>
+        <div class="kpi"><b>95%</b><span>auto-accepted (205 of 216)</span></div>
         <div class="kpi"><b>0</b><span>wrong documents let through</span></div>
         <div class="kpi"><b>₹0.11</b><span>per document at list price</span></div>
       </div>
     </div>
-    <div class="change"><span class="lbl">What I'd do differently</span><p>I built the rule on the same 72 uploads it was tested on. Next: real scans and phone photos, 300+ uploads, before claiming a rate.</p></div>
+    <div class="change"><span class="lbl">What I'd do differently</span><p>I built the rule on the first 72 uploads, then re-tested it unchanged on 144 new ones. Next: real scans and phone photos, 300+ uploads, before claiming a rate.</p></div>
     <div class="collage"><span class="cl">From the work</span><div class="pile slides"><img src="img/e1.webp" alt="One specimen Aadhaar card as PDF, scan and phone photo"><img src="img/e2.webp" alt="Slide: the model was just as confident when wrong, 1.00 vs 0.995"><img src="img/e3.webp" alt="Slide: the routing rule as a flow"></div></div>
     <div class="links"><a class="main" href="case/ai-kyc-eval.html">Read the case study</a><a href="https://colab.research.google.com/drive/18BqDUfkCWQHm5Rpt2-ifFCBHhbVCy37N?usp=sharing">Notebook</a></div>
   </article>
