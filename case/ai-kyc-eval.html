@@ -52,7 +52,7 @@
 <section>
   <h2><span class="n">Method</span>A test set built so the hard cases are known</h2>
   <p>12 fictional people and 24 specimen documents (12 PAN, 12 Aadhaar), each saved as a digital PDF, a simulated scan and a simulated phone photo: 72 uploads with a ground-truth answer key and no real data. I built in the hard cases on purpose: names with initials, look-alike characters (O and 0, I and 1, S and 5, B and 8), and dates where the day and month are both 12 or less.</p>
-  <p>Model: Gemini 3.5 Flash-Lite, the low-cost tier a lender would run at volume. One structured-output prompt, locked before the run, and each file sent once (run on 29 Oct 2026). Every field scored by exact match. A document counts as correct only if every decision field is right.</p>
+  <p>Model: Gemini 3.5 Flash-Lite, the low-cost tier a lender would run at volume. One structured-output prompt, locked before the run, and each file sent once (run in Oct 2026). Every field scored by exact match. A document counts as correct only if every decision field is right.</p>
   <figure><img src="../img/e_examples.webp" alt="One specimen Aadhaar card as a digital PDF, a simulated scan and a simulated phone photo" width="1400" height="367" loading="lazy"><figcaption>One specimen card three ways: digital PDF, simulated scan, simulated phone photo.</figcaption></figure>
 </section>
 
@@ -107,8 +107,8 @@
   <h2><span class="n">Launch plan</span>A pilot, not a launch</h2>
   <ul>
     <li><b>Ship as a pilot:</b> AI extraction with format checks and a 0.95 confidence floor on the document-upload path, with a person spot-checking a random sample of auto-accepts to measure the real error rate.</li>
-    <li><b>Hold back:</b> any rule that relies on confidence alone; auto-accepting addresses, which no format rule can check; and reading documents live on the onboarding screen (about 18 seconds per document was observed under load).</li>
-    <li><b>Success:</b> share of uploads auto-accepted, with wrong auto-accepts from the spot-check as the guardrail. Stop rule: route everything to review if the spot-check finds a wrong auto-accept.</li>
+    <li><b>Hold back:</b> any rule that relies on confidence alone; auto-accepting addresses, which no format rule can check; and reading documents live on the onboarding screen (about 18 seconds per document on average in my test run).</li>
+    <li><b>Success:</b> share of uploads auto-accepted, with wrong auto-accepts from the spot-check as the guardrail. <b>Decision rule, set before launch:</b> route everything to review on the first wrong auto-accept the spot-check finds; lower the spot-check share only after 300 checked auto-accepts with none wrong.</li>
   </ul>
 </section>
 

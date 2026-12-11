@@ -34,7 +34,9 @@
       <div><b>Status</b><span>Simulation: scripted and live-agent orders</span></div>
     </div>
     <div class="links">
-      <a class="main" href="agent-checkout-replay.html">Open the replay</a>
+      <a class="main" href="agent-checkout-prototype.html">Clickable prototype</a>
+      <a href="agent-checkout-replay.html">Replay all 40 orders</a>
+      <a href="../docs/Agent_Checkout_PRD.pdf">One-page PRD (PDF)</a>
       <a href="https://colab.research.google.com/drive/1-jFAIUSZ53OglmuLcSqlGxKPlylMV6pb?usp=sharing">Colab notebook</a>
     </div>
   </div>
@@ -104,11 +106,17 @@
 </section>
 
 <section>
+  <h2><span class="n">Prototype</span>What the user would see</h2>
+  <p>Eight screens, each built on a real order from the frozen test set: set limits once, a silent payment when everything matches, the agent's chat, the ask, the block, credit, the dispute and the activity log. The safe choice is always the main button, and the app stays quiet when nothing is wrong.</p>
+  <figure><a href="agent-checkout-prototype.html"><img src="../img/ap_grid.webp" alt="Eight prototype screens: limits, all clear, agent chat, ask, block, credit offered, dispute, activity" width="1272" height="1282" loading="lazy"></a><figcaption>The 8 screens. <a href="agent-checkout-prototype.html">Open the clickable prototype</a>.</figcaption></figure>
+</section>
+
+<section>
   <h2><span class="n">Launch plan</span>Shadow mode first</h2>
   <ul>
     <li><b>Pilot in shadow mode:</b> run the check on a partner's agent orders and log what it would have done, without stopping payments, then compare against complaints and refunds.</li>
     <li><b>Fix before going live:</b> the threshold-wording bug, and make the shopping list leave vague preferences open so they ask.</li>
-    <li><b>Success:</b> wrong-item complaints per agent order go down. <b>Guardrail:</b> how often people are asked; if asks rise, people stop reading them. Default ask threshold Rs 1,000, about twice Instamart's net average order of Rs 506 (Q2 FY27).</li>
+    <li><b>Success:</b> wrong-item complaints per agent order go down. <b>Guardrail:</b> how often people are asked; if asks rise, people stop reading them. <b>Go-live rule, set before the pilot:</b> after 1,000 orders in shadow mode, go live only if the check would have stopped at least 7 in 10 of the orders later refunded or complained about as wrong, while asking on fewer than 1 in 10 of the orders that went through without a complaint. Default ask threshold Rs 1,000, about twice Instamart's net average order of Rs 506 (Q2 FY27).</li>
   </ul>
 </section>
 
@@ -118,7 +126,7 @@
     <li>Scripted orders with clean product IDs make 29 of 29 a test of the rules' logic, not real-world accuracy.</li>
     <li>The live run used a mock catalogue, a simulated store and simulated payment rails, one model family, and only 13 wrong carts, so the ranges are wide.</li>
     <li>My own blind labels on the 8 borderline orders matched the pre-set answers on 6 of 8 (kappa 0.43). All 40 test orders were written by a model, 10 of them from user personas in place of ones I had planned to write.</li>
-    <li>NPCI's Unified Agent Protocol is reported, not confirmed. The review tags were drafted with AI in a single pass.</li>
+    <li>NPCI's Unified Agent Protocol is reported, not confirmed. The review tags are first-pass tags, not yet checked by a second person.</li>
   </ul>
   <div class="dark"><span class="lbl">What I'd do differently</span>
     <ul>
