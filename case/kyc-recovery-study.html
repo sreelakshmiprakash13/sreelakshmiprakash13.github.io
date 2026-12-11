@@ -23,7 +23,7 @@
     <div class="meta">
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>KYC study, flow design, A/B plan</span></div>
-      <div><b>When</b><span>Sep 2026</span></div>
+      <div><b>When</b><span>Sep–Oct 2026</span></div>
       <div><b>Status</b><span>Proposal, prototyped, not user-tested</span></div>
     </div>
     <div class="links">
@@ -45,7 +45,7 @@
   <p>Borrowers who changed their mobile number, or use two SIMs, try to sign up on the new number and are told their PAN is already in use. The PAN stays tied to an older account and number, and there is no self-serve way to re-link it. KreditBee's FAQ lists the two routes available today: log in with the old number, or email support. CKYC and Aadhaar OTPs go to the number on file, so the official records don't help either.</p>
   <div class="who">
     <div class="card"><span class="lbl">Who it's for</span><p>Returning borrowers with no active loan whose PAN is tied to an older account and a number they no longer have, or a second SIM.</p></div>
-    <div class="card"><span class="lbl">Why now</span><p>RBI's January 2025 circular asks lenders to clean data against the list of disconnected numbers and update a mobile number "after due verification". Press reports in December 2025 say telecom authorities asked apps to act on flagged numbers, so more accounts may lock.</p></div>
+    <div class="card"><span class="lbl">Why now</span><p>RBI's January 2025 circular asks lenders to clean data against the list of disconnected numbers and update a mobile number "after due verification". Press reports in December 2025 say telecom authorities told messaging apps to deactivate accounts tied to flagged numbers; if lenders are asked to do the same, more accounts may lock.</p></div>
   </div>
 </section>
 
@@ -111,7 +111,7 @@
 <section>
   <h2><span class="n">Metrics</span>How I'd know it works</h2>
   <div class="who">
-    <div class="card"><span class="lbl">A/B test</span><p>Locked users only, split 50/50 when the lock is detected. <b>Primary metric:</b> KYC completed within 7 days. <b>Guardrails:</b> disputed recoveries or fraud flags within 30 days, KYC pass rate, approval rate, with a fraud stop rule.</p></div>
+    <div class="card"><span class="lbl">A/B test</span><p>Locked users only, split 50/50 when the lock is detected. <b>Primary metric:</b> KYC completed within 7 days. <b>Guardrails:</b> disputed recoveries or fraud flags within 30 days, KYC pass rate, approval rate. <b>Decision rule, set before launch:</b> ship if 7-day completion is higher in the new flow at 95% confidence and disputed recoveries are no higher than on today's route; pause at once if fraud flags pass the limit agreed with the risk team.</p></div>
     <div class="card"><span class="lbl">Sample size</span><p>About 200 locked users per group to detect a lift from an assumed 10% to 20%, at 5% significance and 80% power. At a 1% lock rate that is about 40,000 KYC starts, so it needs a lender with real volume.</p></div>
   </div>
   <p style="margin-top:16px">I wrote the event plan (lock detected → choice → selfie → bank check → account moved → KYC completed) and three SQL queries for the readout: completion by group, drop-off by step, and the fraud guardrail. Base case: about 30 extra loans and ₹5.6 lakh disbursed per 100,000 KYC starts; every input except the ₹18,802 average ticket is an assumption.</p>
@@ -125,14 +125,14 @@
     <tr><td>Pre-ticked boxes</td><td>5-year monitoring consent</td><td>5 boxes</td><td>None</td></tr>
     <tr><td>Withdraw consent or delete data</td><td>Only through chat, about 7 taps</td><td>Only through support</td><td>Only by email</td></tr>
   </table></div>
-  <p class="note" style="margin-top:10px">Like most digital lenders ahead of the 13 May 2027 DPDP date, all three make giving consent one tap; making withdrawal just as easy is a shared next step. DPDP requires withdrawal to be as easy as giving consent from that date, so these are readiness gaps, not breaches.</p>
+  <p class="note" style="margin-top:10px">Like most digital lenders ahead of the May 2027 DPDP date, all three make giving consent one tap; making withdrawal just as easy is a shared next step. DPDP requires withdrawal to be as easy as giving consent from that date, so these are readiness gaps, not breaches.</p>
 </section>
 
 <section>
   <h2><span class="n">Limits</span>What this does and doesn't show</h2>
   <ul>
     <li>Reviews show the gap exists, not how common it is. Only the lender can see how many KYC starts hit "PAN already in use".</li>
-    <li>Reviews are self-selected, and keyword matching misses reviews in Hindi script. The tags were drafted with AI in a single pass.</li>
+    <li>Reviews are self-selected, and keyword matching misses reviews in Hindi script. The tags are first-pass tags, not yet checked by a second person.</li>
     <li>The walkthrough used one iPhone and stopped before accepting any offer; screen 0 is rebuilt from reviews.</li>
   </ul>
   <div class="dark"><span class="lbl">What I'd do differently</span>

@@ -183,7 +183,7 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>BRD, rules engine, evaluation</span></div>
       <div><b>When</b><span>Nov 2026</span></div>
-      <div><b>Status</b><span>Evaluated on scripted orders</span></div>
+      <div><b>Status</b><span>Simulation: scripted and live-agent orders</span></div>
     </div>
   </div>
   <div class="kpis" id="figs"></div>
@@ -278,7 +278,7 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
     <li><b>Scripted orders with clean product IDs</b> make 29 of 29 a test of the rules' logic, not real-world accuracy. The live Gemini run is the harder test, and it is still a mock catalogue with a simulated store and payment rails.</li>
     <li><b>Live-run scoring fix.</b> Gemini sometimes wrapped its shopping list in an extra pair of brackets, which my first scoring script read as an empty list. I fixed the script and re-scored the saved replies; no model call or rule changed.</li>
     <li><b>Borderline cases.</b> My blind labels on the 8 borderline orders matched the pre-registered answers on 6 of 8 (kappa 0.43).</li>
-    <li>NPCI's Unified Agent Protocol is reported, not confirmed. The review tags were drafted with AI in a single pass and checked by me.</li>
+    <li>NPCI's Unified Agent Protocol is reported, not confirmed. The review tags are first-pass tags, not yet checked by a second person.</li>
   </ul>
   <div class="dark"><span class="lbl">What I'd add next</span>
     <ul>
