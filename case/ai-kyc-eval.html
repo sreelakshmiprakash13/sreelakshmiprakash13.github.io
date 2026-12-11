@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>When to trust AI with KYC · Sreelakshmi Prakash</title>
-<meta name="description" content="An evaluation of AI-read PAN and Aadhaar uploads and the routing rule it led to: format checks plus a 0.95 confidence floor auto-accepted 96% of 72 test uploads with zero wrong documents let through.">
+<meta name="description" content="An evaluation of AI-read PAN and Aadhaar uploads and the routing rule it led to: format checks plus a 0.95 confidence floor auto-accepted 96% of 72 test uploads, then 94% of 144 new uploads, with zero wrong documents let through.">
 <meta property="og:title" content="When should a lender trust AI to read KYC documents?">
 <meta property="og:image" content="https://sreelakshmiprakash13.github.io/og.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -19,11 +19,11 @@
   <span class="tab"><span>AI evaluation</span><span>Lending</span></span>
   <div class="head">
     <h1>When should a lender trust AI to read KYC documents?</h1>
-    <p class="answer">Auto-accept an AI-read PAN or Aadhaar only if it passes free format checks <b>and</b> has confidence of at least 0.95. On 72 test uploads this auto-accepted 96% with zero wrong documents let through. The model's own confidence could not have caught the errors.</p>
+    <p class="answer">Auto-accept an AI-read PAN or Aadhaar only if it passes free format checks <b>and</b> has confidence of at least 0.95. On 72 test uploads this auto-accepted 96% with zero wrong documents let through. Re-tested unchanged on 144 new uploads, it auto-accepted 94%, again with zero wrong. The model's own confidence could not have caught the errors.</p>
     <div class="meta">
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>AI evaluation, routing rule, PRD</span></div>
-      <div><b>When</b><span>Oct 2026</span></div>
+      <div><b>When</b><span>Oct–Dec 2026</span></div>
       <div><b>Status</b><span>Evaluated on specimen data</span></div>
     </div>
     <div class="links">
@@ -34,7 +34,7 @@
     </div>
   </div>
   <div class="kpis">
-    <div class="kpi"><b>96%</b><span>auto-accepted (69 of 72 uploads)</span></div>
+    <div class="kpi"><b>95%</b><span>auto-accepted (205 of 216 uploads, two test runs)</span></div>
     <div class="kpi"><b>0</b><span>wrong documents let through, in testing</span></div>
     <div class="kpi"><b>₹0.11</b><span>per document at list price</span></div>
   </div>
@@ -104,10 +104,22 @@
 </section>
 
 <section>
+  <h2><span class="n">Fresh test</span>The same rule on documents it had never seen</h2>
+  <p>I chose Rule B after seeing the first 72 uploads, so I tested it again without changing anything: 24 new fictional people, 48 new specimen cards and 144 uploads, with the same prompt, model and scoring (run in Dec 2026).</p>
+  <div class="tablewrap"><table>
+    <tr><th>Rule (threshold 0.95), new uploads</th><th>Auto-accepted</th><th>Wrong documents let through</th></tr>
+    <tr><td>A. Confidence only</td><td class="num">100% (144/144)</td><td class="num">8 (5.6%)</td></tr>
+    <tr class="pick"><td>B. Format checks + confidence</td><td class="num">94% (136/144)</td><td class="num">0</td></tr>
+  </table></div>
+  <p style="margin-top:14px">All 8 errors were the same misread as before: a PAN ending in the letter O read as zero, on 4 cards, each as a scan and as a photo. All 8 came back with confidence 1.0. Rule B sent exactly those 8 to a person and auto-accepted every correct document. PDFs were 100% right again.</p>
+  <div class="callout"><p><b>What it shows:</b> the failure I designed the format check for came back on new documents, at a higher rate, and the rule caught every one. Across both runs: 205 auto-accepted, 11 sent to a person, 0 wrong let through.</p></div>
+</section>
+
+<section>
   <h2><span class="n">Launch plan</span>A pilot, not a launch</h2>
   <ul>
     <li><b>Ship as a pilot:</b> AI extraction with format checks and a 0.95 confidence floor on the document-upload path, with a person spot-checking a random sample of auto-accepts to measure the real error rate.</li>
-    <li><b>Hold back:</b> any rule that relies on confidence alone; auto-accepting addresses, which no format rule can check; and reading documents live on the onboarding screen (about 18 seconds per document on average in my test run).</li>
+    <li><b>Hold back:</b> any rule that relies on confidence alone; auto-accepting addresses, which no format rule can check; and reading documents live on the onboarding screen until speed is tested under real traffic (about 18 seconds per document on average in the October run, under 3 seconds in December).</li>
     <li><b>Success:</b> share of uploads auto-accepted, with wrong auto-accepts from the spot-check as the guardrail. <b>Decision rule, set before launch:</b> route everything to review on the first wrong auto-accept the spot-check finds; lower the spot-check share only after 300 checked auto-accepts with none wrong.</li>
   </ul>
 </section>
@@ -115,15 +127,14 @@
 <section>
   <h2><span class="n">Limits</span>What this does and doesn't prove</h2>
   <ul>
-    <li>Zero errors in 69 auto-accepts still allows a true error rate up to about 4%. Showing it is below 1% needs about 300 checked uploads.</li>
-    <li>I designed Rule B after seeing these same 72 uploads, and they are 24 documents in three formats from 12 people, not 72 independent samples.</li>
+    <li>Zero errors in 205 auto-accepts still allows a true error rate up to about 1.5%. Showing it is below 1% needs about 300 checked uploads.</li>
+    <li>I designed Rule B after seeing the first 72 uploads; the fresh test checked it unchanged on 144 new ones. The 216 uploads are 72 cards in three formats from 36 people, not 216 independent samples.</li>
     <li>Scans and photos are simulated, specimen cards are cleaner than real, worn cards, and each file was run once.</li>
-    <li>Cost is at Google's list price (checked Oct 2026); the run itself used the free tier.</li>
+    <li>Cost is at Google's list price (checked Oct 2026); both runs used the free tier.</li>
   </ul>
   <div class="dark"><span class="lbl">What I'd do differently</span>
     <ul>
       <li>Test on real scans and budget-phone photos before trusting the rule.</li>
-      <li>Hold out a fresh set of uploads, so the rule isn't judged on the data it was built from.</li>
       <li>Add a PAN-to-Aadhaar name and date-of-birth match, and compare against a larger model or a KYC vendor.</li>
     </ul>
   </div>
