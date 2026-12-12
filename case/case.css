@@ -48,6 +48,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .tab{display:inline-flex;gap:10px;background:var(--p);color:var(--on-proj);padding:8px 16px;border-radius:12px 12px 0 0;font-weight:600;font-size:14px;gap:8px}
 .head{background:var(--paper);border-radius:4px 24px 24px 24px;padding:clamp(22px,4vw,44px);border-top:5px solid var(--p)}
 .head h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6.2vw,70px);line-height:.98;letter-spacing:-.045em;margin:0 0 16px;text-wrap:balance}
+.walk{margin:4px 0 24px;padding:0;background:none;border-radius:0}
+.walk video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#161A22}
+.walk figcaption{margin-top:8px;padding:0}
 .answer{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 22px;max-width:40em}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
 .meta div{min-width:0}
