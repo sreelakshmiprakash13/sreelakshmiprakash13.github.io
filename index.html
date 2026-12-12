@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<meta charset="utf-8">
 <title>Sreelakshmi Prakash · Product portfolio (fintech, AI)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10,9 +11,9 @@ var t=setTimeout(go,2500);
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap)d.classList.remove('motion')},3000)}
 if(document.fonts&&document.fonts.load){document.fonts.load('1em Allura').then(function(){clearTimeout(t);go()},function(){})}else{clearTimeout(t);go()}})();
 </script>
-<meta name="description" content="Product portfolio of Sreelakshmi Prakash: four solo case studies in lending, AI, payments and e-commerce, each from evidence to a decision and a test.">
+<meta name="description" content="Product portfolio of Sreelakshmi Prakash: four solo case studies on one question, when a product should act on its own and when it should stop and check, each from evidence to a tested rule.">
 <meta property="og:title" content="Sreelakshmi Prakash · Product portfolio">
-<meta property="og:description" content="Four solo case studies in lending, AI, payments and e-commerce.">
+<meta property="og:description" content="Four case studies on one question: when should a product act on its own, and when should it stop and check?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sreelakshmiprakash13.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -334,6 +335,32 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 .js .more:hover{border-color:var(--c);background:var(--cs)}
 .js .board.full .more{display:none}
 @media (max-width:640px){.js .board:not(.full) .mock{display:none}}
+
+/* ONE QUESTION: the four projects as four answers to "act on its own, or stop and check?" */
+.qa{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.qa li{--c:var(--indigo);--cs:var(--indigo-soft);background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:16px 16px 14px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.qa li.teal{--c:var(--teal);--cs:var(--teal-soft)}.qa li.orange{--c:var(--orange);--cs:var(--orange-soft)}.qa li.plum{--c:var(--plum);--cs:var(--plum-soft)}
+.qa .k{font-weight:600;font-size:13.5px;color:var(--c)}
+.qa .q{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.qa .a{margin:0;font-size:16px;line-height:1.45}
+.qa .a b{font-weight:600}
+.qa .pf{margin:auto 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.rt{display:inline-block;vertical-align:1px;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);border:1.5px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+@media (max-width:980px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.qa{grid-template-columns:minmax(0,1fr)}}
+
+/* WHAT I GOT WRONG: a plain ledger, not cards: what I thought, then what I changed */
+.wrong{list-style:none;margin:30px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.wrong li{--c:var(--indigo);display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.6fr) minmax(0,1.3fr);gap:8px clamp(18px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+.wrong li.teal{--c:var(--teal)}.wrong li.orange{--c:var(--orange)}.wrong li.plum{--c:var(--plum)}
+.wrong .k{font-weight:600;font-size:14px;color:var(--c);display:flex;gap:8px;align-items:baseline}
+.wrong .k::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.wrong h3{font-family:var(--display);font-weight:800;font-size:clamp(19px,1.8vw,22px);line-height:1.15;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+.wrong p{margin:0;font-size:16px;line-height:1.5}
+.wrong .was p{color:var(--muted)}
+.wrong .now{align-self:end}
+.wrong .now b{font-weight:600;color:var(--c)}
+@media (max-width:860px){.wrong li{grid-template-columns:minmax(0,1fr);padding:18px 0}.wrong .now{align-self:start}}
 </style>
 
 <div class="wrap">
@@ -376,7 +403,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
         </svg>
       </div>
       <h1><span class="sigw">Sreelakshmi Prakash</span></h1>
-      <p class="tagline">I read what people actually complain about, then work out <span class="hl">what to build<svg class="mark" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15 C 70 7, 150 5, 296 11"/></svg></span> and how I'd know it worked.</p>
+      <p class="tagline">I work out when a product should <span class="hl">act on its own<svg class="mark" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15 C 70 7, 150 5, 296 11"/></svg></span> and when it should stop and check.</p>
       <p class="role">Business Analyst - Product &amp; Projects at Mercedes-Benz India · <a href="#work">4 product case studies ↓</a></p>
     </div>
     <div class="hero-photo"><img src="sticker.webp" alt="Sreelakshmi Prakash in a beige trench coat, smiling"></div>
@@ -395,7 +422,14 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 
 <section id="work">
   <h2>Work</h2>
-  <p class="sub">Four solo projects across lending, AI, payments and e-commerce. Each one goes from evidence to a decision and a way to test it. Scroll through all four, or pick a folder to jump to one.</p>
+  <p class="sub">Four solo projects, one question: when should a product let something through on its own, and when should it stop and check? Each answer starts from what people actually complain about and ends with a rule and a way to test it.</p>
+  <ol class="qa" aria-label="The four answers in short">
+    <li><span class="k">AI · Lending</span><p class="q">Let AI accept a KYC upload on its own?</p><p class="a">Only if <b>free format checks pass</b> and confidence is at least 0.95. Confidence alone can't be trusted.</p><p class="pf">0 wrong in 205 auto-accepts <span class="rt">Re-tested</span></p></li>
+    <li class="teal"><span class="k">Fintech · Onboarding</span><p class="q">Let a borrower with a new number back in?</p><p class="a">Yes, after a <b>live selfie and a ₹1 UPI payment</b> from their own account, with a 24-hour hold.</p><p class="pf">6 of 40 KYC reviews hit this gap</p></li>
+    <li class="orange"><span class="k">E-commerce</span><p class="q">Let a first-time buyer order straight away?</p><p class="a">Offer a <b>60-second fit check</b> first: what will clean, what to prepare, which models fit.</p><p class="pf">25 of 67 unhappy reviews: cleaning</p></li>
+    <li class="plum"><span class="k">AI · Payments</span><p class="q">Let an AI agent pay without asking you?</p><p class="a">Only when <b>your request, its cart and the store's charge</b> all match.</p><p class="pf">29 of 29 caught; limits caught 6 <span class="rt">Re-tested</span></p></li>
+  </ol>
+  <p class="sub" style="margin-top:22px">Scroll through all four, or pick a folder to jump to one.</p>
 
   <div class="filters" role="group" aria-label="Filter projects"><span class="f-l">Show</span><button type="button" data-f="all" aria-pressed="true">All four</button><button type="button" data-f="lending" aria-pressed="false">Lending</button><button type="button" data-f="ai" aria-pressed="false">AI</button><button type="button" data-f="payments" aria-pressed="false">Payments</button><button type="button" data-f="ecom" aria-pressed="false">E-commerce</button><span class="f-n" aria-live="polite"></span></div>
 
@@ -403,7 +437,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
     <button class="fold on" type="button" aria-controls="p1" data-board="p1">
       <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>95%</b><span>auto-accepted, 0 wrong</span></div><div class="front"><i>AI · Lending</i></div></div>
       <span class="name">When to trust AI with KYC</span>
-      <span class="tag">AI evaluation · Oct–Dec 2026</span>
+      <span class="tag">AI evaluation · Oct–Dec 2026 <span class="rt">Re-tested</span></span>
     </button>
     <button class="fold teal" type="button" aria-controls="p2" data-board="p2">
       <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>6 of 40</b><span>KYC reviews: number-change gap</span></div><div class="front"><i>Fintech · Onboarding</i></div></div>
@@ -418,7 +452,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
     <button class="fold plum" type="button" aria-controls="p4" data-board="p4">
       <div class="icon" aria-hidden="true"><div class="back"></div><div class="sheet"><b>6 of 29</b><span>mistakes caught by limits alone</span></div><div class="front"><i>AI · Payments</i></div></div>
       <span class="name">Did the agent buy what I asked for?</span>
-      <span class="tag">AI agent checkout check · Nov 2026</span>
+      <span class="tag">AI agent checkout check · Nov–Dec 2026 <span class="rt">Re-tested</span></span>
     </button>
   </div>
 
@@ -426,7 +460,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 
   <!-- Board 1 -->
   <article class="board indigo" id="p1">
-    <div class="bhead"><h3>When should a lender trust AI to read KYC documents?</h3><span class="pill">Evaluated on specimen data</span></div>
+    <div class="bhead"><h3>When should a lender trust AI to read KYC documents?</h3><span class="pill">Specimen data · re-tested on 144 new uploads</span></div>
     <div class="grid">
       <div class="col">
         <div class="n"><span class="lbl">Problem</span><p>When instant KYC doesn’t go through, borrowers upload PAN and Aadhaar photos. A misread PAN that slips through is a fraud risk for the lender. Checking every upload by hand is slow.</p></div>
@@ -522,7 +556,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 
   <!-- Board 4 -->
   <article class="board plum" id="p4">
-    <div class="bhead"><h3>Did the AI agent buy what I asked for?</h3><span class="pill">Simulation · scripted and live agent</span></div>
+    <div class="bhead"><h3>Did the AI agent buy what I asked for?</h3><span class="pill">Simulation · version 2 re-tested</span></div>
     <div class="grid">
       <div class="col">
         <div class="n"><span class="lbl">Problem</span><p>AI agents are starting to pay by UPI. The guardrails people talk about are money limits, but most grocery mistakes (wrong variant, an added item, a changed price) sit inside the budget.</p></div>
@@ -537,9 +571,10 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
           <div class="row"><span>Limits only</span><span>6 of 29</span></div>
           <div class="row"><span>Full check</span><span>29 of 29</span></div>
           <div class="row"><span>Correct orders stopped</span><span>0 of 8</span></div>
-          <div class="row"><span>Live agent flagged its own</span><span>0 of 13</span></div>
+          <div class="row"><span>Live agent flagged its own</span><span>0 of 33</span></div>
+          <div class="row"><span>Version 2, 80 new orders</span><span>18 of 20</span></div>
         </div>
-        <div class="cap">Scripted orders test the rules' logic; the live run is small (13 wrong carts).</div>
+        <div class="cap">Scripted orders test the rules' logic. Version 2 fixed what the live run found and was re-tested on new orders.</div>
       </div>
       <div class="measure">
         <span class="lbl">How I'd test it next</span>
@@ -552,6 +587,17 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
     <div class="collage"><span class="cl">From the work · Replay app</span><div class="pile slides"><img src="img/a1.webp" alt="Replay app: an order for the usual, where the agent added toothpaste that was not asked for, and the full check asks first"><img src="img/a2.webp" alt="Results: limits alone caught 6 of 29 in-budget mistakes, the full check caught 29 of 29"></div></div>
     <div class="links"><a class="main" href="case/agent-checkout.html">Read the case study</a><a href="case/agent-checkout-prototype.html">Prototype</a><a href="case/agent-checkout-replay.html">Replay app</a><a href="https://colab.research.google.com/drive/1-jFAIUSZ53OglmuLcSqlGxKPlylMV6pb?usp=sharing">Colab notebook</a></div>
   </article>
+</section>
+
+<section id="wrong">
+  <h2>What I got wrong</h2>
+  <p class="sub">And what I changed because of it. Each one made the project better.</p>
+  <ol class="wrong">
+    <li class="orange"><span class="k">Dishwasher fit check</span><div class="was"><h3>I started with the wrong question</h3><p>I assumed buyers were unhappy because their kitchen wasn't ready for a dishwasher. Only 4 of 67 unhappy reviews were about that (tap, socket, pipe); 25 were about cleaning.</p></div><p class="now"><b>So I changed the question</b> to "will it clean my vessels?", and the fit check asks about your vessels first.</p></li>
+    <li><span class="k">AI KYC evaluation</span><div class="was"><h3>I judged my rule on the data I built it from</h3><p>I chose the routing rule after seeing my 72 test uploads, so the result could have been flattering itself.</p></div><p class="now"><b>So I re-ran it unchanged</b> on 144 new uploads: 94% auto-accepted, again with 0 wrong let through.</p></li>
+    <li class="plum"><span class="k">Agent checkout</span><div class="was"><h3>One of my rules misread plain English</h3><p>When the agent wrote "the total is under Rs 1000", a rule read Rs 1000 as a claimed total and stopped 18 correct orders. My scripted tests never phrased it that way; the live agent did.</p></div><p class="now"><b>So I fixed it in version 2</b> and re-tested on 80 new orders: no correct order stopped for that reason.</p></li>
+    <li class="plum"><span class="k">Agent checkout · version 2</span><div class="was"><h3>My fix made something else worse</h3><p>A stricter shopping list caught every made-up "my usual" item, but it got sloppier on ordinary requests, so needless stops rose from 5 to 8 in 60.</p></div><p class="now"><b>So I shipped the rule fixes and held the prompt back</b> until a different model makes the list.</p></li>
+  </ol>
 </section>
 
 <section id="how">
