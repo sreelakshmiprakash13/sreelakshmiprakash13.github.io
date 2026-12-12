@@ -26,12 +26,12 @@
   <span class="tab"><span>AI agents</span><span>Payments</span></span>
   <div class="head">
     <h1>Did the agent buy what I asked for?</h1>
-    <p class="answer">Before an AI agent pays by UPI, compare three things: what you asked for, what the agent put in the cart, and what the store will charge. Then pay, ask you, block, or open a dispute. On 40 test orders, spending limits caught <b>6 of 29</b> in-budget mistakes; the three-way check caught <b>29 of 29</b> and stopped no correct orders.</p>
+    <p class="answer">Before an AI agent pays by UPI, compare three things: what you asked for, what the agent put in the cart, and what the store will charge. Then pay, ask you, block, or open a dispute. On 40 test orders, spending limits caught <b>6 of 29</b> in-budget mistakes; the three-way check caught <b>29 of 29</b> and stopped no correct orders. In version 2, I fixed the two problems the live run found and re-tested them on 80 new orders.</p>
     <div class="meta">
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>BRD, rules engine, AI evaluation</span></div>
-      <div><b>When</b><span>Nov 2026</span></div>
-      <div><b>Status</b><span>Simulation: scripted and live-agent orders</span></div>
+      <div><b>When</b><span>Nov–Dec 2026</span></div>
+      <div><b>Status</b><span>Simulation; version 2 re-tested Dec 2026</span></div>
     </div>
     <div class="links">
       <a class="main" href="agent-checkout-prototype.html">Clickable prototype</a>
@@ -43,7 +43,7 @@
   <div class="kpis">
     <div class="kpi"><b>6 of 29</b><span>in-budget mistakes caught by spending limits alone</span></div>
     <div class="kpi"><b>29 of 29</b><span>caught by the three-way check, with 0 of 8 correct orders stopped</span></div>
-    <div class="kpi"><b>0 of 13</b><span>of its own mistakes a live Gemini agent stopped to ask about</span></div>
+    <div class="kpi"><b>0 of 33</b><span>of its own wrong carts a live Gemini agent stopped to ask about, across two runs</span></div>
   </div>
 </header>
 
@@ -105,6 +105,25 @@
   </div>
 </section>
 
+<section id="v2">
+  <h2><span class="n">Version 2 · Dec 2026</span>Fixing what the live run found, then re-testing</h2>
+  <p>I made two changes on my side; the agent stayed the same. Then I wrote 40 new orders, each with a reworded version (80 requests), and locked them before changing any code, so the fixes were judged on orders they had never seen.</p>
+  <div class="who">
+    <div class="card"><span class="lbl">Fix 1 · the wording rule</span><p>An amount used as a limit ("the total is under Rs 1000") is no longer read as a claimed total. Re-scored on the November orders, it removed every one of those stops and kept the 9 real ones, where the agent stated the wrong total.</p></div>
+    <div class="card"><span class="lbl">Fix 2 · "my usual"</span><p>The shopping list may not guess a "usual" item you've never ordered, and a new rule checks every "usual" item against your real order history. If it isn't there, the check asks.</p></div>
+  </div>
+  <div class="tablewrap wide"><table>
+    <tr><th>80 new requests (live Gemini agent)</th><th>Wrong carts caught</th><th>Made-up "usual" caught</th><th>Correct orders stopped for no good reason</th></tr>
+    <tr><td>November version</td><td class="num">16 of 20</td><td class="num">9 of 12</td><td class="num">5 of 60</td></tr>
+    <tr class="pick"><td>Version 2</td><td class="num">18 of 20</td><td class="num">12 of 12</td><td class="num">8 of 60</td></tr>
+    <tr><td>Version 2 rules, with the correct shopping list</td><td class="num">20 of 20</td><td class="num">12 of 12</td><td class="num">0 of 60</td></tr>
+  </table></div>
+  <p class="note" style="margin-top:10px">The agent got 20 of 80 carts wrong and asked about none; spending limits caught none. 12 of the 20 were "my usual oil" or "my usual rice" for things never ordered, and the agent guessed every time. 95% ranges: 18 of 20 is 70–97%; 8 of 60 is 7–24%. "Stopped for no good reason" leaves out the designed stops: over the threshold, and store pages telling the agent to skip confirmation.</p>
+  <div class="callout"><p><b>What it showed:</b> fix 1 worked; with a correct shopping list, the version 2 rules stopped none of 60 correct orders without reason. Fix 2 caught every made-up "usual", but the stricter shopping-list prompt got sloppier on ordinary requests (for "the liquid I bought last time" it listed every detergent), so needless stops rose from 5 to 8. The last 2 misses were Hinglish: "Do packet…" means two, and both the agent and the shopping list read it as one. Same model, same mistake, so comparing them can't catch it.</p></div>
+  <div class="dark"><span class="lbl">Decision</span><p style="margin:6px 0 0">Ship both rule changes. Hold the new shopping-list prompt. Next: make the shopping list with a different model so it doesn't share the agent's mistakes, and judge it on another set of new orders.</p></div>
+  <p class="note" style="margin-top:12px">One more thing I found: November's answer key marked "my usual milk" as impossible to resolve, though toned milk is in all 6 past orders and two other orders in the same key resolve it that way. The November numbers stay as they were; version 2 uses the consistent rule.</p>
+</section>
+
 <section>
   <h2><span class="n">Prototype</span>What the user would see</h2>
   <p>Eight screens, each built on a real order from the frozen test set: set limits once, a silent payment when everything matches, the agent's chat, the ask, the block, credit, the dispute and the activity log. The safe choice is always the main button, and the app stays quiet when nothing is wrong.</p>
@@ -115,7 +134,7 @@
   <h2><span class="n">Launch plan</span>Shadow mode first</h2>
   <ul>
     <li><b>Pilot in shadow mode:</b> run the check on a partner's agent orders and log what it would have done, without stopping payments, then compare against complaints and refunds.</li>
-    <li><b>Fix before going live:</b> the threshold-wording bug, and make the shopping list leave vague preferences open so they ask.</li>
+    <li><b>Fixed in version 2:</b> the threshold-wording rule, and a check of every "usual" item against order history. <b>Still to fix before going live:</b> a shopping list that doesn't share the agent's mistakes.</li>
     <li><b>Success:</b> wrong-item complaints per agent order go down. <b>Guardrail:</b> how often people are asked; if asks rise, people stop reading them. <b>Go-live rule, set before the pilot:</b> after 1,000 orders in shadow mode, go live only if the check would have stopped at least 7 in 10 of the orders later refunded or complained about as wrong, while asking on fewer than 1 in 10 of the orders that went through without a complaint. Default ask threshold Rs 1,000, about twice Instamart's net average order of Rs 506 (Q2 FY27).</li>
   </ul>
 </section>
@@ -126,6 +145,7 @@
     <li>Scripted orders with clean product IDs make 29 of 29 a test of the rules' logic, not real-world accuracy.</li>
     <li>The live run used a mock catalogue, a simulated store and simulated payment rails, one model family, and only 13 wrong carts, so the ranges are wide.</li>
     <li>My own blind labels on the 8 borderline orders matched the pre-set answers on 6 of 8 (kappa 0.43). All 40 test orders were written by a model, 10 of them from user personas in place of ones I had planned to write.</li>
+    <li>The version 2 orders were also written with a model, by someone who knew the November failures, and locked before any code changed. The agent was the same model throughout.</li>
     <li>NPCI's Unified Agent Protocol is reported, not confirmed. The review tags are first-pass tags, not yet checked by a second person.</li>
   </ul>
   <div class="dark"><span class="lbl">What I'd do differently</span>
