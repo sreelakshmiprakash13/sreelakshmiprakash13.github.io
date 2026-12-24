@@ -212,3 +212,9 @@ footer{padding-top:28px;color:var(--muted);font-size:13px}
 .air .next a{background:none;border-radius:0;padding:20px 0 0;border-top:1.5px solid var(--ink)}
 .air .next a:hover{outline:0;box-shadow:none;transform:none}
 .air .next a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* The three slips: an interactive line drawing in the method section */
+.slips{margin:40px 0 8px;max-width:600px;--hairline-plate:var(--paper);--hairline-hi:var(--c);--hairline-edge:color-mix(in srgb,var(--ink) 42%,var(--bg));--hairline-mid:color-mix(in srgb,var(--ink) 26%,var(--bg));--hairline-lo:color-mix(in srgb,var(--ink) 13%,var(--bg));--hairline-stroke:1.1}
+.slips-stage{display:block;aspect-ratio:5/4;width:100%}
+.slips figcaption{font-size:15px;color:var(--muted);max-width:36em;margin-top:4px}
+.slips-read{display:block;font-family:var(--mono);font-size:13px;color:var(--c);margin-bottom:6px}
