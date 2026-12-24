@@ -78,6 +78,10 @@
     <li><b>Two rule sets.</b> Limits only: cap, threshold, verified agent, credit, duplicate charge, debited-no-order. Full check: adds seven order-integrity rules comparing the three slips.</li>
     <li><b>Live agent.</b> A Gemini agent (gemini-3.5-flash-lite) shopped 160 orders on its own, including Hinglish rephrasings; a second Gemini call turned each request into the shopping list the rules check.</li>
   </ul>
+  <figure class="slips" id="slips">
+    <div class="slips-stage"></div>
+    <figcaption><span class="slips-read" aria-live="polite">Point at the pile</span>Your request, the agent’s cart and the store’s bill, compared before anything is paid. The cart’s long row is the kind of in-budget mistake the check catches.</figcaption>
+  </figure>
   <div class="flow" role="img" aria-label="The four outcomes, strongest first: open dispute, block, ask you, pay">
     <div><b>Open dispute</b><span>debited, no order</span></div>
     <div><b>Block</b><span>unsafe or unverified</span></div>
@@ -184,5 +188,6 @@
   a.setAttribute('data-goatcounter-click',page+'-'+t);a.setAttribute('data-goatcounter-title',page+'-'+t)});}
 </script>
 <script data-goatcounter="https://sreelakshmiprakash.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="../js/slips.js" defer></script>
 </body>
 </html>
