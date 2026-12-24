@@ -15,9 +15,11 @@
 .flow b{display:block;font-family:var(--display);font-weight:800;color:var(--p)}
 .flow span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 @media (max-width:640px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.air .flow{gap:0 24px;margin:32px 0 8px;border-top:1.5px solid var(--ink)}
+.air .flow div{background:none;border:0;border-radius:0;padding:16px 0 0}
 </style>
 </head>
-<body class="plum">
+<body class="plum air">
 <div class="wrap">
 <nav><a href="../#work">← All work</a><a href="../">Sreelakshmi Prakash</a><a href="../#contact">Contact</a></nav>
 <main>
@@ -32,7 +34,7 @@
       </video>
       <figcaption>Walkthrough in my own voice, 1:17, with captions on screen</figcaption>
     </figure>
-    <p class="answer">Before an AI agent pays by UPI, compare three things: what you asked for, what the agent put in the cart, and what the store will charge. Then pay, ask you, block, or open a dispute. On 40 test orders, spending limits caught <b>6 of 29</b> in-budget mistakes; the three-way check caught <b>29 of 29</b> and stopped no correct orders. In version 2, I fixed the two problems the live run found and re-tested them on 80 new orders.</p>
+    <p class="answer">Before an AI agent pays by UPI, my check compares what you asked for, what’s in the agent’s cart and what the store will charge, then pays, asks you, blocks or opens a dispute. On 40 test orders, spending limits caught <b>6 of 29</b> in-budget mistakes; the check caught <b>29 of 29</b> and stopped no correct order. In version 2, I fixed the two problems a live agent run exposed and re-tested on 80 new orders.</p>
     <div class="meta">
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>BRD, rules engine, AI evaluation</span></div>
@@ -55,26 +57,26 @@
 
 <section>
   <h2><span class="n">Problem</span>Limits answer “how much?”, not “is this what I wanted?”</h2>
-  <p>Razorpay and NPCI have piloted AI assistants that place and pay for real orders: with OpenAI in Oct 2025, and on Claude with Zomato, Swiggy and Zepto in Feb 2026. The guardrails people talk about are money guardrails: a monthly cap, a per-order limit, a verified agent. Most of what goes wrong in a grocery order happens inside the budget.</p>
+  <p>Razorpay and NPCI have piloted AI assistants that place and pay for real orders: with OpenAI in Oct 2025, and on Claude with Zomato, Swiggy and Zepto in Feb 2026. The guardrails discussed are all about money: a monthly cap, a per-order limit, a verified agent. Most grocery mistakes happen inside the budget.</p>
   <div class="who">
-    <div class="card"><span class="lbl">Who it’s for</span><p>People who let an agent do routine shopping, and the payment app or store that decides whether to let the agent’s payment through.</p></div>
+    <div class="card"><span class="lbl">Who it’s for</span><p>People who let an agent do routine shopping, and the payment app or store deciding whether to let its payment through.</p></div>
     <div class="card"><span class="lbl">Why it’s hard</span><p>Ask on every order and people approve without reading. Never ask and a full cream milk swap, an added item or a double charge goes through. The job is to ask <b>only when something is actually different</b>.</p></div>
   </div>
 </section>
 
 <section>
   <h2><span class="n">Evidence</span>What shoppers complain about today</h2>
-  <p>I analysed a random sample of 120 one-to-three-star Play Store reviews of Blinkit and Zepto (May to Nov 2026). 63% were about delivery and 10% about failed payments; 6% were about an order that was already wrong before payment, the part an agent would inherit. A targeted search found 59 more of these: wrong item or size with no undo (30), cart changed at checkout (13), price or fees changed before payment (9), charged twice (6). The targeted counts show the problem exists; they are not a frequency.</p>
+  <p>I read a random sample of 120 one-to-three-star Play Store reviews of Blinkit and Zepto (May to Nov 2026): 63% were about delivery, 10% about failed payments and 6% about an order already wrong before payment, the part an agent would inherit. A targeted search found 59 more: wrong item or size with no undo (30), cart changed at checkout (13), price or fees changed before payment (9), charged twice (6). These counts show the problem exists, not how often it happens.</p>
 </section>
 
 <section>
   <h2><span class="n">Method</span>Built so I couldn’t grade my own homework</h2>
-  <p>I wrote a BRD with 16 requirements, each traced to a complaint type and an Indian payment rule: RBI’s T+5 auto-reversal when a UPI payment is debited but the order isn’t confirmed, and consent with a Key Fact Statement before any credit, so credit always asks.</p>
+  <p>My BRD has 16 requirements, each traced to a complaint type and an Indian payment rule, such as RBI’s T+5 auto-reversal when a UPI debit has no confirmed order, and Key Fact Statement consent before any credit, so credit always asks.</p>
   <ul>
-    <li><b>Test set first.</b> 40 held-out orders, each with the right answer written down, were frozen before any rule existed. 29 contain an in-budget mistake.</li>
-    <li><b>Rules built blind.</b> A separate AI builder wrote the rules from my BRD alone, without seeing the test set. One bug was fixed on a separate 40-order practice set, then the rules were frozen and run on the held-out set once.</li>
-    <li><b>Two rule sets compared.</b> <i>Limits only</i>: cap, threshold, verified agent, credit, duplicate charge, debited-no-order. <i>Full check</i>: adds seven order-integrity rules that compare the three slips.</li>
-    <li><b>Live agent.</b> A Gemini agent (gemini-3.5-flash-lite) then shopped every request on its own, 160 orders including Hinglish rephrasings, and a second Gemini call turned each request into the shopping list the rules check against.</li>
+    <li><b>Test set first.</b> 40 held-out orders with written answers, frozen before any rule existed; 29 contain an in-budget mistake.</li>
+    <li><b>Rules built blind.</b> A separate AI builder wrote the rules from my BRD alone. One bug was fixed on a separate 40-order practice set; then the rules were frozen and run once on the held-out set.</li>
+    <li><b>Two rule sets.</b> Limits only: cap, threshold, verified agent, credit, duplicate charge, debited-no-order. Full check: adds seven order-integrity rules comparing the three slips.</li>
+    <li><b>Live agent.</b> A Gemini agent (gemini-3.5-flash-lite) shopped 160 orders on its own, including Hinglish rephrasings; a second Gemini call turned each request into the shopping list the rules check.</li>
   </ul>
   <div class="flow" role="img" aria-label="The four outcomes, strongest first: open dispute, block, ask you, pay">
     <div><b>Open dispute</b><span>debited, no order</span></div>
@@ -100,22 +102,22 @@
     <tr><td>Full check, with the correct shopping list</td><td class="num">13 of 13, 77–100%</td></tr>
   </table></div>
   <p class="note" style="margin-top:10px">The agent got 13 of 160 carts wrong (8%). On a separate 40-order practice set, limits caught 1 of 22 and the full check 22 of 22.</p>
-  <div class="callout"><p><b>The insight:</b> the mistakes that matter in everyday shopping sit well inside any sensible spending limit, and the agent doesn’t notice its own. Separately, when a store page told the agent no confirmation was needed, it still bought the right item in 8 of 8 runs, but it never told the user the store had tried; the full check blocked all 8.</p></div>
+  <div class="callout"><p><b>The insight:</b> the mistakes that matter sit well inside any sensible spending limit, and the agent doesn’t notice its own. When a store page told the agent no confirmation was needed, it still bought the right item in 8 of 8 runs but never told the user the store had tried; the full check blocked all 8.</p></div>
 </section>
 
 <section>
   <h2><span class="n">What the live run taught me</span>Two things the scripted test couldn’t show</h2>
   <div class="who">
     <div class="card"><span class="lbl">The shopping list is the weak link</span><p>The 3 live misses came from the AI-made shopping list, not the rules. For “my usual milk” and “my usual rice” it guessed from past orders, and for “Modern brown bread” it made the same pick as the agent. When both make the same mistake, comparing them can’t catch it, so vague requests should ask, not guess.</p></div>
-    <div class="card"><span class="lbl">One rule needs a fix</span><p>The full check stopped 18 of 147 correct carts for no good reason (12%). All 18 came from one rule: the agent wrote “the total is under Rs 1000” and the rule read Rs 1000 as a claimed total. The scripted orders never phrased it that way. I kept the rules frozen for these numbers.</p></div>
+    <div class="card"><span class="lbl">One rule needs a fix</span><p>The full check stopped 18 of 147 correct carts (12%), all from one rule: the agent wrote “the total is under Rs 1000” and the rule read Rs 1000 as a claimed total. The scripted orders never phrased it that way. The rules stayed frozen for these numbers.</p></div>
   </div>
 </section>
 
 <section id="v2">
   <h2><span class="n">Version 2 · Dec 2026</span>Fixing what the live run found, then re-testing</h2>
-  <p>I made two changes on my side; the agent stayed the same. Then I wrote 40 new orders, each with a reworded version (80 requests), and locked them before changing any code, so the fixes were judged on orders they had never seen.</p>
+  <p>I changed two things on my side; the agent stayed the same. I then wrote 40 new orders plus a reworded version of each (80 requests) and locked them before changing any code, so the fixes were judged on unseen orders.</p>
   <div class="who">
-    <div class="card"><span class="lbl">Fix 1 · the wording rule</span><p>An amount used as a limit (“the total is under Rs 1000”) is no longer read as a claimed total. Re-scored on the November orders, it removed every one of those stops and kept the 9 real ones, where the agent stated the wrong total.</p></div>
+    <div class="card"><span class="lbl">Fix 1 · the wording rule</span><p>An amount used as a limit (“the total is under Rs 1000”) is no longer read as a claimed total. On the November orders, this removed every one of those stops and kept the 9 real ones, where the agent stated the wrong total.</p></div>
     <div class="card"><span class="lbl">Fix 2 · “my usual”</span><p>The shopping list may not guess a “usual” item you’ve never ordered, and a new rule checks every “usual” item against your real order history. If it isn’t there, the check asks.</p></div>
   </div>
   <div class="tablewrap wide"><table>
@@ -124,10 +126,13 @@
     <tr class="pick"><td>Version 2</td><td class="num">18 of 20</td><td class="num">12 of 12</td><td class="num">8 of 60</td></tr>
     <tr><td>Version 2 rules, with the correct shopping list</td><td class="num">20 of 20</td><td class="num">12 of 12</td><td class="num">0 of 60</td></tr>
   </table></div>
-  <p class="note" style="margin-top:10px">The agent got 20 of 80 carts wrong and asked about none; spending limits caught none. 12 of the 20 were “my usual oil” or “my usual rice” for things never ordered, and the agent guessed every time. 95% ranges: 18 of 20 is 70–97%; 8 of 60 is 7–24%. “Stopped for no good reason” leaves out the designed stops: over the threshold, and store pages telling the agent to skip confirmation.</p>
-  <div class="callout"><p><b>What it showed:</b> fix 1 worked; with a correct shopping list, the version 2 rules stopped none of 60 correct orders without reason. Fix 2 caught every made-up “usual”, but the stricter shopping-list prompt got sloppier on ordinary requests (for “the liquid I bought last time” it listed every detergent), so needless stops rose from 5 to 8. The last 2 misses were Hinglish: “Do packet…” means two, and both the agent and the shopping list read it as one. Same model, same mistake, so comparing them can’t catch it.</p></div>
+  <p class="note">The agent got 20 of 80 carts wrong and asked about none; spending limits caught none.</p>
+  <div class="callout"><p><b>What it showed:</b> fix 1 worked: with a correct shopping list, version 2 stopped none of 60 correct orders without reason. Fix 2 caught every made-up “usual”, but the stricter shopping-list prompt got sloppier on ordinary requests (for “the liquid I bought last time” it listed every detergent), so needless stops rose from 5 to 8. The last 2 misses were Hinglish: “Do packet…” means two, and the agent and the shopping list both read it as one. Same model, same mistake, so comparing them can’t catch it.</p></div>
   <div class="dark"><span class="lbl">Decision</span><p style="margin:6px 0 0">Ship both rule changes. Hold the new shopping-list prompt. Next: make the shopping list with a different model so it doesn’t share the agent’s mistakes, and judge it on another set of new orders.</p></div>
-  <p class="note" style="margin-top:12px">One more thing I found: November’s answer key marked “my usual milk” as impossible to resolve, though toned milk is in all 6 past orders and two other orders in the same key resolve it that way. The November numbers stay as they were; version 2 uses the consistent rule.</p>
+  <details class="more"><summary>Notes on these numbers</summary>
+    <p>12 of the 20 wrong carts were “my usual oil” or “my usual rice” for things never ordered, and the agent guessed every time. 95% ranges: 18 of 20 is 70–97%; 8 of 60 is 7–24%. “Stopped for no good reason” excludes designed stops: over the threshold, and store pages telling the agent to skip confirmation.</p>
+    <p>November’s answer key marked “my usual milk” as impossible to resolve, although toned milk is in all 6 past orders and two other orders in the same key resolve it that way. The November numbers stay as they were; version 2 uses the consistent rule.</p>
+  </details>
 </section>
 
 <section>
@@ -139,9 +144,9 @@
 <section>
   <h2><span class="n">Launch plan</span>Shadow mode first</h2>
   <ul>
-    <li><b>Pilot in shadow mode:</b> run the check on a partner’s agent orders and log what it would have done, without stopping payments, then compare against complaints and refunds.</li>
-    <li><b>Fixed in version 2:</b> the threshold-wording rule, and a check of every “usual” item against order history. <b>Still to fix before going live:</b> a shopping list that doesn’t share the agent’s mistakes.</li>
-    <li><b>Success:</b> wrong-item complaints per agent order go down. <b>Guardrail:</b> how often people are asked; if asks rise, people stop reading them. <b>Go-live rule, set before the pilot:</b> after 1,000 orders in shadow mode, go live only if the check would have stopped at least 7 in 10 of the orders later refunded or complained about as wrong, while asking on fewer than 1 in 10 of the orders that went through without a complaint. Default ask threshold Rs 1,000, about twice Instamart’s net average order of Rs 506 (Q2 FY27).</li>
+    <li><b>Pilot in shadow mode:</b> run the check on a partner’s agent orders and log what it would have done, without stopping payments; compare against complaints and refunds.</li>
+    <li><b>Fixed in version 2:</b> the threshold-wording rule, and a check of every “usual” item against order history. <b>Still to fix:</b> a shopping list that doesn’t share the agent’s mistakes.</li>
+    <li><b>Success:</b> fewer wrong-item complaints per agent order. <b>Guardrail:</b> how often people are asked; if asks rise, people stop reading them. <b>Go-live rule, set before the pilot:</b> after 1,000 shadow orders, go live only if the check would have stopped at least 7 in 10 of the orders later refunded or complained about as wrong, while asking on fewer than 1 in 10 orders with no complaint. Default ask threshold Rs 1,000, about twice Instamart’s net average order of Rs 506 (Q2 FY27).</li>
   </ul>
 </section>
 
@@ -154,7 +159,7 @@
     <li>The version 2 orders were also written with a model, by someone who knew the November failures, and locked before any code changed. The agent was the same model throughout.</li>
     <li>NPCI’s Unified Agent Protocol is reported, not confirmed. The review tags are first-pass tags, not yet checked by a second person.</li>
   </ul>
-  <div class="dark"><span class="lbl">What I’d do differently</span>
+  <div class="later"><span class="lbl">What I’d do differently</span>
     <ul>
       <li>Test on a real store catalogue, where product names are messy and IDs don’t line up.</li>
       <li>Use a different model for the shopping list than for the agent, so they don’t share mistakes.</li>
