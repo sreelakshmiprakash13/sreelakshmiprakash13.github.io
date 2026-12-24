@@ -322,16 +322,16 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 @media (max-width:640px){.js .board:not(.full) .mock{display:none}}
 
 /* ONE QUESTION: the four projects as four answers to "act on its own, or stop and check?" */
-.qa{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
-.qa li{--c:var(--indigo);--cs:var(--indigo-soft);background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:16px 16px 14px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.qa{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
+.qa li{--c:var(--indigo);--cs:var(--indigo-soft);border-top:3px solid var(--c);padding:16px 0 0;min-width:0;display:flex;flex-direction:column;gap:8px}
 .qa li.teal{--c:var(--teal);--cs:var(--teal-soft)}.qa li.orange{--c:var(--orange);--cs:var(--orange-soft)}.qa li.plum{--c:var(--plum);--cs:var(--plum-soft)}
 .qa .k{font-weight:600;font-size:13.5px;color:var(--c)}
 .qa .q{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.015em;margin:0;text-wrap:balance}
 .qa .a{margin:0;font-size:16px;line-height:1.45}
 .qa .a b{font-weight:600}
-.qa .pf{margin:auto 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.qa .pf{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .rt{display:inline-block;vertical-align:1px;font-family:var(--mono);font-size:12px;color:var(--accent);border:1.5px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
-@media (max-width:980px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.qa{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
 @media (max-width:560px){.qa{grid-template-columns:minmax(0,1fr)}}
 
 /* WHAT I GOT WRONG: a plain ledger, not cards: what I thought, then what I changed */
