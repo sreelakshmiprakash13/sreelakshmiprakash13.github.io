@@ -37,10 +37,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 a{color:inherit}
 :focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
 img{max-width:100%;height:auto;display:block}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12px}
 em{font-style:italic}
 
-nav{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg),0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -2px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;font-family:var(--display);font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg),0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -2px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;font-family:var(--display);font-weight:500;font-size:14px;}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-underline-offset:4px}
 

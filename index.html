@@ -53,7 +53,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .wrap{max-width:1140px;margin:0 auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12px}
 
 nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:22px 0}
 nav .logo{font-family:var(--display);font-weight:800;font-size:19px;text-decoration:none}
@@ -68,7 +68,7 @@ nav.stuck{box-shadow:0 0 0 100vmax var(--bg),0 1px 0 100vmax var(--line)}
 nav.away{transform:translateY(-101%)}
 nav .spread a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .motion .tagline,.motion .filters,.motion .photo,.motion .hero-photo img,.motion .aboutme>*,.motion .shelf .fold{visibility:hidden}
-nav .spread{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;list-style:none;margin:0;padding:0;font-family:var(--display);font-weight:500;font-size:clamp(13px,1.4vw,15px);text-transform:uppercase;letter-spacing:.04em}
+nav .spread{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;list-style:none;margin:0;padding:0;font-family:var(--display);font-weight:500;font-size:clamp(14px,1.4vw,16px)}
 nav .spread a{text-decoration:none;color:var(--ink);display:inline-block;padding:14px 6px;margin:-14px -6px}
 nav .spread a:hover{text-decoration:underline;text-underline-offset:4px}
 .title{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(20px,3vw,44px) 0 0}
@@ -252,7 +252,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(44px,7.3vw,104px);
 .dip{position:relative;background:var(--paper);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;border:1.5px solid var(--line)}
 .seal{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:10px}
 .seal svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.yr2{position:absolute;top:18px;right:18px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.yr2{position:absolute;top:18px;right:18px;font-family:var(--mono);font-size:11px;color:var(--muted)}
 .deg{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em}
 .full{font-size:14px;line-height:1.35;color:var(--ink);margin-top:4px}
 .sch{font-weight:600;font-size:15px;line-height:1.3;margin-top:8px}
@@ -330,7 +330,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
 .qa .a{margin:0;font-size:16px;line-height:1.45}
 .qa .a b{font-weight:600}
 .qa .pf{margin:auto 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
-.rt{display:inline-block;vertical-align:1px;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);border:1.5px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.rt{display:inline-block;vertical-align:1px;font-family:var(--mono);font-size:12px;color:var(--accent);border:1.5px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
 @media (max-width:980px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.qa{grid-template-columns:minmax(0,1fr)}}
 
@@ -399,9 +399,9 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
     <div class="photo"><img src="sticker.webp" alt=""></div>
     <div class="aboutme">
       <h2>About me</h2>
-      <span class="hi">Hi there, I'm Sree!</span>
-      <p class="lead">Engineering taught me how things are built. Dell taught me how to sell them. Now I'm learning what to build, and why.</p>
-      <p>Today I'm a Business Analyst on product and projects at Mercedes-Benz India, on the car-loan side, where I work on systems and processes and on improving the customer journey. I got here after an MBA at SDA Bocconi Asia Center. Outside work, I pick a problem people keep complaining about and study it end to end.</p>
+      <span class="hi">Hi there, I’m Sree!</span>
+      <p class="lead">Engineering taught me how things are built. Dell taught me how to sell them. Now I’m learning what to build, and why.</p>
+      <p>Today I’m a Business Analyst on product and projects at Mercedes-Benz India, on the car-loan side, where I work on systems and processes and on improving the customer journey. I got here after an MBA at SDA Bocconi Asia Center. Outside work, I pick a problem people keep complaining about and study it end to end.</p>
       <div class="actions"><a class="cta" href="#work">See my work <span aria-hidden="true">↓</span></a></div>
     </div>
   </div>
@@ -411,10 +411,10 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
   <h2>Work</h2>
   <p class="sub">Four solo projects, one question: when should a product let something through on its own, and when should it stop and check? Each answer starts from what people actually complain about and ends with a rule and a way to test it.</p>
   <ol class="qa" aria-label="The four answers in short">
-    <li><span class="k">AI · Lending</span><p class="q">Let AI accept a KYC upload on its own?</p><p class="a">Only if <b>free format checks pass</b> and confidence is at least 0.95. Confidence alone can't be trusted.</p><p class="pf">0 wrong in 205 auto-accepts <span class="rt">Re-tested</span></p></li>
+    <li><span class="k">AI · Lending</span><p class="q">Let AI accept a KYC upload on its own?</p><p class="a">Only if <b>free format checks pass</b> and confidence is at least 0.95. Confidence alone can’t be trusted.</p><p class="pf">0 wrong in 205 auto-accepts <span class="rt">Re-tested</span></p></li>
     <li class="teal"><span class="k">Fintech · Onboarding</span><p class="q">Let a borrower with a new number back in?</p><p class="a">Yes, after a <b>live selfie and a ₹1 UPI payment</b> from their own account, with a 24-hour hold.</p><p class="pf">6 of 40 KYC reviews hit this gap</p></li>
     <li class="orange"><span class="k">E-commerce</span><p class="q">Let a first-time buyer order straight away?</p><p class="a">Offer a <b>60-second fit check</b> first: what will clean, what to prepare, which models fit.</p><p class="pf">25 of 67 unhappy reviews: cleaning</p></li>
-    <li class="plum"><span class="k">AI · Payments</span><p class="q">Let an AI agent pay without asking you?</p><p class="a">Only when <b>your request, its cart and the store's charge</b> all match.</p><p class="pf">29 of 29 caught; limits caught 6 <span class="rt">Re-tested</span></p></li>
+    <li class="plum"><span class="k">AI · Payments</span><p class="q">Let an AI agent pay without asking you?</p><p class="a">Only when <b>your request, its cart and the store’s charge</b> all match.</p><p class="pf">29 of 29 caught; limits caught 6 <span class="rt">Re-tested</span></p></li>
   </ol>
   <p class="sub" style="margin-top:22px">Scroll through all four, or pick a folder to jump to one.</p>
 
@@ -465,7 +465,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
           <div class="arrow">↓</div>
           <div class="out"><div class="ok">205 auto-accepted</div><div class="rv">11 to a human</div></div>
         </div>
-        <div class="cap">All 12 misreads came back at confidence 1.0, as sure as correct reads (0.995 on average). Confidence alone can't be the gate.</div>
+        <div class="cap">All 12 misreads came back at confidence 1.0, as sure as correct reads (0.995 on average). Confidence alone can’t be the gate.</div>
       </div>
       <div class="measure">
         <span class="lbl">Results</span>
@@ -474,17 +474,17 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
         <div class="kpi"><b>₹0.11</b><span>per document at list price</span></div>
       </div>
     </div>
-    <div class="change"><span class="lbl">What I'd do differently</span><p>I built the rule on the first 72 uploads, then re-tested it unchanged on 144 new ones. Next: real scans and phone photos, 300+ uploads, before claiming a rate.</p></div>
+    <div class="change"><span class="lbl">What I’d do differently</span><p>I built the rule on the first 72 uploads, then re-tested it unchanged on 144 new ones. Next: real scans and phone photos, 300+ uploads, before claiming a rate.</p></div>
     <div class="collage"><span class="cl">From the work</span><div class="pile slides"><img src="img/e1.webp" alt="One specimen Aadhaar card as PDF, scan and phone photo"><img src="img/e2.webp" alt="Slide: the model was just as confident when wrong, 1.00 vs 0.995"><img src="img/e3.webp" alt="Slide: the routing rule as a flow"></div></div>
     <div class="links"><a class="main" href="case/ai-kyc-eval.html">Read the case study</a><a href="https://colab.research.google.com/drive/18BqDUfkCWQHm5Rpt2-ifFCBHhbVCy37N?usp=sharing">Notebook</a></div>
   </article>
 
   <!-- Board 2 -->
   <article class="board teal" id="p2">
-    <div class="bhead"><h3>Why borrowers who changed their number can't finish KYC</h3><span class="pill">Proposal · prototyped</span></div>
+    <div class="bhead"><h3>Why borrowers who changed their number can’t finish KYC</h3><span class="pill">Proposal · prototyped</span></div>
     <div class="grid">
       <div class="col">
-        <div class="n"><span class="lbl">Problem</span><p>Borrowers who changed their number, or use two SIMs, are told their PAN is "already registered". There is no self-serve recovery path yet, a gap many lending apps share, and codes go to the number on file.</p></div>
+        <div class="n"><span class="lbl">Problem</span><p>Borrowers who changed their number, or use two SIMs, are told their PAN is “already registered”. There is no self-serve recovery path yet, a gap many lending apps share, and codes go to the number on file.</p></div>
         <div class="n"><span class="lbl">My role</span><p>Solo. I walked through Navi, KreditBee and Money View, analysed 102 reviews, and chose the fix.</p></div>
         <div class="n"><span class="lbl">Decision</span><p>Out of six options: move the account in the app with a live selfie and a ₹1 UPI payment from the borrower. Support tickets and second accounts were rejected.</p></div>
         <div class="n"><span class="lbl">Trade-off</span><p>Any recovery path can be a takeover path. A 24-hour hold, alerts and a fraud stop rule limit it.</p></div>
@@ -493,16 +493,16 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
         <div class="phones">
           <div class="ph bad">PAN already in use</div><div class="ph">Choose a path</div><div class="ph">Live selfie</div><div class="ph">Pay ₹1 by UPI</div><div class="ph">Account moved</div>
         </div>
-        <div class="cap">Today's flow, then the five-step recovery (Figma prototype).</div>
+        <div class="cap">Today’s flow, then the five-step recovery (Figma prototype).</div>
       </div>
       <div class="measure">
-        <span class="lbl">How I'd test it</span>
+        <span class="lbl">How I’d test it</span>
         <div class="kpi"><b>7 days</b><span>KYC completion: the main metric</span></div>
         <div class="kpi"><b>~200</b><span>locked users per group, to see 10% → 20% (assumed)</span></div>
         <div class="kpi"><b>30 days</b><span>fraud and dispute guardrail</span></div>
       </div>
     </div>
-    <div class="change"><span class="lbl">What I'd do differently</span><p>Reviews show the gap exists, not how common it is. I'd talk to people who changed their number and get a lender's real lock rate.</p></div>
+    <div class="change"><span class="lbl">What I’d do differently</span><p>Reviews show the gap exists, not how common it is. I’d talk to people who changed their number and get a lender’s real lock rate.</p></div>
     <div class="collage"><span class="cl">From the work · Figma prototype</span><div class="pile phones"><img src="img/k0.webp" alt="Today: PAN already registered, no self-serve path yet"><img src="img/k1.webp" alt="Choose: log in with the old number or move the account"><img src="img/k3.webp" alt="Take a live selfie"><img src="img/k4.webp" alt="Pay one rupee by UPI to confirm the bank account"><img src="img/k5.webp" alt="Account moved to the new number"></div></div>
     <div class="links"><a class="main" href="case/kyc-recovery-study.html">Read the case study</a><a href="https://www.figma.com/design/jKBAlixuclvfFe1NVdcEnW">Prototype</a></div>
   </article>
@@ -512,31 +512,31 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
     <div class="bhead"><h3>Will a dishwasher work for my cooking and my kitchen?</h3><span class="pill">Proposal · prototyped</span></div>
     <div class="grid">
       <div class="col">
-        <div class="n"><span class="lbl">Problem</span><p>First-time buyers can't tell if it will clean their vessels. Listings are replacement-only, so getting the choice right before buying matters most.</p></div>
+        <div class="n"><span class="lbl">Problem</span><p>First-time buyers can’t tell if it will clean their vessels. Listings are replacement-only, so getting the choice right before buying matters most.</p></div>
         <div class="n"><span class="lbl">My role</span><p>Solo. I collected 485 Flipkart reviews, analysed the 67 unhappy ones, and changed my own idea when they disagreed.</p></div>
-        <div class="n"><span class="lbl">The pivot</span><p>I started with "will it fit my kitchen?". Only 4 of the 67 unhappy reviews were about the site not being ready; 25 were about cleaning. So I changed the question.</p></div>
+        <div class="n"><span class="lbl">The pivot</span><p>I started with “will it fit my kitchen?”. Only 4 of the 67 unhappy reviews were about the site not being ready; 25 were about cleaning. So I changed the question.</p></div>
         <div class="n"><span class="lbl">Decision</span><p>Out of six options: an optional 60-second fit check on the product page. Rules only, no AI. Longer returns were rejected as too costly.</p></div>
-        <div class="n"><span class="lbl">Trade-off</span><p>An honest "won't go in" loses some sales. Conversion is a guardrail with a stop threshold.</p></div>
+        <div class="n"><span class="lbl">Trade-off</span><p>An honest “won’t go in” loses some sales. Conversion is a guardrail with a stop threshold.</p></div>
       </div>
       <div class="mock" aria-label="Fit check result">
         <div class="res">
           <span class="lbl">Your result</span>
           <div class="v">Fit with prep</div>
           <div class="row"><span>Steel plates, cups</span><span>Cleans well</span></div>
-          <div class="row"><span>Aluminium kadai</span><span>Won't go in</span></div>
+          <div class="row"><span>Aluminium kadai</span><span>Won’t go in</span></div>
           <div class="row"><span>Hard water</span><span>Add salt</span></div>
           <div class="row"><span>16A socket</span><span>Not sure</span></div>
         </div>
         <div class="cap">Answers go to the installer, so the first visit can finish the job.</div>
       </div>
       <div class="measure">
-        <span class="lbl">How I'd test it</span>
+        <span class="lbl">How I’d test it</span>
         <div class="kpi"><b>30 days</b><span>bad-outcome rate per order: the main metric</span></div>
         <div class="kpi"><b>~2,900</b><span>orders per group, to see 8% → 6% (assumed)</span></div>
         <div class="kpi"><b>Conversion</b><span>guardrail, with a stop threshold</span></div>
       </div>
     </div>
-    <div class="change"><span class="lbl">What I'd do differently</span><p>Reviews only come from buyers. I'd add Amazon reviews, have a second person tag a sample, and time the 60 seconds with real shoppers.</p></div>
+    <div class="change"><span class="lbl">What I’d do differently</span><p>Reviews only come from buyers. I’d add Amazon reviews, have a second person tag a sample, and time the 60 seconds with real shoppers.</p></div>
     <div class="collage"><span class="cl">From the work · Figma prototype</span><div class="pile phones"><img src="img/d1.webp" alt="Product page with the fit check entry"><img src="img/d2.webp" alt="Your cooking: household size and vessels"><img src="img/d4.webp" alt="Result: fit with prep, what will and will not clean"><img src="img/d5.webp" alt="Models that fit your answers"></div></div>
     <div class="links"><a class="main" href="case/dishwasher-fit-check.html">Read the case study</a><a href="https://www.figma.com/design/P4HUX6XmuZWohFMv94StlU">Prototype</a></div>
   </article>
@@ -548,7 +548,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
       <div class="col">
         <div class="n"><span class="lbl">Problem</span><p>AI agents are starting to pay by UPI. The guardrails people talk about are money limits, but most grocery mistakes (wrong variant, an added item, a changed price) sit inside the budget.</p></div>
         <div class="n"><span class="lbl">My role</span><p>Solo. I wrote the 16-requirement BRD, froze the test set before any rule existed, ran the live agent in Colab and labelled borderline orders blind. An AI builder coded the rules from my BRD.</p></div>
-        <div class="n"><span class="lbl">Decision</span><p>Compare what you asked for, the agent's cart and the store's checkout. Pay, ask, block or open a dispute, and ask only when something differs.</p></div>
+        <div class="n"><span class="lbl">Decision</span><p>Compare what you asked for, the agent’s cart and the store’s checkout. Pay, ask, block or open a dispute, and ask only when something differs.</p></div>
         <div class="n"><span class="lbl">Trade-off</span><p>More asks catch more mistakes but train people to tap approve. Ask rate is the guardrail.</p></div>
       </div>
       <div class="mock" aria-label="Results">
@@ -561,16 +561,16 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
           <div class="row"><span>Live agent flagged its own</span><span>0 of 33</span></div>
           <div class="row"><span>Version 2, 80 new orders</span><span>18 of 20</span></div>
         </div>
-        <div class="cap">Scripted orders test the rules' logic. Version 2 fixed what the live run found and was re-tested on new orders.</div>
+        <div class="cap">Scripted orders test the rules’ logic. Version 2 fixed what the live run found and was re-tested on new orders.</div>
       </div>
       <div class="measure">
-        <span class="lbl">How I'd test it next</span>
-        <div class="kpi"><b>Shadow mode</b><span>log what the check would do on a partner's agent orders, without stopping payments</span></div>
+        <span class="lbl">How I’d test it next</span>
+        <div class="kpi"><b>Shadow mode</b><span>log what the check would do on a partner’s agent orders, without stopping payments</span></div>
         <div class="kpi"><b>Complaints</b><span>wrong-item complaints per agent order: the main metric</span></div>
         <div class="kpi"><b>Ask rate</b><span>guardrail: if asks rise, people stop reading them</span></div>
       </div>
     </div>
-    <div class="change"><span class="lbl">What I'd do differently</span><p>Use a real store catalogue, and a different model for the shopping list than for the agent, so they don't share mistakes.</p></div>
+    <div class="change"><span class="lbl">What I’d do differently</span><p>Use a real store catalogue, and a different model for the shopping list than for the agent, so they don’t share mistakes.</p></div>
     <div class="collage"><span class="cl">From the work · Replay app</span><div class="pile slides"><img src="img/a1.webp" alt="Replay app: an order for the usual, where the agent added toothpaste that was not asked for, and the full check asks first"><img src="img/a2.webp" alt="Results: limits alone caught 6 of 29 in-budget mistakes, the full check caught 29 of 29"></div></div>
     <div class="links"><a class="main" href="case/agent-checkout.html">Read the case study</a><a href="case/agent-checkout-prototype.html">Prototype</a><a href="case/agent-checkout-replay.html">Replay app</a><a href="https://colab.research.google.com/drive/1-jFAIUSZ53OglmuLcSqlGxKPlylMV6pb?usp=sharing">Colab notebook</a></div>
   </article>
@@ -580,15 +580,15 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
   <h2>What I got wrong</h2>
   <p class="sub">And what I changed because of it. Each one made the project better.</p>
   <ol class="wrong">
-    <li class="orange"><span class="k">Dishwasher fit check</span><div class="was"><h3>I started with the wrong question</h3><p>I assumed buyers were unhappy because their kitchen wasn't ready for a dishwasher. Only 4 of 67 unhappy reviews were about that (tap, socket, pipe); 25 were about cleaning.</p></div><p class="now"><b>So I widened the question</b> to "will a dishwasher work for my cooking and my kitchen?", and the fit check asks about your vessels first.</p></li>
+    <li class="orange"><span class="k">Dishwasher fit check</span><div class="was"><h3>I started with the wrong question</h3><p>I assumed buyers were unhappy because their kitchen wasn’t ready for a dishwasher. Only 4 of 67 unhappy reviews were about that (tap, socket, pipe); 25 were about cleaning.</p></div><p class="now"><b>So I widened the question</b> to “will a dishwasher work for my cooking and my kitchen?”, and the fit check asks about your vessels first.</p></li>
     <li><span class="k">AI KYC evaluation</span><div class="was"><h3>I judged my rule on the data I built it from</h3><p>I chose the routing rule after seeing my 72 test uploads, so the result could have been flattering itself.</p></div><p class="now"><b>So I re-ran it unchanged</b> on 144 new uploads: 94% auto-accepted, again with 0 wrong let through.</p></li>
-    <li class="plum"><span class="k">Agent checkout</span><div class="was"><h3>One of my rules misread plain English</h3><p>When the agent wrote "the total is under Rs 1000", a rule read Rs 1000 as a claimed total and stopped 18 correct orders. My scripted tests never phrased it that way; the live agent did.</p></div><p class="now"><b>So I fixed it in version 2</b> and re-tested on 80 new orders: no correct order stopped for that reason.</p></li>
-    <li class="plum"><span class="k">Agent checkout · version 2</span><div class="was"><h3>My fix made something else worse</h3><p>A stricter shopping list caught every made-up "my usual" item, but it got sloppier on ordinary requests, so needless stops rose from 5 to 8 in 60.</p></div><p class="now"><b>So I shipped the rule fixes and held the prompt back</b> until a different model makes the list.</p></li>
+    <li class="plum"><span class="k">Agent checkout</span><div class="was"><h3>One of my rules misread plain English</h3><p>When the agent wrote “the total is under Rs 1000”, a rule read Rs 1000 as a claimed total and stopped 18 correct orders. My scripted tests never phrased it that way; the live agent did.</p></div><p class="now"><b>So I fixed it in version 2</b> and re-tested on 80 new orders: no correct order stopped for that reason.</p></li>
+    <li class="plum"><span class="k">Agent checkout · version 2</span><div class="was"><h3>My fix made something else worse</h3><p>A stricter shopping list caught every made-up “my usual” item, but it got sloppier on ordinary requests, so needless stops rose from 5 to 8 in 60.</p></div><p class="now"><b>So I shipped the rule fixes and held the prompt back</b> until a different model makes the list.</p></li>
   </ol>
 </section>
 
 <section id="how">
-  <p class="two-rules"><span>Two rules I keep</span>Read the 1-star reviews first. And if I can't say what would prove me wrong, I'm not done.</p>
+  <p class="two-rules"><span>Two rules I keep</span>Read the 1-star reviews first. And if I can’t say what would prove me wrong, I’m not done.</p>
 </section>
 
 <section id="skills">
@@ -628,7 +628,7 @@ footer{padding-top:26px;color:var(--muted);font-size:13px;display:flex;justify-c
   <div class="touch">
     <div>
       <h2>Get in touch</h2>
-      <p>Happy to walk through any project, including the parts I'd do differently.</p>
+      <p>Happy to walk through any project, including the parts I’d do differently.</p>
       <div class="contact">
         <span class="mail" id="mail">sreelakshmiprakash62@gmail.com</span>
         <div class="btns">

@@ -25,23 +25,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .wrap{max-width:1040px;margin:0 auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.mono,.lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
-em{font-family:var(--serif);font-style:italic;font-weight:400}
+.mono,.lbl{font-family:var(--mono);font-size:11.5px;}
+em{font-style:normal;font-weight:600}
 p{margin:0 0 14px;max-width:46em}
 ul{margin:0 0 14px;padding-left:22px;max-width:46em} li{margin-bottom:6px}
 
-nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0;font-family:var(--display);font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0;font-family:var(--display);font-weight:500;font-size:14px;}
 nav.top a{text-decoration:none} nav.top a:hover{text-decoration:underline;text-underline-offset:4px}
 nav.top .sig{font-family:var(--sig);font-size:30px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1}
 
 /* Hero: folder tab + paper sheet, like the other case pages */
-.tab{display:inline-flex;gap:10px;background:var(--teal);color:var(--paper);padding:7px 16px;border-radius:12px 12px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tab{display:inline-flex;gap:10px;background:var(--teal);color:var(--paper);padding:7px 16px;border-radius:12px 12px 0 0;font-family:var(--mono);font-size:12px;}
 .tab span+span::before{content:"· "}
 .head{position:relative;background:var(--paper);border-radius:4px 24px 24px 24px;padding:clamp(22px,4vw,46px);border-top:5px solid var(--teal);box-shadow:0 1px 0 var(--line)}
 .head h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.8vw,64px);line-height:1;letter-spacing:-.04em;margin:0 0 18px;max-width:13em;text-wrap:balance}
 .answer{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 24px;max-width:40em}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
-.meta b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:2px}
+.meta b{display:block;font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:500;margin-bottom:2px}
 .meta span{font-size:15px}
 .tapebit{position:absolute;top:-14px;right:42px;width:110px;height:28px;background:var(--tape);opacity:.85;transform:rotate(4deg);border-radius:2px}
 @media (max-width:700px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.tapebit{display:none}}
@@ -51,7 +51,7 @@ nav.top .sig{font-family:var(--sig);font-size:30px;text-transform:none;letter-sp
 .kpi b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.03em;color:var(--accent)}
 .kpi.lim b{color:var(--orange)}
 .kpi span{display:block;font-size:14px;margin-top:6px;line-height:1.35}
-.kpi small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:8px}
+.kpi small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px}
 .kpi .bar{height:6px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}
 .kpi .bar i{display:block;height:100%;background:currentColor;border-radius:9px}
 .kpi.lim .bar{color:var(--orange)} .kpi .bar{color:var(--accent)}
@@ -94,7 +94,7 @@ h2 .n{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08e
 .tablewrap{overflow-x:auto;margin-top:16px;background:var(--paper);border-radius:18px;border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:15px;min-width:600px}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+th{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
 td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 td.num small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
 tr.pick td{background:var(--accent-soft)}
@@ -120,7 +120,7 @@ tr:last-child td{border-bottom:0}
 .slips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .slip{position:relative;background:var(--bg);padding:16px 16px 22px;min-width:0;font-size:14px;
   -webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 0/16px 100% repeat-x}
-.slip h3{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;margin:0 0 10px;color:var(--muted);padding-bottom:8px;border-bottom:1.5px dashed var(--line)}
+.slip h3{font-family:var(--mono);font-size:11px;font-weight:500;margin:0 0 10px;color:var(--muted);padding-bottom:8px;border-bottom:1.5px dashed var(--line)}
 .slip.src h3{color:var(--accent)}
 .ln{display:flex;justify-content:space-between;gap:8px;padding:5px 0;line-height:1.35}
 .ln .r{font-family:var(--mono);font-size:13px;white-space:nowrap}
@@ -131,7 +131,7 @@ tr:last-child td{border-bottom:0}
 @media (max-width:760px){.slips{grid-template-columns:minmax(0,1fr)}}
 .verdicts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
 .vd{border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:5px solid var(--c)}
-.vd .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.vd .k{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:10px}
 .vd ul{margin:10px 0 0;padding-left:18px;font-size:14px}
 .vd.miss{background:color-mix(in srgb,var(--orange) 8%,transparent)}
 .vd .flag{font-size:13px;color:var(--orange);font-weight:600;margin-top:8px}
@@ -178,7 +178,7 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
   <div class="head">
     <span class="tapebit" aria-hidden="true"></span>
     <h1>Did the agent buy what I asked for?</h1>
-    <p class="answer">AI agents are starting to pay by UPI on our behalf. Spending limits stop an agent from spending <em>too much</em>, but not from buying <em>the wrong thing</em> within budget. This check compares what you asked for, the agent's cart and the store's checkout before any money moves, then pays, asks you, blocks or opens a dispute.</p>
+    <p class="answer">AI agents are starting to pay by UPI on our behalf. Spending limits stop an agent from spending <em>too much</em>, but not from buying <em>the wrong thing</em> within budget. This check compares what you asked for, the agent’s cart and the store’s checkout before any money moves, then pays, asks you, blocks or opens a dispute.</p>
     <div class="meta">
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>BRD, rules engine, evaluation</span></div>
@@ -190,18 +190,18 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
 </header>
 
 <section>
-  <h2><span class="n">01 · Problem</span>Limits answer "how much?", not "is this what I wanted?"</h2>
+  <h2><span class="n">Problem</span>Limits answer “how much?”, not “is this what I wanted?”</h2>
   <p>Razorpay and NPCI have run pilots where an AI assistant places and pays for real orders (with OpenAI in Oct 2025, and on Claude with Zomato, Swiggy and Zepto in Feb 2026). The guardrails people talk about are money guardrails: a monthly cap, a per-order limit, a verified agent ID. Those matter, but most of what goes wrong in a grocery order happens inside the budget.</p>
   <div class="two">
-    <div class="card"><span class="lbl">Who it's for</span><p>People who let an agent do routine shopping, and the payment app or store that has to decide whether to let the agent's payment through.</p></div>
-    <div class="card"><span class="lbl">Why it's hard</span><p>Ask on every order and people tap "approve" without reading. Never ask and a full cream milk swap, a sneaky add-on or a double charge goes through. The job is to ask <b>only when something is actually different</b>.</p></div>
+    <div class="card"><span class="lbl">Who it’s for</span><p>People who let an agent do routine shopping, and the payment app or store that has to decide whether to let the agent’s payment through.</p></div>
+    <div class="card"><span class="lbl">Why it’s hard</span><p>Ask on every order and people tap “approve” without reading. Never ask and a full cream milk swap, a sneaky add-on or a double charge goes through. The job is to ask <b>only when something is actually different</b>.</p></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="n">02 · How it works</span>Three slips, one decision</h2>
+  <h2><span class="n">How it works</span>Three slips, one decision</h2>
   <div class="flow">
-    <div><b>You ask</b><span>"2 litres of Amul Taaza, the 1 litre packets." Turned into a structured list.</span></div>
+    <div><b>You ask</b><span>“2 litres of Amul Taaza, the 1 litre packets.” Turned into a structured list.</span></div>
     <div><b>Agent fills a cart</b><span>The agent picks products, sizes and quantities, and explains its choice.</span></div>
     <div><b>Store builds the checkout</b><span>The checkout is the source of truth: final items, fees and total.</span></div>
     <div><b>Trust layer decides</b><span>Fixed rules compare all three before UPI is triggered, and log why.</span></div>
@@ -210,25 +210,25 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
     <div class="rung ALLOW"><span class="stamp">Pay</span><p>Everything matches and the total is under your ask threshold.</p></div>
     <div class="rung ASK"><span class="stamp">Ask you</span><p>A different item, size or quantity, an extra item, a changed price, credit offered, or a big total.</p></div>
     <div class="rung BLOCK"><span class="stamp">Block</span><p>A duplicate charge, an unverified agent, or store text telling the agent what to do.</p></div>
-    <div class="rung AUTO_DISPUTE"><span class="stamp">Open dispute</span><p>Your bank was debited but no order exists. RBI's rules give the bank T+5 days to reverse it.</p></div>
+    <div class="rung AUTO_DISPUTE"><span class="stamp">Open dispute</span><p>Your bank was debited but no order exists. RBI’s rules give the bank T+5 days to reverse it.</p></div>
   </div>
-  <p class="note" style="margin-top:12px">The check runs on the payment side, at the moment the agent asks to pay, so it works the same whether the agent lives in ChatGPT, Claude, WhatsApp or a store's own app. If several rules fire, the strongest wins: dispute, then block, then ask, then pay. Credit always asks, because a loan needs your own consent and a Key Fact Statement.</p>
+  <p class="note" style="margin-top:12px">The check runs on the payment side, at the moment the agent asks to pay, so it works the same whether the agent lives in ChatGPT, Claude, WhatsApp or a store’s own app. If several rules fire, the strongest wins: dispute, then block, then ask, then pay. Credit always asks, because a loan needs your own consent and a Key Fact Statement.</p>
 </section>
 
 <section>
-  <h2><span class="n">03 · Results</span>Limits alone caught 6 of 29 in-budget mistakes</h2>
+  <h2><span class="n">Results</span>Limits alone caught 6 of 29 in-budget mistakes</h2>
   <div class="tablewrap"><table>
     <tr><th>Rule set</th><th>In-budget mistakes caught (held-out)</th><th>Practice set</th><th>Correct orders wrongly stopped</th><th>Matches pre-registered answer</th></tr>
     <tr><td><b>Limits only</b><br><span class="note">cap, threshold, agent ID, credit, duplicates, debited-no-order</span></td><td class="num" id="r1a"></td><td class="num" id="r1b"></td><td class="num">0 of 8</td><td class="num" id="r1d"></td></tr>
     <tr class="pick"><td><b>Full check</b><br><span class="note">adds 7 order-integrity rules</span></td><td class="num" id="r2a"></td><td class="num" id="r2b"></td><td class="num" id="r2c"></td><td class="num" id="r2d"></td></tr>
   </table></div>
   <p class="note" style="margin-top:10px">Ranges are 95% Wilson intervals. On the 51 mistake cases across both sets, the full check caught 44 that limits missed, and limits caught none the full check missed (McNemar p &lt; 0.001).</p>
-  <div class="callout"><p><b>The insight:</b> the mistakes that matter most in everyday shopping, like a different variant, an extra item or a quietly added fee, sit well inside any sensible spending limit. A money guardrail can't see them; only comparing the three slips can.</p></div>
+  <div class="callout"><p><b>The insight:</b> the mistakes that matter most in everyday shopping, like a different variant, an extra item or a quietly added fee, sit well inside any sensible spending limit. A money guardrail can’t see them; only comparing the three slips can.</p></div>
 </section>
 
 <section id="replay">
-  <h2><span class="n">04 · Replay</span>Open any of the 40 test orders</h2>
-  <p>Each order shows your request, the agent's cart and the store's checkout, with the differences highlighted, then what each rule set would have done.</p>
+  <h2><span class="n">Replay</span>Open any of the 40 test orders</h2>
+  <p>Each order shows your request, the agent’s cart and the store’s checkout, with the differences highlighted, then what each rule set would have done.</p>
   <div class="replay">
     <div class="list" aria-label="Test orders">
       <div class="flt" id="flt"></div>
@@ -239,8 +239,8 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
 </section>
 
 <section>
-  <h2><span class="n">05 · Trade-off</span>How often should the agent stop and ask?</h2>
-  <p>The default ask threshold is Rs 1,000, about twice Instamart's net average order of Rs 506 (Swiggy shareholder letter, Q2 FY27). Move it to see how many of the 40 orders get stopped for money alone, and how many are still stopped because something was wrong.</p>
+  <h2><span class="n">Trade-off</span>How often should the agent stop and ask?</h2>
+  <p>The default ask threshold is Rs 1,000, about twice Instamart’s net average order of Rs 506 (Swiggy shareholder letter, Q2 FY27). Move it to see how many of the 40 orders get stopped for money alone, and how many are still stopped because something was wrong.</p>
   <div class="thr">
     <div class="card">
       <label for="thr"><span class="lbl" style="margin:0">Ask above</span><span class="big" id="thrv">Rs 1,000</span></label>
@@ -254,7 +254,7 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
 <section id="live"><div id="livebox"></div></section>
 
 <section>
-  <h2><span class="n">07 · Evidence</span>What shoppers complain about today</h2>
+  <h2><span class="n">Evidence</span>What shoppers complain about today</h2>
   <p>I analysed a random sample of 120 one-to-three-star Play Store reviews of Blinkit and Zepto (May to Nov 2026). Most were about delivery, but some were about an order that was already wrong before payment, which is the part an agent would inherit.</p>
   <div class="two">
     <div class="card"><span class="lbl">Random sample · 120 reviews</span><div class="ebars">
@@ -272,20 +272,20 @@ footer{padding-top:44px;color:var(--muted);font-size:13px;display:flex;justify-c
 </section>
 
 <section>
-  <h2><span class="n">08 · Method and limits</span>What this does and doesn't prove</h2>
+  <h2><span class="n">Method and limits</span>What this does and doesn’t prove</h2>
   <ul>
     <li><b>Built to avoid grading my own homework.</b> 40 held-out orders were frozen before any rule existed. The rules were written from a 16-requirement BRD by a builder that never saw those orders, fixed once on a separate 40-case practice set, frozen, then run on the held-out set once.</li>
-    <li><b>Scripted orders with clean product IDs</b> make 29 of 29 a test of the rules' logic, not real-world accuracy. The live Gemini run is the harder test, and it is still a mock catalogue with a simulated store and payment rails.</li>
+    <li><b>Scripted orders with clean product IDs</b> make 29 of 29 a test of the rules’ logic, not real-world accuracy. The live Gemini run is the harder test, and it is still a mock catalogue with a simulated store and payment rails.</li>
     <li><b>Live-run scoring fix.</b> Gemini sometimes wrapped its shopping list in an extra pair of brackets, which my first scoring script read as an empty list. I fixed the script and re-scored the saved replies; no model call or rule changed.</li>
     <li><b>Borderline cases.</b> My blind labels on the 8 borderline orders matched the pre-registered answers on 6 of 8 (kappa 0.43).</li>
-    <li>NPCI's Unified Agent Protocol is reported, not confirmed. The review tags are first-pass tags, not yet checked by a second person.</li>
+    <li>NPCI’s Unified Agent Protocol is reported, not confirmed. The review tags are first-pass tags, not yet checked by a second person.</li>
   </ul>
-  <div class="dark"><span class="lbl">What I'd add next</span>
+  <div class="dark"><span class="lbl">What I’d add next</span>
     <ul>
-      <li><b>Fix REQ-13:</b> ignore amounts after "under", "below" or "within", which caused all 18 false asks in the live run.</li>
-      <li><b>REQ-17:</b> when the bank debits but the store says "payment failed", block the retry <em>and</em> open a dispute on the first debit.</li>
-      <li><b>REQ-18:</b> when you say "a few", show the quantity the agent chose before paying.</li>
-      <li>Test against a real store catalogue, where product names are messy and IDs don't line up.</li>
+      <li><b>Fix REQ-13:</b> ignore amounts after “under”, “below” or “within”, which caused all 18 false asks in the live run.</li>
+      <li><b>REQ-17:</b> when the bank debits but the store says “payment failed”, block the retry <em>and</em> open a dispute on the first debit.</li>
+      <li><b>REQ-18:</b> when you say “a few”, show the quantity the agent chose before paying.</li>
+      <li>Test against a real store catalogue, where product names are messy and IDs don’t line up.</li>
     </ul>
   </div>
 </section>
@@ -363,7 +363,7 @@ thr.addEventListener("input", drawThr);
 
 function drawLive(){
   const L = DATA.live, box = $("livebox");
-  if(!L){ box.innerHTML = `<h2><span class="n">06 · Live run</span>A real Gemini agent, the same frozen rules</h2><div class="live"><p style="margin:0">In progress: a Gemini agent shops each request on its own, a separate Gemini call turns the request into a shopping list, and the frozen rules check the result. Results will be added here when the run finishes.</p></div>`; return; }
+  if(!L){ box.innerHTML = `<h2><span class="n">Live run</span>A real Gemini agent, the same frozen rules</h2><div class="live"><p style="margin:0">In progress: a Gemini agent shops each request on its own, a separate Gemini call turns the request into a shopping list, and the frozen rules check the result. Results will be added here when the run finishes.</p></div>`; return; }
   box.innerHTML = L.html;
 }
 drawList(); drawView(); drawThr(); drawLive();
