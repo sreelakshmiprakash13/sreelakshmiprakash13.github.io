@@ -32,12 +32,25 @@
 .proto img{border:0!important;border-radius:33px!important}
 .asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
 .fine{font-size:14px;color:var(--muted);max-width:44em}
+body.ny{--p:#84214F;--c:#84214F;--cs:#F7E8EF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.ny{--p:#E39BBC;--c:#E39BBC;--cs:#3A2330}}
+:root[data-theme="dark"] body.ny{--p:#E39BBC;--c:#E39BBC;--cs:#3A2330}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:28px}
+.hgrid .answer{margin-bottom:0}
+.hgrid h1{font-size:clamp(36px,5vw,60px)}
+.air .hshot{margin:0;padding:0}
+.hshot a{display:block;border-radius:28px}
+.hshot img{width:100%;border-radius:0;filter:drop-shadow(0 14px 22px var(--shadow))}
+.hshot figcaption{font-size:13px;margin-top:12px;padding:0;text-align:center}
+.air .teamshot{margin-top:40px}
+.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hshot{max-width:224px}}
 @media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
 @media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
   .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
 </style>
 </head>
-<body class="air">
+<body class="air ny">
 <div class="wrap">
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
@@ -45,32 +58,37 @@
 <header class="hero">
   <span class="tab"><span>For Nykaa</span><span>Dec 2026</span></span>
   <div class="head">
-    <h1>What I’d do in my first 6 months at Nykaa</h1>
-    <p class="answer">Some orders say “customer unavailable” or “delivered” when the customer says that isn’t what happened. I prototyped a way to question that status on the order itself, keep the order moving and get an answer by a set time. The number I’d move: orders delivered and confirmed within 48 hours of a failed first attempt.</p>
+    <div class="hgrid">
+      <div>
+        <h1>What I’d do in my first 6 months at Nykaa</h1>
+        <p class="answer">Some orders say “customer unavailable” or “delivered” when the customer says that isn’t what happened. I prototyped a way to question the status on the order itself and get an answer by a set time. The number I’d move: orders delivered and confirmed within 48 hours of a failed first attempt.</p>
+        <div class="links">
+          <a class="main" href="prototype.html">Try the prototype</a>
+          <a href="../../">See my portfolio</a>
+        </div>
+      </div>
+      <figure class="hshot"><a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen showing what the courier recorded, what the customer said, and a new delivery slot" width="672" height="1424"></a><figcaption>From the prototype</figcaption></figure>
+    </div>
     <div class="meta">
       <div><b>From</b><span>Sreelakshmi Prakash</span></div>
       <div><b>Based on</b><span>Public reviews, help pages and two of my own orders</span></div>
       <div><b>Looked at</b><span>27 Dec 2026</span></div>
       <div><b>What this is</b><span>My own concept work, not affiliated with Nykaa</span></div>
     </div>
-    <div class="links">
-      <a class="main" href="prototype.html">Try the prototype</a>
-      <a href="../../">See my portfolio</a>
-    </div>
   </div>
 </header>
 
 <section>
   <h2>What I looked at</h2>
-  <p>Everything here is public or on my own customer account. I haven’t seen Nykaa’s data or internal tools, and neither of my two orders had a failed delivery.</p>
+  <p>Everything here is public or on my own customer account. I haven’t seen Nykaa’s data or internal tools, and neither of my two orders had a failed delivery. I checked all of it on 27 Dec 2026.</p>
   <div class="tablewrap wide"><table>
-    <thead><tr><th>Source</th><th>What I checked</th><th>Date</th></tr></thead>
+    <thead><tr><th>Source</th><th>What I checked</th></tr></thead>
     <tbody>
-      <tr><td>Play Store reviews</td><td>The newest 1,200 one-star reviews (12 Nov to 26 Dec). Likely matches were found by keyword, then read and sorted in a single pass, so each count is “at least”.</td><td class="num">27 Dec</td></tr>
-      <tr><td>Nykaa app</td><td>The order page and Help list on one shipped and one delivered order</td><td class="num">27 Dec</td></tr>
-      <tr><td>Nykaa’s shipping and returns pages</td><td>What customers are told when a delivery fails or a return is needed</td><td class="num">27 Dec</td></tr>
-      <tr><td>Nykaa’s post-order job posts</td><td>What the team covers: order placement to delivery, returns, refunds and issue resolution</td><td class="num">27 Dec</td></tr>
-      <tr><td>Public documents from a large courier and a shipping platform</td><td>Which call, location and OTP records a store can already get</td><td class="num">27 Dec</td></tr>
+      <tr><td>Play Store reviews</td><td>The newest 1,200 one-star reviews (12 Nov to 26 Dec). Likely matches were found by keyword, then read and sorted in a single pass, so each count is “at least”.</td></tr>
+      <tr><td>Nykaa app</td><td>The order page and Help list on one shipped and one delivered order</td></tr>
+      <tr><td>Nykaa’s shipping and returns pages</td><td>What customers are told when a delivery fails or a return is needed</td></tr>
+      <tr><td>Nykaa’s post-order job posts</td><td>What the team covers: order placement to delivery, returns, refunds and issue resolution</td></tr>
+      <tr><td>Public documents from a large courier and a shipping platform</td><td>Which call, location and OTP records a store can already get</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -125,16 +143,12 @@
 
 <section>
   <h2>The prototype</h2>
-  <div class="proto">
-    <a href="prototype.html"><img src="prototype.png" alt="Phone screen showing what the courier recorded, what the customer said, and a new delivery slot" width="672" height="1424"></a>
-    <div>
-      <p>The customer taps “This isn’t right” under the status and picks what happened. The app books a new slot, promises not to send the order back while it’s checked, and gives a time for the answer.</p>
-      <p>Call, location and OTP records decide how fast a case is checked and who checks it. They never decide who is right, because being near an address isn’t the same as being at the door. A person makes that call, and any refund.</p>
-      <p>You can change the courier’s record and watch the answer change. A second tab shows what the post-order team would see.</p>
-      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
-      <p class="fine" style="margin-top:16px">A concept I built to show the idea, not Nykaa’s real product or data. It hasn’t been tested with customers.</p>
-    </div>
-  </div>
+  <p>The customer taps “This isn’t right” under the status and picks what happened. The app books a new slot, promises not to send the order back while it’s checked, and gives a time for the answer.</p>
+  <p>Call, location and OTP records decide how fast a case is checked and who checks it. They never decide who is right, because being near an address isn’t the same as being at the door. A person makes that call, and any refund.</p>
+  <p>You can change the courier’s record and watch the answer change. A second tab shows what the post-order team would see.</p>
+  <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The post-order team’s view: disputed and unconfirmed failed attempts by courier and by area, and a test comparing the new flow with today’s" width="2136" height="1492"></a><figcaption>The second tab: where the record doesn’t hold up, by courier and area. Every number in it is made up.</figcaption></figure>
+  <p class="fine" style="margin-top:16px">A concept I built to show the idea, not Nykaa’s real product or data. It hasn’t been tested with customers.</p>
 </section>
 
 <section>
