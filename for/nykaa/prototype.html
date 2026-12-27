@@ -110,6 +110,36 @@ tr.sel td{background:var(--blush)}tr.sel td:first-child{box-shadow:-10px 0 0 var
 .act{margin-top:6px;border:1.5px solid var(--plum);background:var(--screen);color:var(--plum);border-radius:8px;padding:10px 14px;font-weight:600;font-size:15px;min-height:44px}
 .act:disabled{border-color:var(--ok);color:var(--ok);cursor:default}
 footer{margin-top:32px;font-size:14px;color:var(--soft)}
+/* app screens: a beauty-shop palette and softer shapes, scoped to the phone */
+.phone{--plum:#C81E63;--blush:#FCE9F1;--perf:#E7A9C3}
+.phone .cta,.phone .line{border-radius:999px}
+.item{align-items:center}
+.item .ph{width:72px;height:80px;flex:none;border-radius:12px;background:var(--blush);display:grid;place-items:center}
+.item .ph svg{width:52px;height:58px;background:none;border-radius:0}
+.item .price{display:block;margin-top:4px;color:var(--ink);font-weight:600}
+.scard{border-radius:16px;background:var(--ambbg);padding:12px 14px 14px;margin:0 0 12px;font-size:14px;line-height:1.4}
+.scard.done{background:var(--okbg)}
+.scard b{display:block;font-weight:600;color:var(--ink)}
+.scard span{display:block;color:var(--soft)}
+.scard .line{margin-top:12px;background:var(--screen)}
+.addr{display:flex;gap:8px;font-size:13px;color:var(--soft);padding:12px 0 0;border-top:1px solid var(--line)}
+.addr svg{width:16px;height:16px;flex:none;margin-top:2px}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:8px 8px 12px;background:var(--screen)}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--soft)}
+.tabbar svg{width:20px;height:20px}
+.tabbar .on{color:var(--plum);font-weight:600}
+.slots{margin:12px 0 0}
+.slots p{margin:0 0 8px;font-size:13px;color:var(--ink);font-weight:600}
+.slots div{display:flex;flex-wrap:wrap;gap:6px}
+.slots button{border:1px solid var(--chip);background:var(--screen);border-radius:999px;padding:8px 12px;font-size:13px;min-height:36px}
+.slots button[aria-pressed=true]{background:var(--blush);border-color:var(--plum);color:var(--plum);font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.app.enter>*{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
+.app.enter>*:nth-child(2){animation-delay:.04s}.app.enter>*:nth-child(3){animation-delay:.08s}.app.enter>*:nth-child(4){animation-delay:.12s}.app.enter>*:nth-child(n+5){animation-delay:.16s}
+.app.enter .slip{animation:drop .4s cubic-bezier(.2,.7,.2,1) .1s both}
+.app.enter .tl li.next{animation:rise .35s ease .3s both}
+@media (prefers-reduced-motion:reduce){.app.enter>*,.app.enter .slip,.app.enter .tl li.next{animation:none}}
 @media(max-width:1000px){.stage{grid-template-columns:336px minmax(0,1fr)}.phone{grid-row:1/3}.ctl{grid-column:2}.why{grid-column:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}.stage>*{grid-column:1!important;grid-row:auto!important}.phone{justify-self:center;order:0}.why{order:1}.ctl{order:2}.grid,.bars{grid-template-columns:minmax(0,1fr)}.meter.m{display:none}th:nth-child(3),td:nth-child(3){display:none}td button{white-space:nowrap}th,td{padding:0 5px;font-size:14px}}
 </style>
@@ -136,6 +166,7 @@ footer{margin-top:32px;font-size:14px;color:var(--soft)}
       <div class="status"><span>8:05</span><span>86%</span></div>
       <div class="nav"><button id="back" aria-label="Back">‹</button><span id="navt"></span></div>
       <div class="app" id="app"></div>
+      <div class="tabbar" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 10.5 12 4l8.5 6.5V20h-5v-5.5h-7V20h-5z"/></svg>Home</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Categories</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Orders</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/></svg>Account</span></div>
     </div>
     <div class="side why" aria-live="polite">
       <h2 id="wt"></h2><p id="wp"></p>
@@ -166,17 +197,17 @@ footer{margin-top:32px;font-size:14px;color:var(--soft)}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var S={k:'missed',step:0,ans:null,ev:{call:'none',loc:'far',otp:'none',rep:'first'}};
+var S={k:'missed',step:0,ans:null,slot:'10 am to 1 pm',shown:-1,ev:{call:'none',loc:'far',otp:'none',rep:'first'}};
 var serum='<svg viewBox="0 0 52 58" aria-hidden="true"><rect x="22" y="8" width="8" height="12" rx="3" fill="#241B28"/><rect x="19" y="19" width="14" height="5" fill="#C9A3B5"/><rect x="16" y="24" width="20" height="26" rx="3" fill="#D98A4B"/><rect x="19" y="32" width="14" height="10" fill="#fff"/></svg>';
 var lip='<svg viewBox="0 0 52 58" aria-hidden="true"><path d="M21 24V13l10-5v16z" fill="#A5304F"/><rect x="20" y="23" width="12" height="8" fill="#D9B26A"/><rect x="17" y="31" width="18" height="19" rx="2" fill="#241B28"/></svg>';
 var K={
- missed:{n:'Missed delivery',nav:'Order details',img:serum,item:'Vitamin C face serum, 30 ml',sub:'Prepaid. Home, 560102',
+ missed:{n:'Missed delivery',nav:'Order details',img:serum,item:'Vitamin C face serum, 30 ml',sub:'Qty 1, prepaid',price:'₹649',
   tl:[['','Shipped','Thu 17 Dec'],['','Out for delivery','Sat 19 Dec, 9:10 am'],['bad','Delivery attempted','Sat 19 Dec, 7:42 pm. Reason: customer unavailable']],
   q:'What happened?',a:[['no','Nobody came'],['call','They called but didn’t come'],['out','I was out'],['addr','The address needs fixing']],other:'Choose a new delivery time',rec:'Customer unavailable'},
- delivered:{n:'Marked delivered',nav:'Order details',img:lip,item:'Matte lipstick, rosewood',sub:'Prepaid. Home, 560102',
+ delivered:{n:'Marked delivered',nav:'Order details',img:lip,item:'Matte lipstick, rosewood',sub:'Qty 1, prepaid',price:'₹499',
   tl:[['','Shipped','Thu 17 Dec'],['','Out for delivery','Sat 19 Dec, 9:10 am'],['','Delivered','Sat 19 Dec, 7:42 pm']],
   q:'What’s wrong?',a:[['no','I didn’t get this parcel'],['part','Something is missing from it'],['found','A neighbour or guard has it']],other:'Return or exchange',rec:'Delivered'},
- pickup:{n:'Return pickup',nav:'Return details',img:lip,item:'Matte lipstick, rosewood',sub:'Return approved. Home, 560102',
+ pickup:{n:'Return pickup',nav:'Return details',img:lip,item:'Matte lipstick, rosewood',sub:'Return approved',price:'₹499',
   tl:[['','Return approved','Wed 16 Dec'],['','Pickup planned','Sat 19 Dec'],['bad','Pickup failed','Sat 19 Dec, 7:42 pm. Reason: customer unavailable']],
   q:'What happened?',a:[['no','Nobody came'],['took','They already collected it'],['out','I was out']],other:'Choose a new pickup time',rec:'Customer unavailable'}};
 var C={call:['Calls to the customer',[['none','No call'],['short','Rang 1 second'],['rang','Rang 30 seconds']]],
@@ -202,21 +233,24 @@ function decide(){var v=verdict(),e=S.ev,R;
  return{v:v==='yes'?'yes':'person',c:'wait',h:'A person will reply by Mon 21 Dec, 12 noon',t:v==='yes'?'The record shows the OTP was entered near your address. We’ll call you to go through it.':'We’re asking the courier for proof of delivery. You don’t need to contact us again.',after:['Delivery being checked','Answer by Mon 21 Dec, 12 noon'],why:v==='yes'?'The record supports the delivery. A person calls, because the app should never refuse a customer outright.':'The records don’t agree, so a person decides.'}}
 var L={call:{none:'No call found',short:'Rang 1 second',rang:'Rang 30 seconds'},loc:{far:'Not near your address',near:'Near your address',na:'Not recorded'},otp:{none:'Not entered',yes:'Entered'}};
 function tl(rows){return'<ul class="tl">'+rows.map(function(r){return'<li class="'+r[0]+'"><b>'+r[1]+'</b><span>'+r[2]+'</span></li>'}).join('')+'</ul>'}
-function head(k){return'<div class="item">'+k.img+'<div><b>'+k.item+'</b><span>'+k.sub+'</span></div></div>'}
+function head(k){return'<div class="item"><span class="ph">'+k.img+'</span><div><b>'+k.item+'</b><span>'+k.sub+'</span><span class="price">'+k.price+'</span></div></div>'}
+var ADDR='<div class="addr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5A4.5 4.5 0 0 0 3.5 6c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z" fill="currentColor"/></svg><span>Home, Bengaluru 560102</span></div>',SL=['10 am to 1 pm','1 to 5 pm','5 to 9 pm'];
 function render(){
  var k=K[S.k],app=$('app'),d=S.ans?decide():null,h='',t,p,tr=[];
+ if(d&&d.h.indexOf('10 am to 1 pm')>-1){d.slot=1;d.h=d.h.replace('10 am to 1 pm',S.slot);d.after=[d.after[0],d.after[1].replace('10 am to 1 pm',S.slot)]}
  $('navt').textContent=[k.nav,'This isn’t right','What we found',k.nav][S.step];
  $('back').style.visibility=S.step?'visible':'hidden';
- if(S.step===0){h=head(k)+tl(k.tl)+'<button class="line new" data-a="go">This isn’t right</button><div class="foot"><button class="cta" data-a="noop">'+k.other+'</button></div>';
+ if(S.step===0){var last=k.tl[k.tl.length-1];h=head(k)+tl(k.tl.slice(0,-1))+'<div class="scard'+(last[0]==='bad'?'':' done')+'"><b>'+last[1]+'</b><span>'+last[2]+'</span><button class="line new" data-a="go">This isn’t right</button></div>'+ADDR+'<div class="foot"><button class="cta" data-a="noop">'+k.other+'</button></div>';
   t='The customer can question the status';p='The button sits next to the status it questions, so nobody has to explain the order from scratch in a chat.';
   tr=['Shown only when the latest status is a failed attempt, delivered, or a failed pickup.','The usual next step stays at the bottom for customers who agree with the status. It works as it does today, so this demo doesn’t follow it.']}
  if(S.step===1){h='<h3>'+k.q+'</h3><p>Pick the closest one. We’ll check it against the delivery record.</p><div class="new">'+k.a.map(function(a){return'<button class="pick" data-ans="'+a[0]+'" aria-pressed="'+(S.ans===a[0])+'">'+a[1]+'</button>'}).join('')+'</div><div class="foot"><button class="cta" data-a="go" '+(S.ans?'':'disabled style="opacity:.45"')+'>Check my order</button></div>';
   t='One tap, in the customer’s words';p='Each answer leads somewhere different. “I was out” is just a rebooking. “Nobody came” starts a check.';
   tr=['No photo or call recording is asked for at this point.','The answer is saved in a fixed list, so it can be counted by courier and area.']}
  if(S.step===2){var said=k.a.filter(function(a){return a[0]===S.ans})[0][1],chk=(S.ans==='no'||S.ans==='call');
-  h='<h3>'+(d.v==='no'?'Thanks for telling us':d.v==='self'?'Thanks, that’s sorted':d.v==='yes'?'Here’s what the record shows':'We’re looking into this')+'</h3><div class="slip new"><div class="two"><div><small>Courier recorded</small><b>'+k.rec+'</b></div><div><small>You told us</small><b>'+said+'</b></div></div>'+(chk?'<ul class="chk"><li><span>Location</span><b>'+L.loc[S.ev.loc]+'</b></li>'+(S.k==='delivered'?'<li><span>Delivery OTP</span><b>'+L.otp[S.ev.otp]+'</b></li>':'<li><span>Call to you</span><b>'+L.call[S.ev.call]+'</b></li>')+'</ul>':'<div style="height:10px"></div>')+'</div><div class="res '+d.c+'"><b>'+d.h+'</b>'+d.t+'</div><div class="foot">'+('<button class="cta" data-a="go">See my order</button><button class="txt" data-a="person">'+(S.person?'A person will call you by 12 noon tomorrow':'Ask a person instead')+'</button>')+'</div>';
+  h='<h3>'+(d.v==='no'?'Thanks for telling us':d.v==='self'?'Thanks, that’s sorted':d.v==='yes'?'Here’s what the record shows':'We’re looking into this')+'</h3><div class="slip new"><div class="two"><div><small>Courier recorded</small><b>'+k.rec+'</b></div><div><small>You told us</small><b>'+said+'</b></div></div>'+(chk?'<ul class="chk"><li><span>Location</span><b>'+L.loc[S.ev.loc]+'</b></li>'+(S.k==='delivered'?'<li><span>Delivery OTP</span><b>'+L.otp[S.ev.otp]+'</b></li>':'<li><span>Call to you</span><b>'+L.call[S.ev.call]+'</b></li>')+'</ul>':'<div style="height:10px"></div>')+'</div><div class="res '+d.c+'"><b>'+d.h+'</b>'+d.t+'</div>'+(d.slot?'<div class="slots"><p>Pick a time on Sun 20 Dec</p><div>'+SL.map(function(x){return'<button data-slot="'+x+'" aria-pressed="'+(S.slot===x)+'">'+x+'</button>'}).join('')+'</div></div>':'')+'<div class="foot">'+('<button class="cta" data-a="go">See my order</button><button class="txt" data-a="person">'+(S.person?'A person will call you by 12 noon tomorrow':'Ask a person instead')+'</button>')+'</div>';
   t='Both sides, then what happens next';p='The record sets how fast this moves and who looks at it. It never declares who is right.';
   tr=['<b>Why this answer:</b> '+d.why,'The customer sees “not near your address”. The exact distance stays with the team, to protect the rider.'];
+  if(d.slot)tr.push('<b>New:</b> the customer picks the time. Picking a slot never decides whether the first attempt counts.');
   if(d.v==='yes'||d.v==='person'||d.v==='mixed')tr.push('<b>If the date is missed:</b> the case moves up to a team lead. The customer isn’t asked to report it again.')}
  if(S.step===3){var rows=k.tl.slice();var last=rows.pop();
   if(S.ans==='no'||S.ans==='call'||S.ans==='took')rows.push(['gone',last[1],'You questioned this. Being checked']);else rows.push(last);
@@ -224,18 +258,19 @@ function render(){
   h=head(k)+'<div class="new" style="margin-top:12px;padding:0 4px">'+tl(rows)+'</div><div class="foot"><button class="line" data-a="reset">Start again</button></div>';
   t='The order shows both sides';p='The next step and its date sit on the order page. A support agent opening it later sees the same history.';
   tr=['<b>For the team:</b> the case counts for a courier and area only after a person has checked it. See the post-order team’s view.','<b>For the next order:</b> repeat problems in one area can change which courier is used there.']}
- app.innerHTML=h;app.scrollTop=0;$('wt').textContent=t;$('wp').textContent=p;$('trace').innerHTML=tr.map(function(x){return'<li>'+x+'</li>'}).join('');controls()}
+ app.innerHTML=h;if(S.step!==S.shown){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');app.scrollTop=0;S.shown=S.step}else app.classList.remove('enter');$('wt').textContent=t;$('wp').textContent=p;$('trace').innerHTML=tr.map(function(x){return'<li>'+x+'</li>'}).join('');controls()}
 function controls(){
  var h='<fieldset><legend>Case</legend><div class="opts">'+Object.keys(K).map(function(k){return'<button data-k="'+k+'" aria-pressed="'+(S.k===k)+'">'+K[k].n+'</button>'}).join('')+'</div></fieldset>';
  (S.k==='delivered'?['loc','otp']:['loc','call','rep']).forEach(function(c){h+='<fieldset><legend>'+C[c][0]+'</legend><div class="opts">'+C[c][1].map(function(o){return'<button data-e="'+c+'" data-v="'+o[0]+'" aria-pressed="'+(S.ev[c]===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></fieldset>'});
  $('controls').innerHTML=h}
 $('controls').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q;
- if(b.dataset.k){S.k=b.dataset.k;S.step=0;S.ans=null;S.person=0;q='[data-k='+S.k+']'}
+ if(b.dataset.k){S.k=b.dataset.k;S.step=0;S.ans=null;S.person=0;S.slot=SL[0];S.shown=-1;q='[data-k='+S.k+']'}
  else{S.ev[b.dataset.e]=b.dataset.v;S.person=0;if(S.step===3)S.step=2;q='[data-e='+b.dataset.e+'][data-v='+b.dataset.v+']'}
  render();$('controls').querySelector(q).focus()});
 $('app').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;
+ if(b.dataset.slot){S.slot=b.dataset.slot;render();var f=$('app').querySelector('[data-slot="'+S.slot+'"]');if(f)f.focus();return}
  if(b.dataset.ans){S.ans=b.dataset.ans;S.person=0}
- else if(a==='noop'){$('wp').textContent='That’s today’s path, left as it is. Tap “This isn’t right” to follow the new one.';return}else if(a==='go')S.step++;else if(a==='person')S.person=1;else if(a==='reset'){S.step=0;S.ans=null;S.person=0}else return;render()});
+ else if(a==='noop'){$('wp').textContent='That’s today’s path, left as it is. Tap “This isn’t right” to follow the new one.';return}else if(a==='go')S.step++;else if(a==='person')S.person=1;else if(a==='reset'){S.step=0;S.ans=null;S.person=0;S.slot=SL[0]}else return;render()});
 $('back').onclick=function(){if(S.step){S.step--;render()}};
 [['t1','cust','t2','team'],['t2','team','t1','cust']].forEach(function(x){$(x[0]).onclick=function(){$(x[1]).hidden=false;$(x[3]).hidden=true;$(x[0]).setAttribute('aria-selected','true');$(x[2]).setAttribute('aria-selected','false')}});
 /* team view: sample data, totals always add up from the areas */
