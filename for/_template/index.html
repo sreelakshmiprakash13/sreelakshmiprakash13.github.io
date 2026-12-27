@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  FIRST 6 MONTHS PAGE: TEMPLATE
+  1. Copy this folder to for/<company-slug>/ (lowercase, hyphens, e.g. for/acme-credit/).
+  2. Replace every {{...}} placeholder. Delete any block marked OPTIONAL that you don't use.
+  3. Save the prototype as prototype.html and a screenshot of its best screen as prototype.png in the same folder.
+  4. Check: grep -n "{{" for/<company-slug>/index.html must print nothing.
+  5. The page is never linked from the homepage. Only the people you email get the link.
+  Facts about me: master resume only. Facts about them: only sources I opened, each dated.
+-->
+<meta name="robots" content="noindex, nofollow">
+<title>{{Company}}: my first 6 months · Sreelakshmi Prakash</title>
+<meta name="description" content="What I’d work on in my first 6 months at {{Company}}, with one problem found in the product and a prototype of the fix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../case/case.css">
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
+.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.plan ul{margin:12px 0 0;font-size:16px}
+.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
+.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.probs div.top{border-top:3px solid var(--c)}
+.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.probs dl{margin:0;font-size:15px}
+.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
+.probs dd{margin:2px 0 0}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.measure div{padding:20px 24px 24px 0;min-width:0}
+.measure div+div{border-left:1px solid var(--line);padding-left:24px}
+.measure .lbl{margin-bottom:8px}
+.measure p{margin:0;font-size:17px;line-height:1.45}
+.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
+.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
+.fine{font-size:14px;color:var(--muted);max-width:44em}
+@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+</style>
+</head>
+<body class="air">
+<div class="wrap">
+<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<main>
+
+<header class="hero">
+  <span class="tab"><span>For {{Company}}</span><span>{{Mon YYYY}}</span></span>
+  <div class="head">
+    <h1>What I’d do in my first 6 months at {{Company}}</h1>
+    <p class="answer">{{ONE PARAGRAPH, 2–3 sentences: the one problem I found in their product (with the evidence in a few words), the fix I prototyped, and the one number I’d move. No numbers I can’t source.}}</p>
+    <div class="meta">
+      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
+      <div><b>Based on</b><span>{{“My own use of the app” or “Public demos and docs”}}</span></div>
+      <div><b>Looked at</b><span>{{DD Mon YYYY}}</span></div>
+      <div><b>What this is</b><span>My own concept work, not affiliated with {{Company}}</span></div>
+    </div>
+    <div class="links">
+      <a class="main" href="prototype.html">Try the prototype</a>
+      <a href="../../">See my portfolio</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>What I looked at</h2>
+  <p>{{One line on how: “I signed up and went through …” (TYPE A) or “I rebuilt the flow from your demos and docs; I haven’t used the product myself” (TYPE B).}}</p>
+  <div class="tablewrap wide"><table>
+    <thead><tr><th>Source</th><th>What I checked</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td>{{e.g. Play Store reviews}}</td><td>{{e.g. the 100 newest reviews, tagged by complaint}}</td><td class="num">{{DD Mon}}</td></tr>
+      <tr><td>{{e.g. Your onboarding flow}}</td><td>{{e.g. sign-up to first loan offer, 7 screens}}</td><td class="num">{{DD Mon}}</td></tr>
+      <tr><td>{{e.g. Your help pages / demo video / job posts}}</td><td>{{what it told me}}</td><td class="num">{{DD Mon}}</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What already works</h2>
+  <p>{{2–3 short, specific things the product does well, each tied to something I saw. Founders read this first; it shows I looked properly before criticising.}}</p>
+  <ul>
+    <li>{{Strength 1}}</li>
+    <li>{{Strength 2}}</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Where people get stuck</h2>
+  <p>{{One line: “Three problems stood out. I’d start with the first.”}}</p>
+  <div class="probs">
+    <div class="top">
+      <b>{{Problem 1, in the user’s words}}</b>
+      <dl><dt>Evidence</dt><dd>{{what I saw, with source}}</dd>
+      <dt>Who it hurts</dt><dd>{{borrower / ops / the business}}</dd>
+      <dt>Likely cost</dt><dd>{{drop-off, time, risk: no invented numbers}}</dd></dl>
+    </div>
+    <div>
+      <b>{{Problem 2}}</b>
+      <dl><dt>Evidence</dt><dd>{{…}}</dd><dt>Who it hurts</dt><dd>{{…}}</dd><dt>Likely cost</dt><dd>{{…}}</dd></dl>
+    </div>
+    <div>
+      <b>{{Problem 3}}</b>
+      <dl><dt>Evidence</dt><dd>{{…}}</dd><dt>Who it hurts</dt><dd>{{…}}</dd><dt>Likely cost</dt><dd>{{…}}</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What I’d fix first, and why</h2>
+  <div class="tablewrap wide"><table>
+    <thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td>{{The fix I prototyped}}</td><td>{{High}}</td><td>{{Low}}</td><td>{{Medium: why}}</td></tr>
+      <tr><td>{{Idea 2}}</td><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+      <tr><td>{{Idea 3}}</td><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">{{One line on the trade-off: why the pick beats idea 2, and what I’m giving up.}}</p>
+</section>
+
+<section>
+  <h2>The prototype</h2>
+  <div class="proto">
+    <a href="prototype.html"><img src="prototype.png" alt="{{What the screen shows}}" width="520" height="1040"></a>
+    <div>
+      <p>{{2–3 sentences: what changes for the user, screen by screen. Plain words.}}</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+      <p class="fine" style="margin-top:16px">A concept I built to show the idea, not {{Company}}’s real product or data.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>My first 6 months</h2>
+  <div class="plan">
+    <div>
+      <span class="when">Months 1–2</span>
+      <b>Learn the product and ship one fix</b>
+      <ul>
+        <li>{{Sit with ops / support / sales; read 200 tickets or calls}}</li>
+        <li>{{Check my top problem against your real funnel data}}</li>
+        <li>{{Ship the fix above as a small test}}</li>
+      </ul>
+      <p class="done">Done when: {{the test is live and reading out}}</p>
+    </div>
+    <div>
+      <span class="when">Months 3–4</span>
+      <b>{{Theme, e.g. Fix the next biggest drop-off}}</b>
+      <ul>
+        <li>{{…}}</li>
+        <li>{{…}}</li>
+        <li>{{…}}</li>
+      </ul>
+      <p class="done">Done when: {{…}}</p>
+    </div>
+    <div>
+      <span class="when">Months 5–6</span>
+      <b>{{Theme, e.g. Make it a habit, not a project}}</b>
+      <ul>
+        <li>{{e.g. A weekly funnel review the team actually uses}}</li>
+        <li>{{…}}</li>
+        <li>{{…}}</li>
+      </ul>
+      <p class="done">Done when: {{…}}</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How I’d know it worked</h2>
+  <div class="measure">
+    <div><span class="lbl">Main metric</span><p>{{e.g. Share of users who finish KYC within one session}}</p></div>
+    <div><span class="lbl">Must not get worse</span><p>{{e.g. Fraud or manual-review rate}}</p></div>
+    <div><span class="lbl">First test</span><p>{{e.g. 50/50 split on new sign-ups for two weeks}}</p></div>
+  </div>
+  <div class="later"><span class="lbl">What I don’t know yet</span>
+    <ul>
+      <li>{{An assumption only your data can confirm}}</li>
+      <li>{{A question I’d ask the team in week 1}}</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Why me</h2>
+  <p>{{2–3 sentences, domain first: the real work from my master resume that matches their problem. Never “aspiring PM” or “moving into product”.}}</p>
+  <div class="next">
+    <a href="../../case/{{most-relevant-case}}.html"><span class="mono">Closest project</span><b>{{Case study title}}</b></a>
+    <a href="../../case/{{second-case}}.html"><span class="mono">Also relevant</span><b>{{Case study title}}</b></a>
+  </div>
+</section>
+
+</main>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with {{Company}}. Based on {{my own use of the product / public information}} as of {{DD Mon YYYY}}.</footer>
+</div>
+</body>
+</html>
