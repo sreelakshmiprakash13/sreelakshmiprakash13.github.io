@@ -35,16 +35,51 @@
 body.ny{--p:#84214F;--c:#84214F;--cs:#F7E8EF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.ny{--p:#E39BBC;--c:#E39BBC;--cs:#3A2330}}
 :root[data-theme="dark"] body.ny{--p:#E39BBC;--c:#E39BBC;--cs:#3A2330}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:28px}
-.hgrid .answer{margin-bottom:0}
-.hgrid h1{font-size:clamp(36px,5vw,60px)}
-.air .hshot{margin:0;padding:0}
-.hshot a{display:block;border-radius:28px}
-.hshot img{width:100%;border-radius:0;filter:drop-shadow(0 14px 22px var(--shadow))}
-.hshot figcaption{font-size:13px;margin-top:12px;padding:0;text-align:center}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
+.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
+.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
+.move b{color:var(--ink);font-weight:600}
+.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
+.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
+.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
+.collage .slip strong{font-size:clamp(19px,2vw,24px)}
+.slip{margin:0;padding:0}
+.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
+.note-fix span{position:absolute;left:2%;top:33%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
+.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
+@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
+  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
+  .note-fix span{animation:fade .5s ease 1s both}
+}
+.slip-card{background:var(--cs);padding:22px 22px 30px;clip-path:polygon(0 0,100% 0,100% 100%,96% calc(100% - 7px),92% 100%,88% calc(100% - 7px),84% 100%,80% calc(100% - 7px),76% 100%,72% calc(100% - 7px),68% 100%,64% calc(100% - 7px),60% 100%,56% calc(100% - 7px),52% 100%,48% calc(100% - 7px),44% 100%,40% calc(100% - 7px),36% 100%,32% calc(100% - 7px),28% 100%,24% calc(100% - 7px),20% 100%,16% calc(100% - 7px),12% 100%,8% calc(100% - 7px),4% 100%,0% calc(100% - 7px))}
+.slip-two{display:grid;grid-template-columns:1fr 1fr}
+.slip-two>div{min-width:0;padding-right:16px}
+.slip-two>div+div{padding:0 0 0 16px;border-left:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.slip-two>div+div strong{color:var(--c)}
+.slip-foot{margin:18px 0 0;padding-top:12px;border-top:2px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:14px;color:var(--muted);max-width:none}
+.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
+.stats .kpi b{color:var(--c)}
+.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.pshot a{display:block;border-radius:28px}
+.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
+.pshot p:last-child{margin-bottom:0}
 .air .teamshot{margin-top:40px}
 .teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
-@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hshot{max-width:224px}}
+@media (max-width:420px){.collage .slip-card{padding:16px 16px 26px}.collage .slip strong{font-size:18px}.collage .slip small{font-size:12px}.slip-two>div{padding-right:10px}.slip-two>div+div{padding-left:10px}.slip-foot{font-size:13px}}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
 @media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
 @media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
   .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
@@ -61,13 +96,26 @@ body.ny{--p:#84214F;--c:#84214F;--cs:#F7E8EF}
     <div class="hgrid">
       <div>
         <h1>What I’d do in my first 6 months at Nykaa</h1>
-        <p class="answer">Some orders say “customer unavailable” or “delivered” when the customer says that isn’t what happened. I prototyped a way to question the status on the order itself and get an answer by a set time. The number I’d move: orders delivered and confirmed within 48 hours of a failed first attempt.</p>
+        <p class="lede">Sometimes the order and the customer tell different stories. I prototyped a way to question the status on the order itself and get an answer by a set time.</p>
+        <p class="move"><b>The number I’d move:</b> orders delivered and confirmed within 48 hours of a failed first attempt.</p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
-          <a href="../../">See my portfolio</a>
+          <a href="../../">My portfolio</a>
         </div>
       </div>
-      <figure class="hshot"><a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen showing what the courier recorded, what the customer said, and a new delivery slot" width="672" height="1426"></a><figcaption>From the prototype</figcaption></figure>
+      <div class="collage">
+        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M70 232 C 108 244, 142 262, 180 290 M163 278 L182 292 L160 297"/></svg></div>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype order page: a failed delivery marked customer unavailable, with a This isn’t right button under it" width="672" height="1426"></a>
+        <figure class="slip">
+          <div class="slip-card">
+            <div class="slip-two">
+              <div><small>Order says</small><strong>Customer unavailable</strong></div>
+              <div><small>Customer says</small><strong>Nobody came</strong></div>
+            </div>
+            <p class="slip-foot">Same order, two stories. In the two orders I checked, Help had no way to say so.</p>
+          </div>
+        </figure>
+      </div>
     </div>
     <div class="meta">
       <div><b>From</b><span>Sreelakshmi Prakash</span></div>
@@ -77,6 +125,13 @@ body.ny{--p:#84214F;--c:#84214F;--cs:#F7E8EF}
     </div>
   </div>
 </header>
+
+<div class="kpis stats">
+  <div class="kpi"><b>73+</b><span>of 1,200 recent one-star Play Store reviews dispute the order status</span></div>
+  <div class="kpi"><b>52</b><span>of those say nobody really came or called</span></div>
+  <div class="kpi"><b>15</b><span>say an order marked “delivered” never fully arrived</span></div>
+</div>
+<p class="note">Reviews from 12 Nov to 26 Dec 2026, read by me. They show a pattern, not how often it happens.</p>
 
 <section>
   <h2>What I looked at</h2>
@@ -143,10 +198,15 @@ body.ny{--p:#84214F;--c:#84214F;--cs:#F7E8EF}
 
 <section>
   <h2>The prototype</h2>
-  <p>The customer taps “This isn’t right” under the status and picks what happened. The app books a new slot, promises not to send the order back while it’s checked, and gives a time for the answer.</p>
-  <p>Call, location and OTP records decide how fast a case is checked and who checks it. They never decide who is right, because being near an address isn’t the same as being at the door. A person makes that call, and any refund.</p>
-  <p>You can change the courier’s record and watch the answer change. A second tab shows what the post-order team would see.</p>
-  <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+  <div class="pshot">
+    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen showing what the courier recorded, what the customer said, and a choice of new delivery times" width="672" height="1426"></a>
+    <div>
+      <p>The customer taps “This isn’t right” under the status and picks what happened. The app promises not to send the order back while it’s checked, lets them pick a new slot, and gives a time for the answer.</p>
+      <p>Call, location and OTP records decide how fast a case is checked and who checks it. They never decide who is right, because being near an address isn’t the same as being at the door. A person makes that call, and any refund.</p>
+      <p>You can change the courier’s record and watch the answer change. A second tab shows what the post-order team would see.</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+    </div>
+  </div>
   <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The post-order team’s view: disputed and unconfirmed failed attempts by courier and by area, and a test comparing the new flow with today’s" width="2136" height="1492"></a><figcaption>The second tab: where the record doesn’t hold up, by courier and area. Every number in it is made up.</figcaption></figure>
   <p class="fine" style="margin-top:16px">A concept I built to show the idea, not Nykaa’s real product or data. It hasn’t been tested with customers.</p>
 </section>
