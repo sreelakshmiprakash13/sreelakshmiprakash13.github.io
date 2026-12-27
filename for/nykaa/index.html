@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nykaa: my first 6 months · Sreelakshmi Prakash</title>
+<meta name="description" content="What I’d work on in my first 6 months at Nykaa, with one problem found in the product and a prototype of the fix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../case/case.css">
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
+.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.plan ul{margin:12px 0 0;font-size:16px}
+.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
+.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.probs div.top{border-top:3px solid var(--c)}
+.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.probs dl{margin:0;font-size:15px}
+.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
+.probs dd{margin:2px 0 0}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.measure div{padding:20px 24px 24px 0;min-width:0}
+.measure div+div{border-left:1px solid var(--line);padding-left:24px}
+.measure .lbl{margin-bottom:8px}
+.measure p{margin:0;font-size:17px;line-height:1.45}
+.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
+.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
+.proto img{border:0!important;border-radius:33px!important}
+.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
+.fine{font-size:14px;color:var(--muted);max-width:44em}
+@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
+@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+</style>
+</head>
+<body class="air">
+<div class="wrap">
+<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<main>
+
+<header class="hero">
+  <span class="tab"><span>For Nykaa</span><span>Dec 2026</span></span>
+  <div class="head">
+    <h1>What I’d do in my first 6 months at Nykaa</h1>
+    <p class="answer">Some orders say “customer unavailable” or “delivered” when the customer says that isn’t what happened. I prototyped a way to question that status on the order itself, keep the order moving and get an answer by a set time. The number I’d move: orders delivered and confirmed within 48 hours of a failed first attempt.</p>
+    <div class="meta">
+      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
+      <div><b>Based on</b><span>Public reviews, help pages and two of my own orders</span></div>
+      <div><b>Looked at</b><span>27 Dec 2026</span></div>
+      <div><b>What this is</b><span>My own concept work, not affiliated with Nykaa</span></div>
+    </div>
+    <div class="links">
+      <a class="main" href="prototype.html">Try the prototype</a>
+      <a href="../../">See my portfolio</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>What I looked at</h2>
+  <p>Everything here is public or on my own customer account. I haven’t seen Nykaa’s data or internal tools, and neither of my two orders had a failed delivery.</p>
+  <div class="tablewrap wide"><table>
+    <thead><tr><th>Source</th><th>What I checked</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td>Play Store reviews</td><td>The newest 1,200 one-star reviews (12 Nov to 26 Dec). Likely matches were found by keyword, then read and sorted in a single pass, so each count is “at least”.</td><td class="num">27 Dec</td></tr>
+      <tr><td>Nykaa app</td><td>The order page and Help list on one shipped and one delivered order</td><td class="num">27 Dec</td></tr>
+      <tr><td>Nykaa’s shipping and returns pages</td><td>What customers are told when a delivery fails or a return is needed</td><td class="num">27 Dec</td></tr>
+      <tr><td>Nykaa’s post-order job posts</td><td>What the team covers: order placement to delivery, returns, refunds and issue resolution</td><td class="num">27 Dec</td></tr>
+      <tr><td>Public documents from a large courier and a shipping platform</td><td>Which call, location and OTP records a store can already get</td><td class="num">27 Dec</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What already works</h2>
+  <p>Most people are happy: 321 of the newest 500 reviews (21 to 26 Dec) gave five stars. The order page does several things well.</p>
+  <ul>
+    <li>It leads with one clear date and a plain label, such as “On Time” or “Early Delivery”.</li>
+    <li>It says where the parcel is in a full sentence, not a courier code.</li>
+    <li>Help changes with the order. A shipped order offers a new address or the delivery agent’s number, while a delivered one offers returns.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Where people get stuck</h2>
+  <p>Three problems stood out in those 1,200 reviews. I’d start with the first. People who write one-star reviews aren’t typical customers, so these counts show a pattern, not how often it happens.</p>
+  <div class="probs">
+    <div class="top">
+      <b>The status says one thing, the customer says another</b>
+      <dl><dt>Evidence</dt><dd>At least 73 reviews dispute the order status. In 52, the customer says nobody really came or called. In 15, some or all of a “delivered” order never arrived. In the two orders I checked, no Help option let me question the status.</dd>
+      <dt>Who it hurts</dt><dd>Customers who have to explain it from the start, and the support team hearing it again</dd>
+      <dt>Likely cost</dt><dd>Repeat contacts, extra trips, and orders sent back that the customer still wanted</dd></dl>
+    </div>
+    <div>
+      <b>The delivery date keeps moving</b>
+      <dl><dt>Evidence</dt><dd>At least 71 reviews describe a delivery that was pushed back or kept being delayed.</dd>
+      <dt>Who it hurts</dt><dd>Anyone buying for a gift, a trip or an event</dd>
+      <dt>Likely cost</dt><dd>“Where is my order?” contacts, cancellations and less trust in the next date</dd></dl>
+    </div>
+    <div>
+      <b>A return is refused and the reason isn’t clear</b>
+      <dl><dt>Evidence</dt><dd>At least 33 reviews describe a refused or cancelled return. In 11, the customer says the item was wrong, damaged or expired.</dd>
+      <dt>Who it hurts</dt><dd>Customers with a fair claim, and agents who have to defend the decision</dd>
+      <dt>Likely cost</dt><dd>Repeat requests, and less confidence to try something new</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What I’d fix first, and why</h2>
+  <div class="tablewrap wide"><table>
+    <thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td>Let customers question a status, and answer by a set time</td><td data-l="Impact">High for the people it affects</td><td data-l="Effort">Medium: needs courier records and people to check cases</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
+      <tr><td>One message when a date moves: the new date, the reason and the choices</td><td data-l="Impact">Medium: explains the delay but doesn’t remove it</td><td data-l="Effort">Low</td><td data-l="How sure I am">Medium</td></tr>
+      <tr><td>Show why a return was refused, and let the customer add proof once</td><td data-l="Impact">Medium</td><td data-l="Effort">Medium: depends on return rules I can’t see</td><td data-l="How sure I am">Low</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The message about moved dates is easier to build. I’d still start with the disputed status, because the order can be sent back while the customer is still trying to explain.</p>
+</section>
+
+<section>
+  <h2>The prototype</h2>
+  <div class="proto">
+    <a href="prototype.html"><img src="prototype.png" alt="Phone screen showing what the courier recorded, what the customer said, and a new delivery slot" width="672" height="1424"></a>
+    <div>
+      <p>The customer taps “This isn’t right” under the status and picks what happened. The app books a new slot, promises not to send the order back while it’s checked, and gives a time for the answer.</p>
+      <p>Call, location and OTP records decide how fast a case is checked and who checks it. They never decide who is right, because being near an address isn’t the same as being at the door. A person makes that call, and any refund.</p>
+      <p>You can change the courier’s record and watch the answer change. A second tab shows what the post-order team would see.</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+      <p class="fine" style="margin-top:16px">A concept I built to show the idea, not Nykaa’s real product or data. It hasn’t been tested with customers.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>My first 6 months</h2>
+  <div class="plan">
+    <div>
+      <span class="when">Months 1–2</span>
+      <b>Find out how big it is</b>
+      <ul>
+        <li>Sit with the support and courier teams and follow disputed orders from start to finish</li>
+        <li>Count failed attempts, disputes, returned orders and repeat contacts in your data</li>
+        <li>Run the rules silently with one courier and compare them with checks done by people</li>
+      </ul>
+      <p class="done">Done when: we know the size, know if the records can be trusted, and have decided to go on or stop</p>
+    </div>
+    <div>
+      <span class="when">Months 3–4</span>
+      <b>Test it with customers</b>
+      <ul>
+        <li>Launch “This isn’t right” for failed deliveries in one city</li>
+        <li>Agree with couriers what proof is shared, and how fast</li>
+        <li>Try one clear message when a delivery date moves</li>
+      </ul>
+      <p class="done">Done when: the test has a clear result, good or bad</p>
+    </div>
+    <div>
+      <span class="when">Months 5–6</span>
+      <b>Widen what worked</b>
+      <ul>
+        <li>Add cities and couriers if the main metric improved</li>
+        <li>Test “marked delivered” separately, because money is involved</li>
+        <li>Start on returns: show the reason and allow one reply with proof</li>
+      </ul>
+      <p class="done">Done when: the team reviews disputes by courier and area every week and acts on them</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How I’d know it worked</h2>
+  <div class="measure">
+    <div><span class="lbl">Main metric</span><p>Of all orders with a failed first attempt, the share delivered and confirmed within 48 hours. Cancelled or returned orders count as misses.</p></div>
+    <div><span class="lbl">Must not get worse</span><p>Extra delivery trips per 100 of these orders</p></div>
+    <div><span class="lbl">First test</span><p>One city, failed deliveries only, orders split at random. Compare every order, not only the people who tap.</p></div>
+  </div>
+  <div class="later"><span class="lbl">What I don’t know yet</span>
+    <ul>
+      <li>How many failed attempts customers dispute, and how many of those disputes are fair</li>
+      <li>Which records each courier shares with Nykaa, and how quickly</li>
+      <li>What the app shows today after a failed attempt, and what the team is already building</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Three fair questions</h2>
+  <dl class="asks">
+    <dt>How big is this?</dt>
+    <dd>I can’t tell from outside. Reviews show that it happens, not how often. That’s why the first two months are for measuring, not launching.</dd>
+    <dt>Why not prevent failed deliveries instead?</dt>
+    <dd>Do both. Better addresses and slots stop the honest misses. They don’t help when the record itself is wrong, and checked disputes show which couriers and areas to fix first.</dd>
+    <dt>What would make you stop?</dt>
+    <dd>If most cases can’t be settled from the records, if the problem turns out to be small, or if extra trips rise and deliveries within 48 hours don’t.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Why me</h2>
+  <p>Part of my job is deciding what happens when a step in a customer journey fails. At Mercedes-Benz India I specified the manual check that takes over when an ID check fails in a new loan system, and it has been tested in user acceptance testing. I also proposed how the system captures ID documents, which the team adopted, and set two measures for its launch.</p>
+  <p>I also co-wrote an A/B test on a finance page, chose the winning version to ship, and it lifted the click rate by 40% in relative terms. In a food-brand internship, I changed product listings based on customer reviews and complaints. I haven’t run a delivery product before, which is why my plan starts with your support and courier teams.</p>
+  <div class="next">
+    <a href="../../case/dishwasher-fit-check.html"><span class="mono">Closest project</span><b>Dishwasher fit check: what 67 unhappy reviews were really about</b></a>
+    <a href="../../case/kyc-recovery-study.html"><span class="mono">Also relevant</span><b>The KYC recovery gap: helping blocked customers get unstuck</b></a>
+  </div>
+</section>
+
+</main>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with Nykaa. Based on public information and my own use of the app as of 27 Dec 2026.</footer>
+</div>
+</body>
+</html>

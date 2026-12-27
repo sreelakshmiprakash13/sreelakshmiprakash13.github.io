@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nykaa concept: “This isn’t right” | Sreelakshmi Prakash</title>
+<style>
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:SofiaC;src:url(fonts/sofia.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{--back:#E6E3EA;--ink:#241B28;--soft:#665B6B;--line:#D2CBD6;--card:#fff;--plum:#84214F;--blush:#F7E8EF;--ok:#1C6552;--okbg:#DDEFE9;--amb:#8A4B00;--ambbg:#FBEBD2;
+ --body:Hanken,system-ui,sans-serif;--label:SofiaC,"Arial Narrow",sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--ink);font:16px/1.5 var(--body);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto}
+header{display:flex;justify-content:space-between;gap:12px 24px;align-items:end;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:700}
+header p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+header a{color:inherit;font-size:15px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid #BDB4C2;margin-bottom:24px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;font-weight:600;color:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--plum)}
+[hidden]{display:none!important}
+/* customer view */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 336px minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.side h2{font-size:20px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.side p{margin:0 0 12px;color:var(--soft);font-size:15px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid #B4AAB9;background:transparent;border-radius:6px;padding:7px 11px;font-size:14px;line-height:1.3;min-height:38px}
+.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.phone{width:336px;max-width:100%;height:712px;border:3px solid var(--ink);border-radius:42px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.app{flex:1;overflow:auto;padding:0 18px 18px;display:flex;flex-direction:column;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.status{height:38px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 4px;font-size:13px;font-weight:600}
+.nav{display:flex;align-items:center;gap:8px;height:48px;flex:none;border-bottom:1px solid var(--line);padding:0 12px;font-weight:600}
+.nav button{border:0;background:none;width:36px;height:40px;font-size:20px}
+.nav span{flex:1}
+.item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.item svg{width:52px;height:58px;flex:none;background:var(--blush);border-radius:4px}
+.item b{display:block;font-weight:600}.item span{color:var(--soft)}
+.app h3{font-size:21px;line-height:1.2;letter-spacing:-.015em;margin:16px 0 6px}
+.app p{margin:0 0 10px;font-size:14px;color:var(--soft);line-height:1.45}
+.tl{list-style:none;margin:14px 0 6px;padding:0;font-size:14px;line-height:1.4}
+.tl li{position:relative;padding:0 0 14px 22px}
+.tl li:before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.tl li:after{content:"";position:absolute;left:7px;top:17px;bottom:-4px;width:1px;background:var(--line)}
+.tl li:last-child:after{display:none}
+.tl li.bad:before{background:var(--amb)}.tl li.gone:before{background:#B9AEBF}.tl li.next:before{background:#fff;border:2px solid var(--plum)}
+.tl b{font-weight:600;display:block}.tl span{color:var(--soft)}
+.tl s{color:var(--soft)}
+.cta{width:100%;border:0;border-radius:8px;background:var(--plum);color:#fff;font-weight:600;font-size:15px;padding:13px;min-height:46px}
+.line{width:100%;border:1.5px solid var(--plum);border-radius:8px;background:#fff;color:var(--plum);font-weight:600;font-size:15px;padding:12px;min-height:46px}
+.foot{margin-top:auto;padding-top:14px;display:grid;gap:10px}
+.new{outline:2px dashed var(--plum);outline-offset:3px}
+.pick{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 0 13px 30px;font-size:15px;position:relative;min-height:46px}
+.pick:before{content:"";position:absolute;left:2px;top:15px;width:18px;height:18px;border:1.5px solid #8C8092;border-radius:50%}
+.pick[aria-pressed=true]:before{border:5px solid var(--plum)}
+/* the two-sided slip */
+.slip{background:var(--blush);margin:8px 0 14px;font-size:13px;line-height:1.35;clip-path:polygon(0 0,100% 0,100% 100%,97% calc(100% - 5px),94% 100%,91% calc(100% - 5px),88% 100%,85% calc(100% - 5px),82% 100%,79% calc(100% - 5px),76% 100%,73% calc(100% - 5px),70% 100%,67% calc(100% - 5px),64% 100%,61% calc(100% - 5px),58% 100%,55% calc(100% - 5px),52% 100%,49% calc(100% - 5px),46% 100%,43% calc(100% - 5px),40% 100%,37% calc(100% - 5px),34% 100%,31% calc(100% - 5px),28% 100%,25% calc(100% - 5px),22% 100%,19% calc(100% - 5px),16% 100%,13% calc(100% - 5px),10% 100%,7% calc(100% - 5px),4% 100%,0 calc(100% - 5px))}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.two>div{padding:11px 12px}.two>div+div{border-left:2px dashed #C9A3B5}
+.two small{display:block;font-size:12px;color:var(--soft)}
+.two b{font-size:14px;font-weight:600}
+.chk{list-style:none;margin:0;padding:4px 12px 16px;border-top:2px dashed #C9A3B5}
+.chk li{display:flex;justify-content:space-between;gap:10px;padding:6px 0 0}
+.chk span{color:var(--soft)}.chk b{font-weight:600;text-align:right}
+.res{padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.45}
+.res b{display:block;font-size:16px;line-height:1.3;margin-bottom:3px}
+.ok{background:var(--okbg);color:#12483A}.wait{background:var(--ambbg);color:#5E3400}
+.txt{border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:8px;color:var(--plum);min-height:40px}
+.trace{margin:0 0 16px;padding:0;list-style:none;border-top:1px solid #BDB4C2;font-size:15px}
+.trace li{padding:9px 0;border-bottom:1px solid #C9C1CE;line-height:1.4}
+.trace b{font-weight:600}
+.key{display:inline-flex;gap:9px;align-items:center;font-size:14px;color:var(--soft)}
+.key i{width:22px;height:13px;outline:2px dashed var(--plum)}
+/* team view */
+.banner{background:var(--ambbg);color:#5E3400;padding:10px 14px;margin:0 0 20px;font-size:15px}
+.desk{background:#fff;padding:clamp(16px,2.6vw,30px)}
+.desk h2{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
+.desk h2+p{margin:0 0 14px;color:var(--soft);font-size:15px;max-width:72ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);margin-top:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--soft);font-size:14px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--ink);vertical-align:bottom;line-height:1.25}
+td{padding:0 8px;height:46px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td button{border:0;background:none;padding:10px 0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:#B4AAB9;text-underline-offset:4px}
+tr.sel td{background:var(--blush)}tr.sel td:first-child{box-shadow:-10px 0 0 var(--blush)}
+.meter{display:inline-block;width:64px;height:8px;background:#ECE7EF;margin-right:8px;vertical-align:middle}.meter i{display:block;height:100%;background:var(--plum)}
+.pins{list-style:none;margin:0 0 14px;padding:0}
+.pins li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pins b{font:600 19px/1 var(--label)}
+.pins .meter{width:100%;margin:0}
+.exp{margin-top:36px;border-top:1px solid var(--ink);padding-top:22px}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.bars h3{font-size:16px;line-height:1.3;margin:0 0 10px}
+.br{display:grid;grid-template-columns:78px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin-bottom:7px}
+.br i{display:block;height:16px;background:#B9AEBF}.br.t i{background:var(--plum)}.br b{text-align:right}
+.bars p{font-size:14px;color:var(--soft);margin:8px 0 0}
+.act{margin-top:6px;border:1.5px solid var(--plum);background:#fff;color:var(--plum);border-radius:8px;padding:10px 14px;font-weight:600;font-size:15px;min-height:44px}
+.act:disabled{border-color:var(--ok);color:var(--ok);cursor:default}
+footer{margin-top:32px;font-size:14px;color:var(--soft)}
+@media(max-width:1000px){.stage{grid-template-columns:336px minmax(0,1fr)}.phone{grid-row:1/3}.ctl{grid-column:2}.why{grid-column:2}}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}.stage>*{grid-column:1!important;grid-row:auto!important}.phone{justify-self:center;order:0}.why{order:1}.ctl{order:2}.grid,.bars{grid-template-columns:minmax(0,1fr)}.meter.m{display:none}th:nth-child(3),td:nth-child(3){display:none}td button{white-space:nowrap}th,td{padding:0 5px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>“This isn’t right”</h1><p>When the order status and the customer disagree, keep the order moving, check the record and answer by a set time.</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-controls="cust" aria-selected="true">Customer’s app</button>
+  <button role="tab" id="t2" aria-controls="team" aria-selected="false">Post-order team’s view</button>
+</div>
+
+<section id="cust" role="tabpanel" aria-labelledby="t1">
+  <div class="stage">
+    <div class="side ctl">
+      <h2>Change the case</h2>
+      <p>The rules run live. Change what the courier’s system recorded and the answer on the phone changes.</p>
+      <div id="controls"></div>
+    </div>
+    <div class="phone">
+      <div class="status"><span>8:05</span><span>86%</span></div>
+      <div class="nav"><button id="back" aria-label="Back">‹</button><span id="navt"></span></div>
+      <div class="app" id="app"></div>
+    </div>
+    <div class="side why" aria-live="polite">
+      <h2 id="wt"></h2><p id="wp"></p>
+      <ul class="trace" id="trace"></ul>
+      <span class="key"><i></i>New on this screen</span>
+    </div>
+  </div>
+</section>
+
+<section id="team" role="tabpanel" aria-labelledby="t2" hidden>
+  <p class="banner">Every number here is made up to show how the view works. None of it is Nykaa’s data or a forecast.</p>
+  <div class="desk">
+    <h2>Where the record doesn’t hold up</h2>
+    <p>Last 28 days. “Not confirmed” means a person checked the case and found no sign of a visit. Pick a courier to see its areas.</p>
+    <div class="grid">
+      <div class="scroll"><table><thead><tr><th>Courier</th><th>Failed attempts</th><th>Disputed</th><th>Not confirmed</th><th>Share not confirmed</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div id="detail"></div>
+    </div>
+    <div class="exp">
+      <h2>Is it working?</h2>
+      <p>Orders with a failed first attempt are split at random: half see “This isn’t right”, half see today’s screen. Every one of them is compared, not only people who tap, and an order that is cancelled or sent back counts as a miss.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</section>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with Nykaa. Sample orders and sample data only. I haven’t seen Nykaa’s internal tools.</footer>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var S={k:'missed',step:0,ans:null,ev:{call:'none',loc:'far',otp:'none',rep:'first'}};
+var serum='<svg viewBox="0 0 52 58" aria-hidden="true"><rect x="22" y="8" width="8" height="12" rx="3" fill="#241B28"/><rect x="19" y="19" width="14" height="5" fill="#C9A3B5"/><rect x="16" y="24" width="20" height="26" rx="3" fill="#D98A4B"/><rect x="19" y="32" width="14" height="10" fill="#fff"/></svg>';
+var lip='<svg viewBox="0 0 52 58" aria-hidden="true"><path d="M21 24V13l10-5v16z" fill="#A5304F"/><rect x="20" y="23" width="12" height="8" fill="#D9B26A"/><rect x="17" y="31" width="18" height="19" rx="2" fill="#241B28"/></svg>';
+var K={
+ missed:{n:'Missed delivery',nav:'Order details',img:serum,item:'Vitamin C face serum, 30 ml',sub:'Prepaid. Home, 560102',
+  tl:[['','Shipped','Thu 17 Dec'],['','Out for delivery','Sat 19 Dec, 9:10 am'],['bad','Delivery attempted','Sat 19 Dec, 7:42 pm. Reason: customer unavailable']],
+  q:'What happened?',a:[['no','Nobody came'],['call','They called but didn’t come'],['out','I was out'],['addr','The address needs fixing']],other:'Choose a new delivery time',rec:'Customer unavailable'},
+ delivered:{n:'Marked delivered',nav:'Order details',img:lip,item:'Matte lipstick, rosewood',sub:'Prepaid. Home, 560102',
+  tl:[['','Shipped','Thu 17 Dec'],['','Out for delivery','Sat 19 Dec, 9:10 am'],['','Delivered','Sat 19 Dec, 7:42 pm']],
+  q:'What’s wrong?',a:[['no','I didn’t get this parcel'],['part','Something is missing from it'],['found','A neighbour or guard has it']],other:'Return or exchange',rec:'Delivered'},
+ pickup:{n:'Return pickup',nav:'Return details',img:lip,item:'Matte lipstick, rosewood',sub:'Return approved. Home, 560102',
+  tl:[['','Return approved','Wed 16 Dec'],['','Pickup planned','Sat 19 Dec'],['bad','Pickup failed','Sat 19 Dec, 7:42 pm. Reason: customer unavailable']],
+  q:'What happened?',a:[['no','Nobody came'],['took','They already collected it'],['out','I was out']],other:'Choose a new pickup time',rec:'Customer unavailable'}};
+var C={call:['Calls to the customer',[['none','No call'],['short','Rang 1 second'],['rang','Rang 30 seconds']]],
+ loc:['Courier’s location at 7:42 pm',[['far','1.4 km away'],['near','Near the address'],['na','Not recorded']]],
+ otp:['Delivery OTP',[['none','Not entered'],['yes','Entered']]],
+ rep:['Report on this order',[['first','First time'],['again','Second time']]]};
+/* the record decides how fast and who looks, never who is right: no = no sign of a visit | yes = record shows one | mixed */
+function verdict(){var e=S.ev;
+ if(S.k==='delivered'){ if(e.otp==='yes'&&e.loc==='near')return'yes'; if(e.otp==='none'&&e.loc==='far')return'no'; return'mixed'}
+ if(e.loc==='near'&&e.call==='rang')return'yes'; if(e.loc==='far'&&e.call!=='rang')return'no'; return'mixed'}
+function decide(){var v=verdict(),e=S.ev,R;
+ if(S.k==='delivered'&&S.ans==='found')return{v:'self',c:'ok',h:'Glad it turned up',t:'We’ve added “left with neighbour or guard” to this delivery.',after:['Received by you','Sat 19 Dec, 8:05 pm'],why:'No check needed. The note helps spot parcels left without asking.'};
+ if(S.ans==='out')return{v:'self',c:'ok',h:S.k==='pickup'?'New pickup: Sun 20 Dec, 10 am to 1 pm':'New delivery: Sun 20 Dec, 10 am to 1 pm',t:'This attempt counts as a normal one. You can change the time.',after:[S.k==='pickup'?'Pickup booked':'Delivery booked','Sun 20 Dec, 10 am to 1 pm'],why:'The customer agrees with the record, so it’s a simple rebooking.'};
+ if(S.ans==='addr')return{v:'self',c:'ok',h:'Address saved. New delivery: Sun 20 Dec, 10 am to 1 pm',t:'The courier will see the new landmark and phone number.',after:['Delivery booked','Sun 20 Dec, 10 am to 1 pm'],why:'An address problem needs a corrected address, not a check.'};
+ if(S.ans==='part')return{v:'person',c:'wait',h:'A person will reply by Mon 21 Dec, 12 noon',t:'Add a photo of the open parcel. We’ll compare it with the packing weight.',after:['Missing item being checked','Answer by Mon 21 Dec, 12 noon'],why:'Location can’t prove what was in the box, so this goes to a person with the packing record.'};
+ if(S.ans==='took')return{v:'person',c:'wait',h:'We’ll confirm by Mon 21 Dec, 12 noon',t:'Don’t book another pickup. Your refund won’t wait for a second visit.',after:['Pickup being confirmed','Answer by Mon 21 Dec, 12 noon'],why:'The parcel should show up at the courier’s hub. The hub scan settles it.'};
+ if(S.k!=='delivered'){var P=S.k==='pickup',w=P?'pickup':'delivery',W=P?'Pickup':'Delivery',keep=P?'Your return stays open while we check.':'Your order won’t be sent back while we check.';
+  if(e.rep==='again')return{v:'person',c:'wait',h:'A person will call you by Sun 20 Dec, 12 noon',t:'This has happened twice, so we’ll agree a time with you before anyone sets out. '+keep,after:['Call to agree a '+w+' time','By Sun 20 Dec, 12 noon'],why:'The app rebooks once. A second report goes to a person, so it can’t be used to get endless trips, and a repeat problem isn’t left to a machine.'};
+  if(v==='no')return{v:v,c:'ok',h:'New '+w+': Sun 20 Dec, 10 am to 1 pm',t:'We can’t see a visit in the record. '+keep+' You’ll hear back by Mon 21 Dec, 12 noon.',after:[W+' booked','Sun 20 Dec, 10 am to 1 pm'],why:'No sign of a visit, so this goes to the front of the checking queue. A person decides whether the attempt counts.'};
+  if(v==='yes')return{v:v,c:'wait',h:'New '+w+': Sun 20 Dec, 10 am to 1 pm',t:'The record shows someone near your address and a call that rang. If that’s still wrong, ask a person to look.',after:[W+' booked','Sun 20 Dec, 10 am to 1 pm'],why:'Being near an address isn’t proof of being at the door. So the app shows the record, books the usual slot and leaves the last word to a person.'};
+  return{v:v,c:'wait',h:'New '+w+': Sun 20 Dec, 10 am to 1 pm',t:'The record isn’t clear. '+keep+' You’ll hear back by Mon 21 Dec, 12 noon.',after:[W+' booked','Sun 20 Dec, 10 am to 1 pm'],why:'A missing record counts against nobody. The slot is booked and a person checks.'}}
+ if(v==='no')return{v:v,c:'wait',h:'A person will reply by Sun 20 Dec, 12 noon',t:'We can’t see a delivery at your address, so we’ve moved this to the front. You don’t need to contact us again.',after:['Delivery being checked','Answer by Sun 20 Dec, 12 noon'],why:'No OTP and the location is away from the address. That makes it urgent, but a person still decides on any refund or replacement.'};
+ return{v:v==='yes'?'yes':'person',c:'wait',h:'A person will reply by Mon 21 Dec, 12 noon',t:v==='yes'?'The record shows the OTP was entered near your address. We’ll call you to go through it.':'We’re asking the courier for proof of delivery. You don’t need to contact us again.',after:['Delivery being checked','Answer by Mon 21 Dec, 12 noon'],why:v==='yes'?'The record supports the delivery. A person calls, because the app should never refuse a customer outright.':'The records don’t agree, so a person decides.'}}
+var L={call:{none:'No call found',short:'Rang 1 second',rang:'Rang 30 seconds'},loc:{far:'Not near your address',near:'Near your address',na:'Not recorded'},otp:{none:'Not entered',yes:'Entered'}};
+function tl(rows){return'<ul class="tl">'+rows.map(function(r){return'<li class="'+r[0]+'"><b>'+r[1]+'</b><span>'+r[2]+'</span></li>'}).join('')+'</ul>'}
+function head(k){return'<div class="item">'+k.img+'<div><b>'+k.item+'</b><span>'+k.sub+'</span></div></div>'}
+function render(){
+ var k=K[S.k],app=$('app'),d=S.ans?decide():null,h='',t,p,tr=[];
+ $('navt').textContent=[k.nav,'This isn’t right','What we found',k.nav][S.step];
+ $('back').style.visibility=S.step?'visible':'hidden';
+ if(S.step===0){h=head(k)+tl(k.tl)+'<button class="line new" data-a="go">This isn’t right</button><div class="foot"><button class="cta" data-a="noop" disabled style="opacity:.45;cursor:default">'+k.other+'</button></div>';
+  t='The customer can question the status';p='The button sits next to the status it questions, so nobody has to explain the order from scratch in a chat.';
+  tr=['Shown only when the latest status is a failed attempt, delivered, or a failed pickup.','The usual next step stays at the bottom for customers who agree with the status. It’s switched off in this demo.']}
+ if(S.step===1){h='<h3>'+k.q+'</h3><p>Pick the closest one. We’ll check it against the delivery record.</p><div class="new">'+k.a.map(function(a){return'<button class="pick" data-ans="'+a[0]+'" aria-pressed="'+(S.ans===a[0])+'">'+a[1]+'</button>'}).join('')+'</div><div class="foot"><button class="cta" data-a="go" '+(S.ans?'':'disabled style="opacity:.45"')+'>Check my order</button></div>';
+  t='One tap, in the customer’s words';p='Each answer leads somewhere different. “I was out” is just a rebooking. “Nobody came” starts a check.';
+  tr=['No photo or call recording is asked for at this point.','The answer is saved in a fixed list, so it can be counted by courier and area.']}
+ if(S.step===2){var said=k.a.filter(function(a){return a[0]===S.ans})[0][1],chk=(S.ans==='no'||S.ans==='call');
+  h='<h3>'+(d.v==='no'?'Thanks for telling us':d.v==='self'?'Thanks, that’s sorted':d.v==='yes'?'Here’s what the record shows':'We’re looking into this')+'</h3><div class="slip new"><div class="two"><div><small>Courier recorded</small><b>'+k.rec+'</b></div><div><small>You told us</small><b>'+said+'</b></div></div>'+(chk?'<ul class="chk"><li><span>Location</span><b>'+L.loc[S.ev.loc]+'</b></li>'+(S.k==='delivered'?'<li><span>Delivery OTP</span><b>'+L.otp[S.ev.otp]+'</b></li>':'<li><span>Call to you</span><b>'+L.call[S.ev.call]+'</b></li>')+'</ul>':'<div style="height:10px"></div>')+'</div><div class="res '+d.c+'"><b>'+d.h+'</b>'+d.t+'</div><div class="foot">'+('<button class="cta" data-a="go">See my order</button><button class="txt" data-a="person">'+(S.person?'A person will call you by 12 noon tomorrow':'Ask a person instead')+'</button>')+'</div>';
+  t='Both sides, then what happens next';p='The record sets how fast this moves and who looks at it. It never declares who is right.';
+  tr=['<b>Why this answer:</b> '+d.why,'The customer sees “not near your address”. The exact distance stays with the team, to protect the rider.'];
+  if(d.v==='yes'||d.v==='person'||d.v==='mixed')tr.push('<b>If the date is missed:</b> the case moves up to a team lead. The customer isn’t asked to report it again.')}
+ if(S.step===3){var rows=k.tl.slice();var last=rows.pop();
+  if(S.ans==='no'||S.ans==='call'||S.ans==='took')rows.push(['gone',last[1],'You questioned this. Being checked']);else rows.push(last);
+  rows.push(['','You told us: '+k.a.filter(function(a){return a[0]===S.ans})[0][1].toLowerCase(),'Sat 19 Dec, 8:05 pm']);rows.push(['next',d.after[0],d.after[1]]);
+  h=head(k)+'<div class="new" style="margin-top:12px;padding:0 4px">'+tl(rows)+'</div><div class="foot"><button class="line" data-a="reset">Start again</button></div>';
+  t='The order shows both sides';p='The next step and its date sit on the order page. A support agent opening it later sees the same history.';
+  tr=['<b>For the team:</b> the case counts for a courier and area only after a person has checked it. See the post-order team’s view.','<b>For the next order:</b> repeat problems in one area can change which courier is used there.']}
+ app.innerHTML=h;app.scrollTop=0;$('wt').textContent=t;$('wp').textContent=p;$('trace').innerHTML=tr.map(function(x){return'<li>'+x+'</li>'}).join('');controls()}
+function controls(){
+ var h='<fieldset><legend>Case</legend><div class="opts">'+Object.keys(K).map(function(k){return'<button data-k="'+k+'" aria-pressed="'+(S.k===k)+'">'+K[k].n+'</button>'}).join('')+'</div></fieldset>';
+ (S.k==='delivered'?['loc','otp']:['loc','call','rep']).forEach(function(c){h+='<fieldset><legend>'+C[c][0]+'</legend><div class="opts">'+C[c][1].map(function(o){return'<button data-e="'+c+'" data-v="'+o[0]+'" aria-pressed="'+(S.ev[c]===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></fieldset>'});
+ $('controls').innerHTML=h}
+$('controls').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q;
+ if(b.dataset.k){S.k=b.dataset.k;S.step=0;S.ans=null;S.person=0;q='[data-k='+S.k+']'}
+ else{S.ev[b.dataset.e]=b.dataset.v;S.person=0;if(S.step===3)S.step=2;q='[data-e='+b.dataset.e+'][data-v='+b.dataset.v+']'}
+ render();$('controls').querySelector(q).focus()});
+$('app').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;
+ if(b.dataset.ans){S.ans=b.dataset.ans;S.person=0}
+ else if(a==='go')S.step++;else if(a==='person')S.person=1;else if(a==='reset'){S.step=0;S.ans=null;S.person=0}else return;render()});
+$('back').onclick=function(){if(S.step){S.step--;render()}};
+[['t1','cust','t2','team'],['t2','team','t1','cust']].forEach(function(x){$(x[0]).onclick=function(){$(x[1]).hidden=false;$(x[3]).hidden=true;$(x[0]).setAttribute('aria-selected','true');$(x[2]).setAttribute('aria-selected','false')}});
+/* team view: sample data, totals always add up from the areas */
+var D={'Courier A':[['102',310,41,29],['034',420,28,12],['076',265,17,6]],'Courier B':[['068',505,22,7],['102',380,19,5],['043',290,11,3]],'Courier C':[['037',240,30,21],['100',330,24,13],['034',210,12,5]]},sel='Courier A',asked={};
+function sum(r,i){return r.reduce(function(a,x){return a+x[i]},0)}
+function pc(a,b){return(100*a/b).toFixed(1)+'%'}
+function team(){
+ $('tb').innerHTML=Object.keys(D).map(function(c){var r=D[c],f=sum(r,1),n=sum(r,3);return'<tr class="'+(c===sel?'sel':'')+'"><td><button data-c="'+c+'" aria-pressed="'+(c===sel)+'">'+c+'</button></td><td>'+f.toLocaleString('en-IN')+'</td><td>'+sum(r,2)+'</td><td>'+n+'</td><td><span class="meter m"><i style="width:'+Math.min(100,1000*n/f)+'%"></i></span>'+pc(n,f)+'</td></tr>'}).join('');
+ var r=D[sel].slice().sort(function(a,b){return b[3]/b[1]-a[3]/a[1]});
+ $('detail').innerHTML='<h2>'+sel+' by area</h2><p>Last three digits of the PIN code, highest share first.</p><ul class="pins">'+r.map(function(x){return'<li><b>…'+x[0]+'</b><span class="meter"><i style="width:'+Math.min(100,1000*x[3]/x[1])+'%"></i></span><span>'+x[3]+' of '+x[1]+'</span></li>'}).join('')+'</ul><button class="act" '+(asked[sel]?'disabled':'')+'>'+(asked[sel]?'Asked for proof on '+sum(r,3)+' attempts':'Ask for proof on '+sum(r,3)+' attempts')+'</button>'}
+$('tb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel=b.dataset.c;team();$('tb').querySelector('[data-c="'+sel+'"]').focus()});
+$('detail').addEventListener('click',function(e){if(e.target.closest('.act')){asked[sel]=1;team()}});
+var T=[['Delivered and confirmed within 48 hours of the failed attempt',62,55,100,'%','Main measure. Confirmed means by OTP or by the customer.'],['Support contacts per 100 of these orders',31,38,60,'','Should fall if the answer is clear.'],['Extra delivery trips per 100 of these orders',9,8,60,'','Must not rise much. This is the cost to watch.']];
+$('bars').innerHTML=T.map(function(x){function b(n,v,c){return'<div class="br '+c+'"><span>'+n+'</span><i style="width:'+100*v/x[3]+'%"></i><b>'+v+x[4]+'</b></div>'}return'<div><h3>'+x[0]+'</h3>'+b('New flow',x[1],'t')+b('Today',x[2],'')+'<p>'+x[5]+'</p></div>'}).join('');
+render();team();
+})();
+</script>
+</body>
+</html>
