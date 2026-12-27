@@ -218,3 +218,72 @@ footer{padding-top:28px;color:var(--muted);font-size:13px}
 .slips-stage{display:block;aspect-ratio:5/4;width:100%}
 .slips figcaption{font-size:15px;color:var(--muted);max-width:36em;margin-top:4px}
 .slips-read{display:block;font-family:var(--mono);font-size:13px;color:var(--c);margin-bottom:6px}
+
+/* Walkthrough video: play button and handwritten note (added by case.js) */
+.walk{position:relative}
+.walk.has-note{margin-top:48px}
+.vwrap{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 36px var(--shadow)}
+.playbig{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+.playbig[hidden]{display:none}
+.pb-c{width:clamp(56px,7vw,80px);aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--on-proj);display:grid;place-items:center;box-shadow:0 10px 26px var(--shadow);transition:transform .2s ease}
+.pb-c svg{width:42%;margin-left:7%}
+.pb-t{font:600 14px/1 var(--body);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:999px;box-shadow:0 6px 16px var(--shadow)}
+.playbig:hover .pb-c{transform:scale(1.06)}
+.playbig:active .pb-c{transform:scale(.97)}
+.playbig:focus-visible{outline:3px solid var(--c);outline-offset:-6px;border-radius:14px}
+.walk-note{position:absolute;right:5%;top:-50px;display:flex;align-items:flex-start;gap:2px;color:var(--c);pointer-events:none;z-index:2}
+.walk-note span{font-family:var(--sig);font-size:clamp(28px,3vw,38px);line-height:1;transform:rotate(-5deg);white-space:nowrap}
+.walk-note svg{width:40px;height:48px;margin-top:10px;overflow:visible}
+.walk-note path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes wk-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wk-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wk-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .vwrap{animation:wk-rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .walk-note span{animation:wk-fade .5s ease .55s both}
+  .walk-note path{stroke-dasharray:1;animation:wk-draw .6s ease-out .75s both}
+}
+@media (max-width:640px){.walk.has-note{margin-top:40px}.walk-note{top:-44px;right:2%}.walk-note svg{width:32px;height:40px}}
+
+/* Opening collage (Dec 2026): a real prototype screen with a torn slip that states the problem, and a handwritten pointer to the fix */
+.hz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:28px}
+.hz h1{font-size:clamp(34px,4.2vw,52px)}
+.hz .answer{margin:0}
+.hz .links{margin-top:22px}
+.cz{position:relative;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
+.cz-ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
+.cz-ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.cz-ph.framed img{border:3px solid #161A22;border-radius:26px;background:#fff}
+.cz-pic{position:absolute;right:0;top:2%;width:74%;transform:rotate(3deg);background:var(--paper);padding:8px 8px 26px;border-radius:4px;box-shadow:0 18px 30px var(--shadow)}
+.cz-pic img{width:100%;border-radius:2px}
+.cz-pic small{position:absolute;left:10px;bottom:6px;font-size:12px;color:var(--muted)}
+.cz-slip{position:absolute;left:0;bottom:0;width:84%;margin:0;padding:0;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow));transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.cz:hover .cz-slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
+.cz-card{background:var(--cs);padding:20px 20px 28px;clip-path:polygon(0 0,100% 0,100% 100%,96% calc(100% - 7px),92% 100%,88% calc(100% - 7px),84% 100%,80% calc(100% - 7px),76% 100%,72% calc(100% - 7px),68% 100%,64% calc(100% - 7px),60% 100%,56% calc(100% - 7px),52% 100%,48% calc(100% - 7px),44% 100%,40% calc(100% - 7px),36% 100%,32% calc(100% - 7px),28% 100%,24% calc(100% - 7px),20% 100%,16% calc(100% - 7px),12% 100%,8% calc(100% - 7px),4% 100%,0% calc(100% - 7px))}
+.cz-two{display:grid;grid-template-columns:1fr 1fr}
+.cz-two>div{min-width:0;padding-right:14px}
+.cz-two>div+div{padding:0 0 0 14px;border-left:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.cz-slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.cz-slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(18px,1.9vw,23px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.cz-two>div+div strong{color:var(--c)}
+.cz-foot{margin:16px 0 0;padding-top:12px;border-top:2px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:14px;line-height:1.45;color:var(--muted);max-width:none}
+.cz-note{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cz-note span{position:absolute;font-family:var(--sig);font-size:clamp(32px,3.4vw,42px);line-height:1;color:var(--c);transform:rotate(-8deg);white-space:nowrap}
+.cz-note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cz-note path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes cz-ph{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes cz-pic{from{opacity:0;transform:translateY(24px) rotate(3deg)}to{opacity:1;transform:rotate(3deg)}}
+@keyframes cz-slip{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes cz-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cz-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .cz-ph{animation:cz-ph .7s cubic-bezier(.2,.7,.2,1) both}
+  .cz-pic{animation:cz-pic .7s cubic-bezier(.2,.7,.2,1) both}
+  .cz-slip{animation:cz-slip .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
+  .cz-note path{stroke-dasharray:1;animation:cz-draw .7s ease-out 1.05s both}
+  .cz-note span{animation:cz-fade .5s ease 1s both}
+}
+.hero>.walk{margin-top:48px}
+@media (max-width:420px){.cz-card{padding:16px 16px 26px}.cz-slip strong{font-size:17px}.cz-slip small{font-size:12px}.cz-two>div{padding-right:10px}.cz-two>div+div{padding-left:10px}.cz-foot{font-size:13px}}
+@media (max-width:760px){.hz{grid-template-columns:minmax(0,1fr);gap:16px}.hz>div:first-child{display:contents}.hz h1{order:0;margin:0}.cz{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.hz .answer{order:2}.hz .links{order:3;margin-top:8px}}
+.cz-slip strong.cz-mono{font-family:var(--mono);font-weight:500;font-size:clamp(15px,1.5vw,18px);letter-spacing:0;overflow-wrap:normal;white-space:nowrap}

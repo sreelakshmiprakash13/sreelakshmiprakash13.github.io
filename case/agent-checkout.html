@@ -27,27 +27,36 @@
 <header class="hero">
   <span class="tab"><span>AI agents</span><span>Payments</span></span>
   <div class="head">
-    <h1>Did the agent buy what I asked for?</h1>
-    <figure class="walk">
-      <video controls playsinline preload="none" poster="../video/agent-checkout.jpg" width="1280" height="720" aria-label="Walkthrough video, 1:17, captions on screen">
-        <source src="../video/agent-checkout.mp4" type="video/mp4">
-      </video>
-      <figcaption>Walkthrough in my own voice, 1:17, with captions on screen</figcaption>
-    </figure>
-    <p class="answer">Before an AI agent pays by UPI, my check compares what you asked for, what’s in the agent’s cart and what the store will charge, then pays, asks you, blocks or opens a dispute. On 40 test orders, spending limits caught <b>6 of 29</b> in-budget mistakes; the check caught <b>29 of 29</b> and stopped no correct order. In version 2, I fixed the two problems a live agent run exposed and re-tested on 80 new orders.</p>
+    <div class="hz">
+      <div>
+        <h1>Did the agent buy what I asked for?</h1>
+        <p class="answer">Before an AI agent pays by UPI, my check compares what you asked for, what’s in the agent’s cart and what the store will charge. On 40 test orders it caught <b>29 of 29</b> in-budget mistakes; spending limits caught <b>6</b>. Version 2 fixes what a live agent run exposed, re-tested on 80 new orders.</p>
+        <div class="links">
+          <a class="main" href="agent-checkout-prototype.html">Clickable prototype</a>
+          <a href="agent-checkout-replay.html">Replay all 40 orders</a>
+          <a href="../docs/Agent_Checkout_PRD.pdf">One-page PRD (PDF)</a>
+          <a href="https://colab.research.google.com/drive/1-jFAIUSZ53OglmuLcSqlGxKPlylMV6pb?usp=sharing">Colab notebook</a>
+        </div>
+      </div>
+      <div class="cz">
+        <div class="cz-note" aria-hidden="true"><span style="left:2%;top:6%">my check</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M64 66 C 98 64, 130 70, 166 82 M150 72 L167 82 L149 90"/></svg></div>
+        <a class="cz-ph" href="agent-checkout-prototype.html" aria-label="Open the clickable prototype"><img src="../img/a_check.webp" alt="Prototype screen Check before paying: you asked for toned milk, the store will charge for full cream milk, with Change item, Pay anyway and Cancel buttons" width="800" height="1678"></a>
+        <figure class="cz-slip"><div class="cz-card"><div class="cz-two"><div><small>You asked for</small><strong>Toned milk, 1 L × 2</strong></div><div><small>The agent bought</small><strong>Full cream milk, 1 L × 2</strong></div></div><p class="cz-foot">Inside the budget, so spending limits let it through, and the agent didn’t flag it.</p></div></figure>
+      </div>
+    </div>
     <div class="meta">
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>BRD, rules engine, AI evaluation</span></div>
       <div><b>When</b><span>Nov–Dec 2026</span></div>
       <div><b>Status</b><span>Simulation; version 2 re-tested Dec 2026</span></div>
     </div>
-    <div class="links">
-      <a class="main" href="agent-checkout-prototype.html">Clickable prototype</a>
-      <a href="agent-checkout-replay.html">Replay all 40 orders</a>
-      <a href="../docs/Agent_Checkout_PRD.pdf">One-page PRD (PDF)</a>
-      <a href="https://colab.research.google.com/drive/1-jFAIUSZ53OglmuLcSqlGxKPlylMV6pb?usp=sharing">Colab notebook</a>
-    </div>
   </div>
+  <figure class="walk">
+    <video controls playsinline preload="none" poster="../video/agent-checkout.jpg" width="1280" height="720" aria-label="Walkthrough video, 1:17, captions on screen">
+      <source src="../video/agent-checkout.mp4" type="video/mp4">
+    </video>
+    <figcaption>Walkthrough in my own voice, 1:17, with captions on screen</figcaption>
+  </figure>
   <div class="kpis">
     <div class="kpi"><b>6 of 29</b><span>in-budget mistakes caught by spending limits alone</span></div>
     <div class="kpi"><b>29 of 29</b><span>caught by the three-way check, with 0 of 8 correct orders stopped</span></div>

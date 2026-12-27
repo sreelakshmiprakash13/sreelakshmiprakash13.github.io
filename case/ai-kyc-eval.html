@@ -18,27 +18,36 @@
 <header class="hero">
   <span class="tab"><span>AI evaluation</span><span>Lending</span></span>
   <div class="head">
-    <h1>When should a lender trust AI to read KYC documents?</h1>
-    <figure class="walk">
-      <video controls playsinline preload="none" poster="../video/ai-kyc-eval.jpg" width="1280" height="720" aria-label="Walkthrough video, 1:09, captions on screen">
-        <source src="../video/ai-kyc-eval.mp4" type="video/mp4">
-      </video>
-      <figcaption>Walkthrough in my own voice, 1:09, with captions on screen</figcaption>
-    </figure>
-    <p class="answer">Auto-accept an AI-read PAN or Aadhaar only if it passes free format checks <b>and</b> has confidence of at least 0.95. On 72 test uploads this auto-accepted 96% with zero wrong documents let through. Re-tested unchanged on 144 new uploads, it auto-accepted 94%, again with zero wrong. The model’s own confidence could not have caught the errors.</p>
+    <div class="hz">
+      <div>
+        <h1>When should a lender trust AI to read KYC documents?</h1>
+        <p class="answer">Auto-accept an AI-read PAN or Aadhaar only if it passes free format checks <b>and</b> has confidence of at least 0.95. On 72 test uploads this auto-accepted 96% with zero wrong documents let through. Re-tested unchanged on 144 new uploads, it auto-accepted 94%, again with zero wrong. The model’s own confidence could not have caught the errors.</p>
+        <div class="links">
+          <a class="main" href="https://colab.research.google.com/drive/18BqDUfkCWQHm5Rpt2-ifFCBHhbVCy37N?usp=sharing">Colab notebook</a>
+          <a href="../docs/AI_KYC_Routing_PRD.pdf">One-page PRD (PDF)</a>
+          <a href="../docs/AI_KYC_Eval_Case_Study.pdf">Deck (PDF)</a>
+          <a href="https://north-server-55a.notion.site/7493cf6921f48255bcbe01a69c53103e">Full deck (Notion)</a>
+        </div>
+      </div>
+      <div class="cz">
+        <div class="cz-note" aria-hidden="true"><span style="left:66%;top:43%">my rule</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M300 276 C 290 300, 276 322, 262 346 M258 328 L261 348 L276 336"/></svg></div>
+        <div class="cz-pic"><img src="../img/e_photo.webp" alt="Specimen Aadhaar card photographed on a phone, used as a test upload" width="416" height="292"><small>Specimen test upload</small></div>
+        <figure class="cz-slip"><div class="cz-card"><div class="cz-two"><div><small>AI read it, 1.00 confident</small><strong class="cz-mono">ABCDE12340</strong></div><div><small>My rule says</small><strong>Send it to a person</strong></div></div><p class="cz-foot">A PAN ends in a letter, so this read can’t be right. Illustration, not a real PAN.</p></div></figure>
+      </div>
+    </div>
     <div class="meta">
       <div><b>My role</b><span>Solo project</span></div>
       <div><b>Type</b><span>AI evaluation, routing rule, PRD</span></div>
       <div><b>When</b><span>Oct–Dec 2026</span></div>
       <div><b>Status</b><span>Evaluated on specimen data</span></div>
     </div>
-    <div class="links">
-      <a class="main" href="https://colab.research.google.com/drive/18BqDUfkCWQHm5Rpt2-ifFCBHhbVCy37N?usp=sharing">Colab notebook</a>
-      <a href="../docs/AI_KYC_Routing_PRD.pdf">One-page PRD (PDF)</a>
-      <a href="../docs/AI_KYC_Eval_Case_Study.pdf">Deck (PDF)</a>
-      <a href="https://north-server-55a.notion.site/7493cf6921f48255bcbe01a69c53103e">Full deck (Notion)</a>
-    </div>
   </div>
+  <figure class="walk">
+    <video controls playsinline preload="none" poster="../video/ai-kyc-eval.jpg" width="1280" height="720" aria-label="Walkthrough video, 1:09, captions on screen">
+      <source src="../video/ai-kyc-eval.mp4" type="video/mp4">
+    </video>
+    <figcaption>Walkthrough in my own voice, 1:09, with captions on screen</figcaption>
+  </figure>
   <div class="kpis">
     <div class="kpi"><b>95%</b><span>auto-accepted (205 of 216 uploads, two test runs)</span></div>
     <div class="kpi"><b>0</b><span>wrong documents let through, in testing</span></div>
