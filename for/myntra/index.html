@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../../case/case.css">
 <style>
-@font-face{font-family:RK;src:url(fonts/rk8.woff2) format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:LF;src:url(fonts/lf400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:LF;src:url(fonts/lf600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:AS;src:url(fonts/as400.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:AS;src:url(fonts/as600.woff2) format("woff2");font-weight:600 650;font-display:swap}
+@font-face{font-family:AS;src:url(fonts/as800.woff2) format("woff2");font-weight:700 900;font-display:swap}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
 .plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
 .plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
@@ -84,20 +84,22 @@
 .slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
 @media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
 /* BRAND START */
-body.my{--bg:#DCE5EF;--paper:#FFFFFF;--ink:#14213A;--muted:#4A5872;--line:#B4C2D4;--shadow:rgba(20,33,58,.2);--p:#22385C;--c:#22385C;--cs:#EDF2F8;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:RK,Rockwell,Georgia,serif;--body:LF,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.my{--bg:#0F1A2C;--paper:#1B2A44;--ink:#EDF3FB;--muted:#B5C4DA;--line:#3A4E70;--shadow:rgba(0,0,0,.6);--p:#22385C;--c:#FFD21F;--cs:#26395A;--on-proj:#FFFFFF;--on-accent:#14213A}}
-:root[data-theme="dark"] body.my{--bg:#0F1A2C;--paper:#1B2A44;--ink:#EDF3FB;--muted:#B5C4DA;--line:#3A4E70;--shadow:rgba(0,0,0,.6);--p:#22385C;--c:#FFD21F;--cs:#26395A;--on-proj:#FFFFFF;--on-accent:#14213A}
-/* the opening is the back pocket of a pair of jeans, with the seal tag hanging off it */
+body.my{--bg:#FFF1F4;--paper:#FFFFFF;--ink:#282C3F;--muted:#5F6371;--line:#EFD3DB;--shadow:rgba(40,44,63,.16);--p:#282C3F;--c:#D6204E;--cs:#FFE6EC;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:AS,"Helvetica Neue",Arial,sans-serif;--body:AS,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.my{--bg:#15161F;--paper:#1F212D;--ink:#F5F5F6;--muted:#B9BBC6;--line:#3A3D50;--shadow:rgba(0,0,0,.6);--p:#282C3F;--c:#FF3F6C;--cs:#2C2433;--on-proj:#FFFFFF;--on-accent:#15161F;color-scheme:dark}}
+:root[data-theme="dark"] body.my{--bg:#15161F;--paper:#1F212D;--ink:#F5F5F6;--muted:#B9BBC6;--line:#3A3D50;--shadow:rgba(0,0,0,.6);--p:#282C3F;--c:#FF3F6C;--cs:#2C2433;--on-proj:#FFFFFF;--on-accent:#15161F;color-scheme:dark}
+/* Myntra pink and charcoal, Assistant type; the opening is the back pocket of a pair of jeans, and the card is stitched shut like a seam */
 body.my{font-size:17.5px}
-body.my .tab{background:#22385C;color:#fff;border-radius:3px 3px 0 0}
-body.my .head{border-radius:0 3px 3px 3px;border:0;position:relative}
-body.my .links a{border-radius:4px}
+body.my .tab{background:#D6204E;color:#fff;border-radius:6px 6px 0 0}
+body.my .head{border-radius:0 8px 8px 8px;border:0;position:relative;padding-top:clamp(40px,4.6vw,62px)}
+body.my .head:before,body.my .head:after{content:"";position:absolute;left:0;right:0;border-top:2.5px dashed #FF3F6C}body.my .head:before{top:12px}body.my .head:after{top:20px;border-top-color:#FF912E}
+body.my :is(.head h1,h2){font-weight:800;letter-spacing:-.015em}
+body.my .links a{border-radius:6px}
 body.my .bn{color:var(--c)}
 body.my .head h1{line-height:1.02}
 body.my :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.my :is(.probs dl,.plan ul){font-size:16.5px}
 .pocket{justify-self:end;width:100%;max-width:390px;margin:0;display:block}
-.pocket svg{width:100%;height:auto;display:block;border-radius:3px}
-body.my .teamshot img{border-radius:3px;box-shadow:none}
+.pocket svg{width:100%;height:auto;display:block;border-radius:8px}
+body.my .teamshot img{border-radius:8px;box-shadow:none}
 body.my .tablewrap td{color:var(--ink)}
 .two-p{display:grid;grid-template-columns:repeat(2,minmax(0,240px)) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;margin-top:44px}
 .two-p img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}.two-p a{display:block}
@@ -130,9 +132,9 @@ body.my .tablewrap td{color:var(--ink)}
 <rect x="273" y="-4" width="24" height="72" fill="#2B4672" stroke="#16263F"/><path d="M278 0v64M292 0v64" stroke="#E8A03A" stroke-width="2" stroke-dasharray="7 4"/>
 <path d="M44 112h252v210l-126 74-126-74z" fill="#27406A" stroke="#16263F" stroke-width="1.500"/><path d="M52 120h236v197l-118 70-118-70zM52 137h236" fill="none" stroke="#E8A03A" stroke-width="2.500" stroke-dasharray="9 5"/>
 <path d="M52 246c52-44 92-6 118 14 26-20 66-58 118-14" fill="none" stroke="#E8A03A" stroke-width="2.500" stroke-dasharray="9 5"/>
-<g transform="rotate(-5 150 200)"><path d="M70 82h172v132H70z" fill="#fff"/><text x="88" y="118" font-family="LF,sans-serif" font-size="17" fill="#4A5872">She says</text><text font-family="RK,Rockwell,serif" font-weight="800" font-size="31" fill="#14213A"><tspan x="88" y="152">“It came</tspan><tspan x="88" y="184">like this.”</tspan></text></g>
-<g class="tl"><path d="M285 62c-30 40-26 88 6 118" fill="none" stroke="#FFD21F" stroke-width="7" stroke-linecap="round"/><g transform="rotate(8 290 215)"><path d="M212 182h136a26 26 0 010 66H212z" fill="#FFD21F"/><circle cx="352" cy="215" r="7" fill="#27406A"/><text x="224" y="207" font-family="LF,sans-serif" font-size="15" fill="#14213A">Tag number</text><text x="224" y="236" font-family="RK,Rockwell,serif" font-weight="800" font-size="27" fill="#14213A">7304 1791</text><path d="M306 241h31" stroke="#B3202C" stroke-width="3.500"/></g></g>
-<g transform="rotate(3 280 350)"><path d="M186 302h184v88H186z" fill="#fff"/><text x="202" y="331" font-family="LF,sans-serif" font-size="17" fill="#4A5872">Packing record</text><text x="202" y="368" font-family="RK,Rockwell,serif" font-weight="800" font-size="31" fill="#14213A">7304 1726</text><path d="M296 374h36" stroke="#B3202C" stroke-width="3.500"/></g></svg></a>
+<g transform="rotate(-5 150 200)"><path d="M70 82h172v132H70z" fill="#fff"/><text x="88" y="118" font-family="AS,Arial,sans-serif" font-size="17" fill="#4A5872">She says</text><text font-family="AS,Arial,sans-serif" font-weight="800" font-size="31" fill="#14213A"><tspan x="88" y="152">“It came</tspan><tspan x="88" y="184">like this.”</tspan></text></g>
+<g class="tl"><path d="M285 62c-30 40-26 88 6 118" fill="none" stroke="#FFD21F" stroke-width="7" stroke-linecap="round"/><g transform="rotate(8 290 215)"><path d="M212 182h136a26 26 0 010 66H212z" fill="#FFD21F"/><circle cx="352" cy="215" r="7" fill="#27406A"/><text x="224" y="207" font-family="AS,Arial,sans-serif" font-size="15" fill="#14213A">Tag number</text><text x="224" y="236" font-family="AS,Arial,sans-serif" font-weight="800" font-size="27" fill="#14213A">7304 1791</text><path d="M306 241h31" stroke="#B3202C" stroke-width="3.500"/></g></g>
+<g transform="rotate(3 280 350)"><path d="M186 302h184v88H186z" fill="#fff"/><text x="202" y="331" font-family="AS,Arial,sans-serif" font-size="17" fill="#4A5872">Packing record</text><text x="202" y="368" font-family="AS,Arial,sans-serif" font-weight="800" font-size="31" fill="#14213A">7304 1726</text><path d="M296 374h36" stroke="#B3202C" stroke-width="3.500"/></g></svg></a>
     </div>
     <div class="meta">
       <div><b>From</b><span>Sreelakshmi Prakash</span></div>
