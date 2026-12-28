@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>slice: my first 6 months · Sreelakshmi Prakash</title>
+<meta name="description" content="What I’d work on in my first 6 months at slice, with one problem found in the product and a prototype of the fix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Lato:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../case/case.css">
+<style>
+@font-face{font-family:Bric;src:url(fonts/bric.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Bric;src:url(fonts/rupee.woff2) format("woff2");font-weight:200 800;unicode-range:U+20B9}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
+.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.plan ul{margin:12px 0 0;font-size:16px}
+.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
+.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.probs div.top{border-top:3px solid var(--c)}
+.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.probs dl{margin:0;font-size:15px}
+.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
+.probs dd{margin:2px 0 0}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.measure div{padding:20px 24px 24px 0;min-width:0}
+.measure div+div{border-left:1px solid var(--line);padding-left:24px}
+.measure .lbl{margin-bottom:8px}
+.measure p{margin:0;font-size:17px;line-height:1.45}
+.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
+.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
+.proto img{border:0!important;border-radius:33px!important}
+.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
+.fine{font-size:14px;color:var(--muted);max-width:44em}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
+.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
+.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
+.move b{color:var(--ink);font-weight:600}
+.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
+.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
+.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
+.collage .slip strong{font-size:clamp(19px,2vw,24px)}
+.slip{margin:0;padding:0}
+.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
+.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
+.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
+@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
+  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
+  .note-fix span{animation:fade .5s ease 1s both}
+}
+.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
+.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
+.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
+.stats .kpi b{color:var(--c)}
+.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.pshot a{display:block;border-radius:28px}
+.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
+.pshot p:last-child{margin-bottom:0}
+.air .teamshot{margin-top:40px}
+.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
+@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
+@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
+.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
+.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
+.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
+.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
+@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
+/* BRAND START */
+body.sl{--bg:#F5F1FA;--paper:#FFFFFF;--ink:#220B33;--muted:#655076;--line:#DCD0EA;--shadow:rgba(60,20,90,.17);--p:#8A1FBF;--c:#8A1FBF;--cs:#EFE2F8;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:Bric,system-ui,sans-serif;--body:"Lato",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.sl{--bg:#170A22;--paper:#241333;--ink:#F4ECFA;--muted:#C0AECF;--line:#3F2A54;--shadow:rgba(0,0,0,.55);--p:#A94BDB;--c:#D79BF5;--cs:#371B4E;--on-proj:#FFFFFF;--on-accent:#170A22}}
+:root[data-theme="dark"] body.sl{--bg:#170A22;--paper:#241333;--ink:#F4ECFA;--muted:#C0AECF;--line:#3F2A54;--shadow:rgba(0,0,0,.55);--p:#A94BDB;--c:#D79BF5;--cs:#371B4E;--on-proj:#FFFFFF;--on-accent:#170A22}
+/* a bank passbook: ruled columns, and one violet strip where the money stops */
+body.sl :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b){font-weight:750;letter-spacing:-.035em}
+body.sl .head h1{line-height:1}
+body.sl .bn{color:var(--c)}
+body.sl .tab{background:#0A5C7A;color:#fff}
+body.sl .collage .slip-card{color:#220B33;border-color:#220B33;background:#fff;border-radius:6px}
+body.sl .says.bk{background:#FCFAFF;border-left:74px solid #8A1FBF}
+body.sl .says.ap{background:#F6E3C3;border-top:1.5px solid #220B33;border-left:74px solid #EBD0A2}
+body.sl .slip-foot{color:#655076}
+body.sl :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.sl .probs dl{font-size:16px}
+/* BRAND END */
+</style>
+</head>
+<body class="air sl">
+<div class="wrap">
+<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<main>
+<header class="hero">
+  <span class="tab"><span>For slice</span><span>Dec 2026</span></span>
+  <div class="head">
+    <div class="hgrid">
+      <div>
+        <h1>What I’d do in my first 6 months at <span class="bn">slice</span></h1>
+        <p class="lede">Some savings customers say money stops coming in, they send papers, and nobody tells them when they’ll get an answer. I prototyped a page that shows what still works, asks one question, and gives a date.</p>
+        <p class="move"><b>The number I’d move:</b> paused accounts that get a clear answer within 7 days of the customer explaining.</p>
+        <div class="links">
+          <a class="main" href="prototype.html">Try the prototype</a>
+          <a href="../../">My portfolio</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 178, 168 200 M151 189 L170 202 L148 206"/></svg></div>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: money coming in is paused, the balance can still be used, and a button to answer one question" width="688" height="1400"></a>
+        <figure class="slip"><div class="slip-card">
+          <div class="says bk"><span>First</span><b>Money stops coming in</b></div>
+          <div class="says ap"><span>Then</span><b>Papers, and more papers</b></div>
+          <p class="slip-foot">How some reviewers describe it. No date in between.</p>
+        </div></figure>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
+      <div><b>Based on</b><span>Public reviews, slice’s help pages and terms, and RBI’s rules</span></div>
+      <div><b>Looked at</b><span>28 Dec 2026</span></div>
+      <div><b>What this is</b><span>My own concept work, not affiliated with slice</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The prototype</h2>
+  <div class="pshot">
+    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: we have your answer, you’ll hear from us by Mon 18 Jan, 6 pm" width="688" height="1400"></a>
+    <div>
+      <p>The account looks like a passbook. When a safety check pauses incoming money, a strip covers only that column, so the customer can see that the rest still works.</p>
+      <p>Then comes one question: what was the money for? A student living on money from home isn’t asked for a payslip. If she has no paper at all, she can explain in her own words and a person reads it.</p>
+      <p>Now play the reviewer. Lift the pause, ask one more thing, keep it paused, or run out of time, and watch what the customer sees each time.</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+    </div>
+  </div>
+  <figure class="teamshot"><a href="prototype.html"><img src="team.png" alt="The reviewer picks “Part of it isn’t covered” and the customer’s phone shows what came in, that part of it is explained, and what to send" width="2160" height="1400"></a><figcaption>Part of the money isn’t explained yet, and the customer is told what to send. The reviewer’s view, the customer and the payments are made up.</figcaption></figure>
+  <p class="fine" style="margin-top:16px">A concept I built to show the idea, not slice’s real product or data. It hasn’t been tested with customers.</p>
+</section>
+
+<section>
+  <h2>Why I picked this</h2>
+  <p>I read the Play Store reviews with one to three stars from 1 Oct to 27 Dec 2026, in a single pass: 949 of them with more than a few words. People who write these aren’t typical customers, so the counts show a pattern, not how often it happens.</p>
+  <div class="kpis stats" style="margin-top:32px">
+  <div class="kpi"><b>94</b><span>of the 949 are about a savings account that was held, or payments that were stopped</span></div>
+  <div class="kpi"><b>28</b><span>of those are about money coming in, and nothing else</span></div>
+  <div class="kpi"><b>18</b><span>of the 94 say they sent papers and the account was still held</span></div>
+  </div>
+  <p class="note">Each count is “at least”. I can’t see from a review whether a hold was right, or who asked for it.</p>
+  <div class="tablewrap wide"><table><thead><tr><th>Public page</th><th>What it says, checked on 28 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+  <tr><td>slice help: incoming payments</td><td data-l="Says">They can be paused for a short time when activity looks unusual. The balance stays usable, and false alarms happen. I found no list of papers and no date.</td><td data-l="Can’t tell">What the app itself shows during a pause</td></tr>
+  <tr><td>slice complaints policy</td><td data-l="Says">7 to 10 working days for most complaints, up to 30 for fraud or legal ones</td><td data-l="Can’t tell">How long a pause usually lasts</td></tr>
+  <tr><td>RBI’s new steps for holds, 27 Nov 2026</td><td data-l="Says">For blocks on money going out: give reasons, 7 days to explain, 7 days to decide. They start by 1 July 2027.</td><td data-l="Can’t tell">Whether slice has started on them</td></tr>
+  <tr><td>Jupiter’s page on frozen accounts</td><td data-l="Says">The customer is emailed the reason and the next steps. It says accounts are typically unfrozen 24 to 48 working hours after satisfactory papers.</td><td data-l="Can’t tell">How often that time is met</td></tr>
+  </tbody></table></div>
+  <p class="note">RBI’s steps don’t set a time for money coming in. That gap is the reason I’d start there.</p>
+</section>
+
+<section>
+  <h2>What else I considered</h2>
+  <div class="probs">
+  <div class="top"><b>Money coming in is paused, and the next step isn’t clear</b><dl><dt>Who it hurts</dt><dd>People who use slice for salary, freelance work or money from family</dd><dt>Why first</dt><dd>When slice’s own check caused the pause, slice can also lift it. So it can keep a date.</dd></dl></div>
+  <div><b>Money going out is blocked</b><dl><dt>Who it hurts</dt><dd>People who can’t reach their own balance</dd><dt>Why not first</dt><dd>It hurts more, and every bank has to change it by July 2027. If most pauses turn into this, I’d switch the order.</dd></dl></div>
+  <div><b>Good customers get paused by mistake</b><dl><dt>Who it hurts</dt><dd>Anyone whose normal month looks unusual to a machine</dd><dt>Why not first</dt><dd>It’s the bigger prize, but it needs the fraud team’s data. Recording why each pause was lifted would help them.</dd></dl></div>
+  </div>
+</section>
+
+<section>
+  <h2>My first 6 months</h2>
+  <div class="plan">
+  <div><span class="when">Months 1–2</span><b>Find out what the pauses are</b><ul><li>Sit with the people who review held accounts, and with support</li><li>Sort the last 90 days: slice’s own checks, outside orders, and pauses that later became something else</li><li>Agree with Fraud and Compliance what can be said, and when to say less</li></ul><p class="done">Done when: we know how long a pause lasts and how many are slice’s to lift. If most end in a day or two, I’d stop here</p></div>
+  <div><span class="when">Months 3–4</span><b>Test the words, not an app</b><ul><li>Support sends the new message, one question and one full request</li><li>A random share of the cases Fraud allows gets it, and the rest get today’s message</li><li>A second person rechecks a sample of lifted pauses</li></ul><p class="done">Done when: answers come sooner, and the rechecks find no more wrong decisions than today</p></div>
+  <div><span class="when">Months 5–6</span><b>Put it in the app for a few</b><ul><li>First make sure the app can truly show what’s paused and what works</li><li>Turn the page on for a small share of cases, with the stop levels agreed first</li><li>Plan the same page for blocks on money going out, before July 2027</li></ul><p class="done">Done when: customers get their date in the app, and we know what to change for the July rule</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How I’d know it worked</h2>
+  <div class="measure">
+    <div><span class="lbl">Main metric</span><p>Of the incoming pauses slice placed itself, the share lifted, or kept with a reason, within 7 days of the customer’s answer.</p></div>
+    <div><span class="lbl">Must not get worse</span><p>Fraud after a pause is lifted, and wrong decisions found when a second person rechecks.</p></div>
+    <div><span class="lbl">Does it matter?</span><p>Customers asked twice, complaints that reach the Ombudsman, accounts paused again, and people who give up without an answer.</p></div>
+  </div>
+  <p class="note">“We need more time” doesn’t count as an answer. I’d report those cases separately, so nobody can meet the target by sending updates.</p>
+</section>
+
+<section>
+  <h2>Four fair questions</h2>
+  <dl class="asks">
+    <dt>Won’t a fraudster just use this as a script?</dt>
+    <dd>Some will try. So the answer is a claim, and a reviewer checks it against the bank’s own records. The page never says what started the check, how a paper was judged or which answer settled it. Some cases can’t be explained to the customer at all, so Fraud and Compliance would approve every word and could keep a case off the page.</dd>
+    <dt>What about personal data?</dt>
+    <dd>Asking first means collecting fewer papers, and only for the days that matter. A statement also shows other people’s names, so the customer can cover lines about other days. The lock-screen message doesn’t say the account is paused. India’s main data protection duties start on 13 May 2027. How long these papers are kept is a question for Legal and Compliance, and I’d ask it in the first week.</dd>
+    <dt>Won’t a 7-day date push reviewers to lift too soon?</dt>
+    <dd>It could, so the date promises an answer and not a yes. A reviewer who isn’t sure can keep the pause, with a reason and a date for the next look. Rechecking a sample would show if people are rushing.</dd>
+    <dt>What would make you stop?</dt>
+    <dd>If most pauses end within a day or two, if most come from police or courts, or if fraud rises after pauses are lifted.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Why me</h2>
+  <p>This is a question of what happens after an automatic check stops someone, and I’ve worked on that from the lender’s side. At Mercedes-Benz India I specified what happens when an automatic PAN, Aadhaar or company check fails in a new loan system: who picks it up, what they must check, and how it returns to the flow. I also set out which document problems trigger a re-upload, so the customer sends only that document again. The system has been through user acceptance testing and isn’t live yet. I worked with Risk and Compliance on its KYC, consent and audit-trail requirements.</p>
+  <p>On my own, I tested when software can be trusted to read a PAN or Aadhaar document and when a person should look, using 72 test uploads. I haven’t worked on fraud, suspicious accounts or watching transactions, which is why my plan starts with the people who do.</p>
+  <div class="next">
+    <a href="../../case/kyc-recovery-study.html"><span class="mono">Closest project</span><b>The KYC recovery gap: helping blocked customers get unstuck</b></a>
+    <a href="../../case/ai-kyc-eval.html"><span class="mono">Also relevant</span><b>When should a lender trust AI to read KYC documents?</b></a>
+  </div>
+</section>
+
+</main>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with slice. Based on public information as of 28 Dec 2026.</footer>
+</div>
+</body>
+</html>
