@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Scapia concept: the card is here, and the app knows | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Scapia: when the bank has issued a card and the app is behind, the app checks, corrects itself, and sends the customer to the right bank to switch it on.">
+<style>
+@font-face{font-family:Fam;src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--back:#DDE7EC;--screen:#fff;--mist:#F0F5F7;--rule:#D5E0E5;--rule2:#9FB3BD;--ink:#14283A;--soft:#4B6070;--sea:#0B6470;--seabg:#CFE6E8;--tag:#FFC94D;--tagbg:#FFF1CC;--tagink:#5A4100;--gap:#C8402A;--gapbg:#FBDDD5;--gapink:#7C2214;--chip:#8AA0AC;--f:Fam,system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--back);color:var(--ink);font:17px/1.5 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button,input{font:inherit;color:inherit}button{cursor:pointer;transition:transform .12s,background-color .15s,color .15s}
+button:not(:disabled):active{transform:scale(.97)}
+:is(button,a,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0;text-wrap:balance}
+header p{margin:8px 0 0;max-width:60ch;color:var(--soft)}
+header a{color:inherit;font-size:16px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule2);margin:20px 0 24px}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:10px 0;font-weight:600;color:var(--soft);min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.days{background:var(--screen);border-radius:16px;padding:18px 24px 8px;margin-bottom:28px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:10px}
+.dh h2{margin:0;font-size:21px;letter-spacing:-.015em}
+.next{border:0;background:var(--ink);color:var(--screen);border-radius:999px;padding:10px 18px;font-weight:600;font-size:16px;min-height:44px}
+.next:disabled{background:var(--chip);cursor:default}
+.lane{font-size:14px;color:var(--soft);margin:8px 0 3px}
+.track{position:relative}
+.row{position:relative;height:36px}
+.seg{position:absolute;top:0;height:34px;display:flex;align-items:center;padding:0 9px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;background:var(--mist);border-left:3px solid var(--sea)}
+.bank .seg{background:var(--seabg)}
+.seg.off{background:var(--gapbg);border-left-color:var(--gap);color:var(--gapink)}
+.seg.ask{background:var(--tag);border-left-color:var(--ink)}
+.seg.fut{opacity:.34}
+.now{position:absolute;top:0;bottom:-24px;width:2px;margin-left:-1px;background:var(--gap);pointer-events:none;z-index:2}
+input[type=range]{-webkit-appearance:none;appearance:none;width:calc(100% + 28px);margin:2px -14px 0;height:44px;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:4px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--gap);border:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gap);border:0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 332px minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.side h2{font-size:22px;line-height:1.18;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.side p{margin:0 0 14px;color:var(--soft);font-size:16px}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+legend{font-weight:600;font-size:16px;padding:0;margin-bottom:6px}
+.opts{display:grid;gap:6px;justify-items:start}
+.opts button{border:1px solid var(--chip);background:none;border-radius:999px;padding:8px 15px;font-size:16px;line-height:1.25;min-height:44px;text-align:left}
+.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--screen)}
+.phone{width:332px;max-width:100%;height:706px;border:3px solid var(--ink);border-radius:42px;background:var(--screen);overflow:hidden;display:flex;flex-direction:column}
+.stat{height:36px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 4px;font-size:14px;font-weight:600}
+.nav{height:44px;flex:none;display:flex;align-items:center;padding:0 20px;font-weight:600;font-size:18px}
+.app{flex:1;overflow:auto;padding:4px 16px 16px;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+/* the status pass: torn like a boarding pass, because that is what this customer is waiting for */
+.pass{border-radius:18px;background:var(--sea);color:var(--screen);padding:15px 16px 13px;position:relative;transition:background-color .35s,color .35s}
+.pass.wait{background:var(--mist);color:var(--ink)}
+.pass.behind{background:var(--tag);color:var(--ink)}
+.pass.bad{background:var(--gapbg);color:var(--gapink)}
+.pass .k{font-size:14px;margin:0;opacity:.88}
+.pass h3{font-size:29px;line-height:1.05;letter-spacing:-.03em;margin:3px 0 0;font-weight:700;text-wrap:balance}
+.fly{display:flex;align-items:center;gap:15px;margin:14px 0 0;font-size:13px}
+.ln{position:relative;flex:1;height:2px;background:color-mix(in srgb,currentColor 32%,transparent)}
+.ln i{position:absolute;left:0;top:0;bottom:0;background:currentColor;transition:width .4s}
+.ln svg{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;transition:left .4s}
+.tear{border-top:2px dashed color-mix(in srgb,currentColor 42%,transparent);margin:13px -16px 0;position:relative}
+.tear:before,.tear:after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--screen)}
+.tear:before{left:-8px}.tear:after{right:-8px}
+.stub{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;padding-top:11px;font-size:14px;line-height:1.3}
+.stub span{display:block;opacity:.85;font-size:13px}.stub b{font-weight:600}
+.msg{margin:13px 0 0;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.38;background:var(--mist)}
+.msg b{display:block}
+.msg.warn{background:var(--tagbg);color:var(--tagink)}
+.new{outline:2px dashed var(--sea);outline-offset:3px}
+.cta{width:100%;border:0;background:var(--ink);color:var(--screen);border-radius:999px;min-height:48px;font-weight:600;font-size:16px;margin-top:13px;padding:10px}
+.cta.two{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.cta:disabled{background:var(--chip)}
+.plain{width:100%;border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:15.5px;margin-top:4px}
+.steps{list-style:none;margin:14px 0 0;padding:2px 14px;border-radius:14px;background:var(--mist);font-size:15px}
+.steps li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--soft)}
+.steps li:last-child{border:0}.steps .d{color:var(--ink)}.steps .d b{font-weight:600}.steps b{font-weight:500}
+.ask{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin:4px 0 14px;text-wrap:balance}
+.banks{display:grid;gap:8px}.banks button{min-height:52px;border:1.5px solid var(--chip);border-radius:14px;background:none;text-align:left;padding:0 16px;font-weight:600}.banks button[aria-pressed=true]{border-color:var(--ink);background:var(--seabg)}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);padding:8px 8px 12px}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--soft)}
+.tabbar svg{width:20px;height:20px}.tabbar .on{color:var(--sea);font-weight:600}
+.trace{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--rule2);font-size:16px}
+.trace li{padding:10px 0;border-bottom:1px solid var(--rule2);line-height:1.4}
+.key{display:inline-flex;gap:9px;align-items:center;font-size:15px;color:var(--soft)}
+.key i{width:22px;height:13px;outline:2px dashed var(--sea)}
+.banner{background:var(--tagbg);color:var(--tagink);border-radius:12px;padding:10px 14px;margin:0 0 20px;font-size:16px}
+.desk{background:var(--screen);border-radius:16px;padding:clamp(16px,3vw,32px)}
+.desk h2{font-size:24px;letter-spacing:-.02em;margin:0 0 4px;line-height:1.2}
+.desk p{margin:0 0 16px;color:var(--soft);max-width:66ch;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font-weight:500;color:var(--soft);font-size:14.5px;text-align:left;vertical-align:bottom;line-height:1.25;padding:6px 8px;border-bottom:1px solid var(--ink)}
+td{padding:0 8px;border-bottom:1px solid var(--rule);height:52px}
+th:first-child,td:first-child{padding-left:0}
+.n{text-align:right}
+.pick{background:none;border:0;padding:8px 0;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--chip);min-height:44px}
+tr.sel td{background:var(--tagbg)}tr.sel td:first-child{box-shadow:-8px 0 0 var(--tagbg)}
+.left{font-weight:700;font-size:20px}.left.hot{color:var(--gap)}
+.note{background:var(--mist);border-radius:14px;padding:16px 18px;align-self:start}
+.note h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.note dl{margin:0;font-size:16px}.note dt{color:var(--soft);font-size:14.5px;margin-top:9px}.note dd{margin:0}
+.pad{margin-top:34px;padding-top:24px;border-top:1px solid var(--ink)}
+.pad output{font-weight:700;font-size:24px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.res div{border-top:4px solid var(--sea);padding-top:8px}.res div+div{border-color:var(--tag)}
+.res b{display:block;font-size:46px;line-height:1.05;letter-spacing:-.04em}
+.res span{font-size:16px;color:var(--soft);line-height:1.3;display:block}
+.say{margin:16px 0 0!important;color:var(--ink)!important}
+.stop{margin-top:34px;border-top:1px solid var(--ink);padding-top:24px}
+.stop ul{margin:10px 0 0;padding-left:20px;max-width:70ch}.stop li{margin-bottom:8px}
+footer{margin-top:28px;font-size:15px;color:var(--soft);max-width:90ch}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.enter{animation:rise .32s cubic-bezier(.2,.7,.2,1) both}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:980px){.stage{grid-template-columns:332px minmax(0,1fr)}.phone{grid-row:1/3;grid-column:1}.ctl,.why{grid-column:2}}
+@media(max-width:720px){.stage,.two{grid-template-columns:minmax(0,1fr)}.stage>*{grid-column:1!important;grid-row:auto!important}.phone{justify-self:center;order:0}.why{order:1}.ctl{order:2}.days{padding:14px 16px 4px;margin-bottom:20px}.seg{font-size:11.5px;padding:0 3px;border-left-width:2px}.next{width:100%}.hid{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>The card is here. The app knows.</h1><p>When the bank has issued a card and the app is behind, the app checks, corrects itself, and sends the customer to the right bank to switch it on.</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-controls="cust" aria-selected="true">One card, day by day</button>
+  <button role="tab" id="t2" aria-controls="team" aria-selected="false">The team’s daily check</button>
+</div>
+<section id="cust" role="tabpanel" aria-labelledby="t1">
+  <div class="days">
+    <div class="dh"><h2 id="rh"></h2><button class="next" id="next">Skip to the next change</button></div>
+    <div class="track"><div class="now" id="now"></div>
+      <p class="lane">What the bank’s record says</p><div class="row bank" id="bank"></div>
+      <p class="lane">What the app says</p><div class="row" id="appr"></div></div>
+    <input type="range" id="d" min="0" max="15" value="0" aria-label="Day">
+  </div>
+  <div class="stage">
+    <div class="side ctl"><h2>Change what happens</h2><p>Drag the red marker, or pick another case.</p><div id="controls"></div></div>
+    <div class="phone">
+      <div class="stat"><span>10:20</span><span>86%</span></div>
+      <div class="nav" id="nav"></div>
+      <div class="app" id="app"></div>
+      <div class="tabbar" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V20h-5v-5.5h-7V20h-5z"/></svg>Home</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5h6v3"/></svg>Trips</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18"/></svg>Card</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/></svg>You</span></div>
+    </div>
+    <div class="side why"><div aria-live="polite"><h2 id="wt"></h2><p id="wp"></p></div><ul class="trace" id="trace"></ul><span class="key" id="key"><i></i>New in this concept</span></div>
+  </div>
+</section>
+<section id="team" role="tabpanel" aria-labelledby="t2" hidden>
+  <p class="banner">Every name and number here is made up to show how the check works. None of it is Scapia’s data or a forecast.</p>
+  <div class="desk">
+    <h2>First test: one bank, North Bank</h2>
+    <p>Once a day, North Bank’s status for applications that came through the app is compared with what the app shows. It uses application numbers, never card numbers. Only the ones that disagree land here, with the fewest days left to switch on at the top.</p>
+    <div class="two"><table><thead><tr><th>Application</th><th>Bank says</th><th class="hid">App says</th><th class="n">Days left</th></tr></thead><tbody id="q"></tbody></table><div class="note" id="note" aria-live="polite"></div></div>
+    <div class="pad two">
+      <div><h2>How long to wait before asking the bank?</h2><p>Ask too soon and the team chases updates that were already on their way. Wait too long and the card gets there first. In this sample, cards arrive four days after approval.</p>
+        <label for="w">Hours after approval: <output id="wo"></output></label><input type="range" id="w" min="12" max="96" step="12" value="48"></div>
+      <div><div class="res"><div><b id="r1"></b><span>days left to fix a lost update before the card is delivered</span></div><div><b id="r2"></b><span>needless checks for every 100 approvals</span></div></div><p class="say" id="say"></p></div>
+    </div>
+    <div class="stop"><h2>When to stop</h2><ul>
+      <li>Few cards disagree for more than a day: fix those by hand and don’t build this.</li>
+      <li>Most gaps turn out to be customers who used another phone number or email: fix how accounts are linked first.</li>
+      <li>North Bank can’t send clean updates or answer in the agreed time: stop before adding a second bank.</li></ul></div>
+  </div>
+</section>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with Scapia or any bank. The banks, people and dates are invented. “What reviewers describe” is rebuilt from public Play Store reviews. I don’t hold the card and haven’t seen these screens myself.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},MAX=15;
+function dt(n,l){var x=new Date(2027,0,6+n);return (l?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])[x.getDay()]+' '+x.getDate()+' '+(x.getMonth()?'Feb':'Jan')}
+/* day 0 = Wed 6 Jan. KYC day 2, card issued day 5, delivered day 9. The app promised an answer in 72 hours, so by day 5; it checks with the bank on day 6. */
+var K={
+ lost:{n:'The bank’s update never arrives',b:'North Bank',stuck:2,seg:'“Reviewing, up to 72 hours”',h:'We’re reviewing your application',p:'This may take up to 72 hours. We’ll notify you when it’s done.',ev:'9 of the 14 reviews describe a waiting or KYC screen that didn’t move after the card was issued.'},
+ swap:{n:'The card came from a different bank',b:'Harbour Bank',stuck:2,seg:'“Finish KYC with North Bank”',h:'Finish your video KYC',p:'North Bank needs to verify you before we can go further.',ev:'Two reviewers had a card or approval from one bank while the app still showed another.'},
+ no:{n:'The app says “not eligible”',b:'North Bank',stuck:3,seg:'“Not eligible”',h:'You’re not eligible right now',p:'We can’t offer you a card at the moment.',ev:'Two reviewers saw a rejection in the app after the bank had approved them.'},
+ fine:{n:'Everything arrives on time',b:'North Bank',ev:''}};
+var S={k:'lost',mode:'fix',ans:1,d:0,scr:'home',pick:''};
+function bankAt(d){return d<2?0:d<5?1:d<9?2:3}
+var BL=['Applied','KYC done','Card issued','Card delivered'];
+function fixKnown(d){ /* does the app agree with the bank on day d, with the fix */
+ if(S.k==='fine')return true; if(d<K[S.k].stuck)return true; if(d<5)return S.k==='lost'; return d>=(S.ans?6:12)}
+function active(){return S.scr==='done'}
+function evs(){var e=[2,5,9];if(S.k!=='fine'){e.push(K[S.k].stuck);if(S.mode==='fix'){e.push(6);if(!S.ans)e.push(12)}else e.push(12)}return e.filter(function(x,i){return e.indexOf(x)===i}).sort(function(a,b){return a-b})}
+function segs(){var a=[],k=K[S.k];
+ if(S.k==='fine')return [[0,'Applied'],[2,'KYC done'],[5,'Card issued'],[9,'Card delivered']];
+ a.push([0,'Applied']);if(k.stuck>2)a.push([2,'KYC done']);
+ if(S.mode==='now'){a.push([k.stuck,k.seg,'off']);return a}
+ if(S.k==='lost')a.push([2,'KYC done']);else a.push([k.stuck,'Out of date','off']);
+ if(S.k==='lost')a.push([5,'Late','off']);
+ if(S.ans){a.push([6,'Card issued']);a.push([9,'Card delivered'])}else{a.push([6,'Asked the bank','ask']);a.push([12,'Card delivered'])}
+ return a}
+function draw(el,a){el.innerHTML=a.map(function(s,i){var e=i+1<a.length?a[i+1][0]:MAX;return '<div class="seg '+(s[2]||'')+(s[0]>S.d?' fut':'')+'" style="left:'+(s[0]/MAX*100)+'%;width:calc('+((e-s[0])/MAX*100)+'% - 2px)" title="'+s[1]+'"><span>'+s[1]+'</span></div>'}).join('');[].forEach.call(el.children,function(g){if(g.scrollWidth>g.clientWidth+1)g.firstChild.style.visibility='hidden'})}
+var PL='<svg viewBox="0 0 24 24" fill="currentColor" style="left:X%"><path d="M21 12c0-.9-.8-1.5-1.7-1.5H15L10.5 3H8.7l2 7.5H6.2L4.5 8.3H3l1 3.7-1 3.7h1.5l1.7-2.2h4.5l-2 7.5h1.8L15 13.5h4.3c.9 0 1.700-.6 1.700-1.500z"/></svg>';
+function pass(c,k,h,p,o,n){return '<div class="pass '+c+'"><p class="k">'+k+'</p><h3>'+h+'</h3><div class="fly"><span>Applied</span><div class="ln"><i style="width:'+p+'%"></i>'+PL.replace('X',p)+'</div><span>Ready to use</span></div><div class="tear"></div><div class="stub"><div><span>Whose step</span><b>'+o+'</b></div><div><span>'+n[0]+'</span><b>'+n[1]+'</b></div></div></div>'}
+function msg(b,t,w,nw){return '<div class="msg '+(w?'warn ':'')+(nw?'new ':'')+'enter"><b>'+b+'</b>'+t+'</div>'}
+function steps(n,bk){var L=[['Application','6 Jan'],['KYC','8 Jan'],['Approved by '+bk,'11 Jan'],['Card delivered','15 Jan'],['Switched on','']];return '<ul class="steps">'+L.map(function(x,i){return '<li class="'+(i<n?'d':'')+'"><b>'+x[0]+'</b><span>'+(i<n?(i===4?'Today':x[1]):'')+'</span></li>'}).join('')+'</ul>'}
+var LAST=dt(35); /* 30 days from issue on day 5 */
+function home(){var d=S.d,k=K[S.k],b=bankAt(d),h='',W={};
+ if(S.mode==='now'&&S.k!=='fine'){
+  if(d<2)return [pass('wait','Status','Application received',8,'North Bank',['Next update','Not shown']),{t:'Nothing is wrong yet',p:'The application has gone to the bank.',l:[]}];
+  if(d<k.stuck)return [pass('wait','Status','KYC done',28,'North Bank',['Next update','Not shown']),{t:'Nothing is wrong yet',p:'KYC went through.',l:[]}];
+  h='<div class="pass '+(S.k==='no'?'bad':'wait')+'"><p class="k">Status</p><h3>'+k.h+'</h3><p style="margin:10px 0 0;font-size:15.5px;line-height:1.4">'+k.p+'</p></div>';
+  W=d<5?{t:S.k==='lost'?'So far, this is true':'The app has already gone wrong',p:S.k==='lost'?'The bank is still deciding, and 72 hours haven’t passed.':'The bank is still deciding, but this screen says something else.',l:[k.ev]}
+   :d<9?{t:'The bank has said yes. The app hasn’t.',p:'The same message stays, with nothing to press and no sign that anything changed.',l:[k.ev]}
+   :{t:'Card in hand, and no way in',p:'The customer can’t reach the card inside the app.',l:[k.ev,'All 14 reviews have a public reply. Most ask the customer to write an email.','One bank’s terms close a card that isn’t switched on within 30 days. Here that’s '+LAST+'.']};
+  return [h,W]}
+ if(d<2)return [pass('wait','Status','Application received',8,k.b==='Harbour Bank'&&S.k==='swap'?'North Bank':k.b,['Next update by',dt(2)])+steps(1,k.b),{t:'Every screen answers two questions',p:'Whose step is it, and when will I hear next?',l:['“Next update by” is when the app will write again, even if the bank has no answer yet. It isn’t a decision date.']}];
+ if(S.k==='fine'){
+  if(d<5)h=pass('wait','Status','With the bank',36,k.b,['Next update by',dt(5)])+msg('Nothing for you to do','North Bank is deciding. We’ll tell you either way.',0,0)+steps(2,k.b);
+  else if(d<9)h=pass('','Status','Approved. On its way',64,'Courier',['Arrives by',dt(9)])+steps(3,k.b);
+  else h=pass('','Status','Ready to switch on',86,'You',['Switch on by',LAST])+'<button class="cta" data-s="bank">Switch on with '+k.b+'</button>'+steps(4,k.b);
+  return [h,{t:d<9?'The usual case stays quiet':'The deadline is on the screen',p:d<9?'No extra messages when the bank and the app agree.':'The date comes from the bank’s own 30-day rule.',l:d<9?[]:['Switching on happens with the bank, not here. The app only sends the customer to the right place.']}]}
+ if(d<k.stuck||(S.k==='lost'&&d<6)){
+  var late=d===5;return [pass(late?'behind':'wait','Status',late?'Still with the bank':'With the bank',36,'North Bank',['Next update by',dt(5)])+msg('Nothing for you to do','North Bank is deciding. We’ll tell you either way.',0,0)+steps(2,'North Bank'),{t:late?'The bank approved today. The app hasn’t heard':'Nothing is wrong yet',p:late?'The promise runs out tonight. If nothing arrives, the app asks.':'The bank is deciding, and the promised date hasn’t passed.',l:['“Next update by” is when the app will write again, even if the bank has no answer yet. It isn’t a decision date.']}]}
+ if(d<6)return [pass(S.k==='no'?'bad':'wait','Status',k.h,30,'North Bank',['We’ll re-check',dt(6)])+msg('Has a bank already approved you?','Tell us and we’ll check now. You don’t need to apply again.',0,1)+'<button class="cta two" data-s="report">I have a card or an approval</button>',{t:'Wrong, but not a dead end',p:'The app doesn’t know yet. It still gives the customer a way to say so.',l:['The daily check with the bank catches this on '+dt(6)+' even if the customer does nothing.',k.ev]}];
+ if(S.ans||d>=12){
+  if(d<9)h=pass('','Status','Approved. On its way',64,'Courier',['Arrives by',dt(9)])+msg('We were behind. Now fixed',k.b+' approved you on 11 Jan, but we didn’t show it. You haven’t missed anything.',1,1)+steps(3,k.b);
+  else h=pass('','Status','Ready to switch on',86,'You',['Switch on by',LAST])+(S.ans?'':msg('Meera sorted it out',k.b+' has confirmed your card. Thank you for waiting.',0,1))+'<button class="cta" data-s="bank">Switch on with '+k.b+'</button>'+steps(4,k.b);
+  return [h,d<9?{t:'The app found the gap itself',p:'It corrected the screen on '+dt(6)+', three days before the card arrived.',l:['It owns the mistake in one line and says nothing is lost.','The bank isn’t blamed. The customer doesn’t have to chase anyone.']}:{t:'One clear next step',p:'Whose step it is, and the last day to do it.',l:['Switching on happens with the bank, not here. The app only sends the customer to the right place.','The date comes from the 30-day rule in one bank’s terms.']}]}
+ h=pass('behind','Status',d<9?'Taking longer than we said':'We’re checking your card',50,k.b,['Next update by',d<8?dt(8):dt(12)])+msg('Meera is on this','We’ve asked '+k.b+' and haven’t heard back. You don’t need to apply again.',1,1)+'<button class="cta" data-s="report">I already have my card</button>'+steps(2,k.b);
+ return [h,{t:'No answer, so a person takes over',p:'The app doesn’t repeat “72 hours”. It names someone and gives a new date.',l:['“I already have my card” is there all the time. The customer often knows before the system does.','This is the fallback: when an automatic check fails, there’s a next step and an owner.']}]}
+function screen(){var k=K[S.k],bk=k.b;
+ if(S.scr==='report')return ['<h3 class="ask">Which bank’s name is on the card or message?</h3><div class="banks">'+['North Bank','Harbour Bank','River Bank'].map(function(x){return '<button data-b="'+x+'" aria-pressed="'+(S.pick===x)+'">'+x+'</button>'}).join('')+'</div><button class="cta" data-s="check"'+(S.pick?'':' disabled')+'>'+(S.pick?'Ask '+S.pick+' to check':'Choose a bank')+'</button>'+msg('What we’ll share','Only your application number, and only with the bank you choose. Never share a card number, code, CVV or PIN here.',0,0)+'<button class="plain" data-s="home">Back</button>',{t:'The customer often knows first',p:'One question tells the app which bank to ask. Only the bank’s answer can change the status.',l:['The app can be following the wrong bank, so it asks before it assumes.','Nothing here switches a card on, so a stolen card or a wrong tap can’t do harm.']}];
+ if(S.scr==='nomatch')return [pass('wait','Status','No card found there',36,'You',['Next','Check the name'])+msg(S.pick+' has no card for you','Look for the bank’s name on the front of the card or in the message, then choose again.',0,1)+'<button class="cta" data-s="report">Choose another bank</button><button class="plain" data-s="home">Back to my card</button>',{t:'A wrong answer costs nothing',p:'The status stays as it was and the customer can try again.',l:['The app never shows a card the bank hasn’t confirmed.']}];
+ if(S.scr==='found')return [pass('','Status','Approved. On its way',64,'Courier',['Arrives by',dt(9)])+msg(bk+' has confirmed your card','Our screen was out of date. You haven’t missed anything, and you don’t need to apply again.',1,1)+'<button class="plain" data-s="home">Back to my card</button>',{t:'Corrected because the customer spoke up',p:'The bank said yes, so the app changed the status.',l:['The team still sees the gap, so the cause gets fixed and not just this card.']}];
+ if(S.scr==='bank')return ['<h3 class="ask">You’ll switch it on with '+bk+'</h3>'+msg('What to do there','Set your card PIN, or turn on online payments. Either one switches the card on.',0,1)+msg('Your last day is '+LAST,'After that the bank may close the card.',1,0)+'<button class="cta" data-s="done">Open '+bk+'</button><button class="plain" data-s="home">Back</button>',{t:'The bank keeps control of the card',p:'The app’s job is to send the customer to the right bank, at the right time, with the right date.',l:['One bank’s terms list setting a PIN, paying once or changing usage settings in the bank’s own app as ways to switch the card on.']}];
+ if(S.scr==='early')return [pass('wait','Status','Still with the bank',36,bk,['Next update by',dt(5)])+msg('Not approved yet',bk+' hasn’t approved a card for you so far. Your application is still open, and you don’t need to apply again.',0,1)+'<button class="plain" data-s="home">Back to my card</button>',{t:'An honest “not yet”',p:'The bank is still deciding. The customer now knows the old screen was wrong and the application is alive.',l:['The app never confirms a card the bank hasn’t.']}];
+ if(S.scr==='person')return [pass('behind','Status','With Meera now',72,'Meera, card team',['Answer by','6 pm today'])+msg('If the card is with you, go to the bank','Set your PIN or turn on payments in the '+bk+' app. That switches the card on.',0,1)+msg('Your last day to switch on is '+LAST,'We’ll remind you a week before.',1,1)+'<button class="plain" data-s="home">Back to my card</button>',{t:'Even now, not a dead end',p:'The bank hasn’t answered, so the customer gets a person, a time and a second way in.',l:['One bank’s terms say setting a PIN, paying once or changing usage settings in the bank’s own app also switches the card on.','Meera can’t change the bank’s record. She can chase it, reply on time and keep the customer informed.']}];
+ return [pass('','Status','Ready to use',100,'Done',['Switched on','Today'])+msg('You’re all set',bk+' says your card is on. Your card, limit and rewards are now in the app.',0,1)+(S.d<9?'':steps(5,bk)),{t:'Bank and app agree again',p:'The card works, and the customer didn’t have to write to anyone.',l:['The team still sees the gap, so the cause gets fixed and not just this card.']}]}
+function grp(l,s,o){return '<fieldset><legend>'+l+'</legend><div class="opts">'+o.map(function(x){return '<button data-g="'+s+'" data-v="'+x[0]+'" aria-pressed="'+(String(S[s])===String(x[0]))+'">'+x[1]+'</button>'}).join('')+'</div></fieldset>'}
+function render(fc){var d=S.d,x=S.scr==='home'?home():screen();
+ if(d<2&&S.scr!=='home'){S.scr='home';x=home()}
+ $('rh').textContent=dt(d,1);$('now').style.left=(d/MAX*100)+'%';
+ $('d').value=d;$('d').setAttribute('aria-valuetext',dt(d,1));
+ draw($('bank'),[[0,'Applied'],[2,'KYC done'],[5,'Card issued'],[9,'Card delivered']]);draw($('appr'),segs());
+ $('nav').textContent=S.scr==='bank'?'Switch on your card':S.scr==='report'?'Tell us what you have':'Your card';
+ $('app').innerHTML=x[0];$('app').scrollTop=0;$('wt').textContent=x[1].t;$('wp').textContent=x[1].p;
+ $('trace').innerHTML=x[1].l.filter(Boolean).map(function(l){return '<li>'+l+'</li>'}).join('');$('trace').hidden=!x[1].l.filter(Boolean).length;
+ $('key').hidden=!$('app').querySelector('.new');
+ $('next').disabled=!evs().some(function(e){return e>d});
+ var c=grp('What goes wrong?','k',Object.keys(K).map(function(a){return [a,K[a].n]}));
+ if(S.k!=='fine')c+=grp('Which app?','mode',[['fix','With this concept'],['now','What reviewers describe']]);
+ if(S.k!=='fine'&&S.mode==='fix')c+=grp('The app asks the bank. Does it answer?','ans',[[1,'Yes'],[0,'No, not for days']]);
+ $('controls').innerHTML=c;
+ if(fc){var f=document.querySelector(fc);if(f)f.focus({preventScroll:true})}}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.g){var g=b.dataset.g,v=b.dataset.v;S[g]=g==='ans'?+v:v;S.scr='home';S.pick='';render('[data-g="'+g+'"][data-v="'+v+'"]')}
+ else if(b.dataset.s){var s=b.dataset.s;
+  if(s==='check')S.scr=S.pick!==K[S.k].b?'nomatch':S.d<5?'early':(!S.ans&&S.d<12)?'person':'found';else{S.scr=s;S.pick=''}
+  render('#app button')}
+ else if(b.dataset.b){S.pick=b.dataset.b;render('[data-b="'+S.pick+'"]')}
+ else if(b.id==='next'){S.d=evs().filter(function(x){return x>S.d})[0];S.scr='home';S.pick='';render()}
+ else if(b.dataset.q){sel=+b.dataset.q;queue();document.querySelector('[data-q="'+sel+'"]').focus()}
+ else if(b.id==='t1'||b.id==='t2')tab(b.id==='t2')});
+$('d').addEventListener('input',function(){S.d=+this.value;S.scr='home';S.pick='';render()});
+function tab(t){$('cust').hidden=t;$('team').hidden=!t;$('t1').setAttribute('aria-selected',!t);$('t2').setAttribute('aria-selected',t)}
+var Q=[['A4471','North Bank','Issued 24 days ago','KYC pending',6,'The bank’s update failed twice and nobody was told.','Call the customer today. Explain how to switch the card on with the bank.','Card team'],
+['A2086','North Bank','Issued 17 days ago','Not eligible',13,'Harbour Bank turned the customer down, then North Bank approved them. The app kept the first answer.','Show the newest answer from any bank.','Product and engineering'],
+['A9312','North Bank','Issued 9 days ago','Reviewing',21,'The update arrived with an old phone number, so it matched no one.','Ask the customer to confirm the number, then link the card.','Support'],
+['A5520','North Bank','Issued 4 days ago','KYC with Harbour Bank',26,'The application moved from Harbour Bank to North Bank. The app still follows the first.','Move the status to the bank that issued the card.','Product and engineering'],
+['A7748','North Bank','Issued 2 days ago','Reviewing',28,'No update yet.','Ask the bank. No customer message needed until the promised date.','Automatic']],sel=0;
+function queue(){$('q').innerHTML=Q.map(function(r,i){return '<tr class="'+(i===sel?'sel':'')+'"><td><button class="pick" data-q="'+i+'" aria-pressed="'+(i===sel)+'">'+r[0]+'</button></td><td>'+r[2]+'</td><td class="hid">'+r[3]+'</td><td class="n"><span class="left '+(r[4]<10?'hot':'')+'">'+r[4]+'</span></td></tr>'}).join('');
+ var r=Q[sel];$('note').innerHTML='<h3>'+r[0]+', '+r[1]+'</h3><dl><dt>The app says</dt><dd>'+r[3]+'</dd><dt>Why they disagree</dt><dd>'+r[5]+'</dd><dt>Next step</dt><dd>'+r[6]+'</dd><dt>Owner</dt><dd>'+r[7]+'</dd></dl>'}
+function wait(){var h=+$('w').value,n=Math.round(96*Math.exp(-Math.pow(h/20,1.2)));$('wo').textContent=h;$('r1').textContent=(96-h)/24;$('r2').textContent=n;
+ $('say').textContent=h<36?'Too eager: most of these updates would have arrived anyway.':h<=60?'A sensible place to start: few needless checks, and still before most cards are delivered.':'Too slow: little or no time left before the card arrives.'}
+$('w').addEventListener('input',wait);
+S.d=6;render();queue();wait();if(location.hash==='#team')tab(true);
+})();
+</script>
+</body>
+</html>
