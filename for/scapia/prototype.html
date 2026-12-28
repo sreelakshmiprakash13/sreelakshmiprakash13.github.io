@@ -8,7 +8,7 @@
 <meta name="description" content="A concept for Scapia: when the bank has issued a card and the app is behind, the app checks, corrects itself, and sends the customer to the right bank to switch it on.">
 <style>
 @font-face{font-family:Fam;src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--back:#DDE7EC;--screen:#fff;--mist:#F0F5F7;--rule:#D5E0E5;--rule2:#9FB3BD;--ink:#14283A;--soft:#4B6070;--sea:#0B6470;--seabg:#CFE6E8;--tag:#FFC94D;--tagbg:#FFF1CC;--tagink:#5A4100;--gap:#C8402A;--gapbg:#FBDDD5;--gapink:#7C2214;--chip:#8AA0AC;--f:Fam,system-ui,sans-serif}
+:root{--back:#0E0D0C;--screen:#141312;--mist:#1F1D1B;--rule:#2E2B28;--rule2:#57514B;--ink:#F6F2ED;--soft:#ADA59D;--sea:#E8452C;--seabg:#3A1C14;--tag:#8BE37F;--tagbg:#1F2D1D;--tagink:#CFF4C8;--gap:#F5C542;--gapbg:#3A3015;--gapink:#F6DB8C;--chip:#6E6862;--f:Fam,system-ui,sans-serif}
 *,*:before,*:after{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--back);color:var(--ink);font:17px/1.5 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
@@ -27,7 +27,7 @@ header a{color:inherit;font-size:16px}
 .days{background:var(--screen);border-radius:16px;padding:18px 24px 8px;margin-bottom:28px}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:10px}
 .dh h2{margin:0;font-size:21px;letter-spacing:-.015em}
-.next{border:0;background:var(--ink);color:var(--screen);border-radius:999px;padding:10px 18px;font-weight:600;font-size:16px;min-height:44px}
+.next{border:0;background:#D63E25;color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:16px;min-height:44px}
 .next:disabled{background:var(--chip);cursor:default}
 .lane{font-size:14px;color:var(--soft);margin:8px 0 3px}
 .track{position:relative}
@@ -57,9 +57,9 @@ legend{font-weight:600;font-size:16px;padding:0;margin-bottom:6px}
 .app{flex:1;overflow:auto;padding:4px 16px 16px;scrollbar-width:none}
 .app::-webkit-scrollbar{display:none}
 /* the status pass: torn like a boarding pass, because that is what this customer is waiting for */
-.pass{border-radius:18px;background:var(--sea);color:var(--screen);padding:15px 16px 13px;position:relative;transition:background-color .35s,color .35s}
+.pass{border-radius:18px;background:#D63E25;color:#fff;padding:15px 16px 13px;position:relative;transition:background-color .35s,color .35s}
 .pass.wait{background:var(--mist);color:var(--ink)}
-.pass.behind{background:var(--tag);color:var(--ink)}
+.pass.behind{background:var(--tag);color:#10210E}
 .pass.bad{background:var(--gapbg);color:var(--gapink)}
 .pass .k{font-size:14px;margin:0;opacity:.88}
 .pass h3{font-size:29px;line-height:1.05;letter-spacing:-.03em;margin:3px 0 0;font-weight:700;text-wrap:balance}
@@ -76,7 +76,7 @@ legend{font-weight:600;font-size:16px;padding:0;margin-bottom:6px}
 .msg b{display:block}
 .msg.warn{background:var(--tagbg);color:var(--tagink)}
 .new{outline:2px dashed var(--sea);outline-offset:3px}
-.cta{width:100%;border:0;background:var(--ink);color:var(--screen);border-radius:999px;min-height:48px;font-weight:600;font-size:16px;margin-top:13px;padding:10px}
+.cta{width:100%;border:0;background:#D63E25;color:#fff;border-radius:999px;min-height:48px;font-weight:600;font-size:16px;margin-top:13px;padding:10px}
 .cta.two{background:none;border:1.5px solid var(--ink);color:var(--ink)}
 .cta:disabled{background:var(--chip)}
 .plain{width:100%;border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:15.5px;margin-top:4px}
@@ -123,7 +123,7 @@ footer{margin-top:28px;font-size:15px;color:var(--soft);max-width:90ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* the card itself, as the app shows it: a slot before approval, faded on its way, locked until switched on, lit when on */
 .crow{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:12px;border-radius:16px;background:var(--mist)}
-.cc{position:relative;flex:none;width:132px;aspect-ratio:1.586;border-radius:10px;padding:9px 10px;color:#EAF6F7;background:linear-gradient(135deg,#0B6470 0%,#0E4E63 55%,#14283A 100%);box-shadow:0 6px 14px rgba(20,40,58,.28);overflow:hidden;transition:opacity .4s,filter .4s}
+.cc{position:relative;flex:none;width:132px;aspect-ratio:1.586;border-radius:10px;padding:9px 10px;color:#FFF4EF;background:linear-gradient(135deg,#F2603F 0%,#D3381F 55%,#8A1E0F 100%);box-shadow:0 6px 14px rgba(0,0,0,.45);overflow:hidden;transition:opacity .4s,filter .4s}
 .cc:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%)}
 .cc .t{font-size:9px;letter-spacing:.02em;opacity:.9;display:flex;align-items:center;gap:4px}
 .cc .t svg{width:11px;height:11px}

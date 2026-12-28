@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>FirstClub: my first 6 months · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at FirstClub, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../../case/case.css">
 <style>
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
@@ -32,9 +32,6 @@
 .proto img{border:0!important;border-radius:33px!important}
 .asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
 .fine{font-size:14px;color:var(--muted);max-width:44em}
-body.fc{--p:#1D6A3C;--c:#1D6A3C;--cs:#D3E8D5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.fc{--p:#8FD0A4;--c:#8FD0A4;--cs:#1F3A28}}
-:root[data-theme="dark"] body.fc{--p:#8FD0A4;--c:#8FD0A4;--cs:#1F3A28}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
 .hgrid h1{font-size:clamp(34px,4.2vw,52px)}
 .lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
@@ -84,6 +81,21 @@ body.fc{--p:#1D6A3C;--c:#1D6A3C;--cs:#D3E8D5}
 .tbar.new{margin:8px 0 0 22%;width:70%;background:#F4C33B;color:#15241A}
 @media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
 @media (max-width:420px){.collage .slip-card{padding:14px 0 12px}.tbar{height:38px;font-size:14px;padding:0 8px 0 12px}.tbar b{font-size:19px}.slip-foot{font-size:13px;padding:0 12px}}
+/* BRAND START */
+body.fc{--bg:#F3EBDC;--paper:#FBF7EE;--ink:#1C2A1F;--muted:#5A6555;--line:#DCD0BA;--shadow:rgba(38,71,45,.18);--p:#265B31;--c:#265B31;--cs:#E2EBD5;--on-proj:#FBF7EE;--on-accent:#FBF7EE;--coral:#D85F6A;--display:"Fraunces",Georgia,serif;--body:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.fc{--bg:#0F1812;--paper:#16231A;--ink:#F1EADB;--muted:#B2B7A5;--line:#2A3A2E;--shadow:rgba(0,0,0,.55);--p:#2F6E3C;--c:#9ED3A9;--cs:#1F3326;--on-proj:#F1EADB;--on-accent:#0F1812;--coral:#F08C94}}
+:root[data-theme="dark"] body.fc{--bg:#0F1812;--paper:#16231A;--ink:#F1EADB;--muted:#B2B7A5;--line:#2A3A2E;--shadow:rgba(0,0,0,.55);--p:#2F6E3C;--c:#9ED3A9;--cs:#1F3326;--on-proj:#F1EADB;--on-accent:#0F1812;--coral:#F08C94}
+/* FirstClub: the members' grocer. Forest green and cream, a soft serif, a coral diamond */
+body.fc :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b,.tbar b,.try h3){font-weight:600;letter-spacing:-.022em}
+body.fc .head h1{line-height:1.02}
+body.fc .bn{color:var(--c)}
+body.fc .tab:before{content:"";width:8px;height:8px;background:var(--coral);transform:rotate(45deg);align-self:center;margin-right:2px}
+body.fc .head{border-top-width:7px;border-radius:4px 28px 28px 28px}
+body.fc section>h2:first-child:before,body.fc section>h2:first-of-type:before{content:"";display:block;width:11px;height:11px;background:var(--coral);transform:rotate(45deg);margin:0 0 20px 2px}
+body.fc .plan div,body.fc .probs div,body.fc.air .kpis,body.fc.air .later,body.fc.air .card,body.fc.air .next a,body.fc.air .tablewrap,body.fc .measure{border-top-color:var(--c)}
+body.fc .collage .slip-card{background:#FBF7EE;border-color:#1C2A1F}
+body.fc .tbar.new{background:#E9B949}
+/* BRAND END */
 </style>
 </head>
 <body class="air fc">
@@ -96,7 +108,7 @@ body.fc{--p:#1D6A3C;--c:#1D6A3C;--cs:#D3E8D5}
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at FirstClub</h1>
+        <h1>What I’d do in my first 6 months at <span class="bn">FirstClub</span></h1>
         <p class="lede">Your customers will wait for better groceries. What some can’t plan around is a delivery time that slips. I prototyped a way to tell them once, early, with a time that holds.</p>
         <p class="move"><b>The number I’d move:</b> late orders where the customer got a new time before the first one passed, and the order arrived by it.</p>
         <div class="links">
@@ -206,7 +218,7 @@ body.fc{--p:#1D6A3C;--c:#1D6A3C;--cs:#D3E8D5}
       <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
     </div>
   </div>
-  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The team’s check: how early each kind of delay could be spotted, and how much room to add to the new time" width="2240" height="1286"></a><figcaption>The second tab: run it silently first, then choose how much room to add. Every number in it is made up.</figcaption></figure>
+  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The team’s check: how early each kind of delay could be spotted, and how much room to add to the new time" width="2240" height="1768"></a><figcaption>The second tab: run it silently first, then choose how much room to add. Every number in it is made up.</figcaption></figure>
   <p class="fine" style="margin-top:16px">A concept I built to show the idea, not FirstClub’s real product or data. It hasn’t been tested with customers.</p>
 </section>
 

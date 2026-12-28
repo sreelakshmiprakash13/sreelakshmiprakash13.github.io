@@ -8,8 +8,8 @@
 <meta name="description" content="A concept for Rupeek: a customer who has repaid a gold loan is told to travel only when the payment, the closed loan and the bank branch are all ready.">
 <style>
 @font-face{font-family:Anek;src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-display:swap}
-/* pink is the paper Indian jewellers fold gold in; the red thread ties it */
-:root{--back:#F6DCE4;--paper:#EFB9CB;--fold:#E29DB5;--screen:#fff;--mist:#FBF0F3;--rule:#EBCFD8;--rule2:#C996A9;--ink:#3B0F2B;--soft:#74485F;--thread:#C2183F;--go:#0C6A4A;--gobg:#D6EEE2;--wait:#FBE3A6;--waitink:#523A00;--bad:#FBD3CB;--badink:#7A1E10;--gold:#D9A21B;--f:Anek,system-ui,sans-serif}
+/* warm paper for the gold, tied with Rupeek’s orange-red thread */
+:root{--back:#FAF1E5;--paper:#F1D9A8;--fold:#DDBB7C;--screen:#fff;--mist:#FDF6EC;--rule:#EEDDC7;--rule2:#C8AE8C;--ink:#2C1324;--soft:#6E5A61;--thread:#E5401F;--go:#0C6A4A;--gobg:#D6EEE2;--wait:#FBE3A6;--waitink:#523A00;--bad:#FBE1CF;--badink:#8C2D12;--gold:#C8962E;--f:Anek,system-ui,sans-serif}
 *,*:before,*:after{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--back);color:var(--ink);font:18px/1.45 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
@@ -63,8 +63,8 @@ legend{font-weight:600;font-size:16px;padding:0;margin-bottom:6px;color:var(--so
 .tick li{padding:4px 0 4px 26px;position:relative;line-height:1.3}
 .tick li:before{content:"";position:absolute;left:4px;top:7px;width:13px;height:7px;border:solid var(--go);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .tick.bring li:before{border:0;transform:none;width:7px;height:7px;border-radius:50%;background:var(--thread);left:5px;top:10px}
-.cta{width:100%;border:0;background:var(--ink);color:#fff;border-radius:12px;min-height:50px;font-weight:650;font-size:17.5px;margin-top:14px;padding:9px 12px;line-height:1.2}
-.cta:disabled{background:#B798A6}
+.cta{width:100%;border:0;background:#C5361B;color:#fff;border-radius:12px;min-height:50px;font-weight:650;font-size:17.5px;margin-top:14px;padding:9px 12px;line-height:1.2}
+.cta:disabled{background:#C9B4A4}
 .cta.two{background:none;border:1.5px solid var(--ink);color:var(--ink)}
 .plain{width:100%;border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:16.5px;margin-top:2px}
 .slots{display:grid;gap:6px}
@@ -171,10 +171,10 @@ var M=[['Before paying','Mon 10:20 am','10:20'],['Just paid','Mon 12:05 pm','12:
 var SL=['Tue 12 Jan, 11 am','Tue 12 Jan, 3 pm','Wed 13 Jan, 11 am'];
 var S={c:'ok',mode:'fix',m:0,slot:0,ns:-1,it:[0,0,0],x:'',show:0};
 /* the jeweller's packet: tied, tagged when ready, open at the end */
-function pk(o){var P='<path d="M10 22 L56 8 L108 20 L112 74 L62 88 L12 76Z" fill="#EFB9CB"/><path d="M10 22 L60 40 L108 20 M60 40 L62 88" fill="none" stroke="#D489A3" stroke-width="1.6"/><path d="M10 22 L60 40 L108 20 L56 8Z" fill="#F7D3DF"/>';
- var T='<path pathLength="1" d="M11 50 C40 62 82 62 110 47" fill="none" stroke="#C2183F" stroke-width="3" stroke-linecap="round"/><path pathLength="1" d="M56 8 C57 30 60 60 62 88" fill="none" stroke="#C2183F" stroke-width="3" stroke-linecap="round"/>';
- if(o==='open')return '<svg class="pk" viewBox="0 0 122 96" role="img" aria-label="An open packet with two bangles and a chain"><path d="M4 60 L40 34 L88 34 L118 58 L84 90 L34 92Z" fill="#EFB9CB"/><path d="M40 34 L60 62 L88 34 M60 62 L34 92 M60 62 L84 90" fill="none" stroke="#D489A3" stroke-width="1.6"/><g fill="none" stroke="#D9A21B"><ellipse cx="50" cy="50" rx="21" ry="17" stroke-width="5"/><ellipse cx="68" cy="56" rx="21" ry="17" stroke-width="5"/><path d="M34 74 q8 9 18 4 t18 1 t16 -4" stroke-width="3.500" stroke-dasharray="1 4.500" stroke-linecap="round"/></g></svg>';
- return '<svg class="pk" viewBox="0 0 122 96" role="img" aria-label="A folded pink packet tied with red thread">'+P+'<g>'+T+'</g>'+(o==='go'?'<circle cx="61" cy="55" r="15" fill="#fff"/><path d="M54 55l5 5 9-10" fill="none" stroke="#0C6A4A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M61 55c-8-9-15-5-11 0s8 2 11 0c8-9 15-5 11 0s-8 2-11 0" fill="none" stroke="#C2183F" stroke-width="2.600"/>')+'</svg>'}
+function pk(o){var P='<path d="M10 22 L56 8 L108 20 L112 74 L62 88 L12 76Z" fill="#F1D9A8"/><path d="M10 22 L60 40 L108 20 M60 40 L62 88" fill="none" stroke="#D2AE6E" stroke-width="1.6"/><path d="M10 22 L60 40 L108 20 L56 8Z" fill="#F8E3C3"/>';
+ var T='<path pathLength="1" d="M11 50 C40 62 82 62 110 47" fill="none" stroke="#E5401F" stroke-width="3" stroke-linecap="round"/><path pathLength="1" d="M56 8 C57 30 60 60 62 88" fill="none" stroke="#E5401F" stroke-width="3" stroke-linecap="round"/>';
+ if(o==='open')return '<svg class="pk" viewBox="0 0 122 96" role="img" aria-label="An open packet with two bangles and a chain"><path d="M4 60 L40 34 L88 34 L118 58 L84 90 L34 92Z" fill="#F1D9A8"/><path d="M40 34 L60 62 L88 34 M60 62 L34 92 M60 62 L84 90" fill="none" stroke="#D2AE6E" stroke-width="1.6"/><g fill="none" stroke="#D9A21B"><ellipse cx="50" cy="50" rx="21" ry="17" stroke-width="5"/><ellipse cx="68" cy="56" rx="21" ry="17" stroke-width="5"/><path d="M34 74 q8 9 18 4 t18 1 t16 -4" stroke-width="3.500" stroke-dasharray="1 4.500" stroke-linecap="round"/></g></svg>';
+ return '<svg class="pk" viewBox="0 0 122 96" role="img" aria-label="A folded paper packet tied with orange thread">'+P+'<g>'+T+'</g>'+(o==='go'?'<circle cx="61" cy="55" r="15" fill="#fff"/><path d="M54 55l5 5 9-10" fill="none" stroke="#0C6A4A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M61 55c-8-9-15-5-11 0s8 2 11 0c8-9 15-5 11 0s-8 2-11 0" fill="none" stroke="#E5401F" stroke-width="2.600"/>')+'</svg>'}
 function face(c,p,h,s){return '<div class="face '+c+' enter">'+(p?pk(p):'')+'<h3 class="big">'+h+'</h3><p class="sub">'+s+'</p></div>'}
 function kv(a){return '<dl class="kv">'+a.map(function(x){return '<div'+(x[2]?' class="tot"':'')+'><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'}
 var BRING='<p class="h">Bring with you</p><ul class="tick bring"><li>Photo ID, the original</li><li>Your original pledge card, given with the loan</li></ul>';

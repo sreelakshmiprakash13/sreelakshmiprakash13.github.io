@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Rupeek: my first 6 months · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at Rupeek, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@500;600&family=Mulish:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../../case/case.css">
 <style>
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
@@ -32,9 +32,6 @@
 .proto img{border:0!important;border-radius:33px!important}
 .asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
 .fine{font-size:14px;color:var(--muted);max-width:44em}
-body.rk{--p:#A5163F;--c:#A5163F;--cs:#F9DFE7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.rk{--p:#F39AB3;--c:#F39AB3;--cs:#4A1A2C}}
-:root[data-theme="dark"] body.rk{--p:#F39AB3;--c:#F39AB3;--cs:#4A1A2C}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
 .hgrid h1{font-size:clamp(34px,4.2vw,52px)}
 .lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
@@ -83,6 +80,25 @@ body.rk{--p:#A5163F;--c:#A5163F;--cs:#F9DFE7}
 .says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
 .slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
 @media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
+/* BRAND START */
+body.rk{--bg:#FAF1E5;--paper:#FFFDF8;--ink:#2C1324;--muted:#6E5A61;--line:#EAD8C3;--shadow:rgba(90,45,20,.16);--p:#E5401F;--c:#C5361B;--cs:#FCE6D8;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--violet:#713990;--gold:#B8862A;--display:"Poppins",system-ui,sans-serif;--body:"Mulish",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.rk{--bg:#1A0E14;--paper:#24151D;--ink:#F9EDE3;--muted:#C4B0A8;--line:#3B2932;--shadow:rgba(0,0,0,.55);--p:#FF6040;--c:#FF8A6B;--cs:#3A1E17;--on-proj:#FFFFFF;--on-accent:#1A0E14;--violet:#C9A0E6;--gold:#E2B456}}
+:root[data-theme="dark"] body.rk{--bg:#1A0E14;--paper:#24151D;--ink:#F9EDE3;--muted:#C4B0A8;--line:#3B2932;--shadow:rgba(0,0,0,.55);--p:#FF6040;--c:#FF8A6B;--cs:#3A1E17;--on-proj:#FFFFFF;--on-accent:#1A0E14;--violet:#C9A0E6;--gold:#E2B456}
+/* Rupeek: gold at home. Warm cream, the orange-red of the rupee mark, the purple of the wordmark */
+body.rk :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b,.tbar b,.try h3){font-weight:600;letter-spacing:-.025em}
+body.rk .head h1{line-height:1.04}
+body.rk .bn{color:var(--c)}
+body.rk .tab{background:#C5361B;color:#fff}
+body.rk .head{border-top:0;position:relative;overflow:hidden}
+body.rk .head:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#EF4121,#D43855 55%,#713990)}
+body.rk .kpi:nth-child(2) b{color:var(--violet)}
+body.rk .plan div,body.rk .probs div,body.rk.air .kpis,body.rk.air .later,body.rk.air .card,body.rk.air .next a,body.rk.air .tablewrap,body.rk .measure{border-top-color:var(--ink)}
+body.rk .plan .when{color:var(--violet)}
+body.rk .collage .slip-card{color:#2C1324;border-color:#2C1324;background:#FFFDF8}
+body.rk .says.bk{background:#F6E6C2}
+body.rk .says.ap{background:#FBDACD;border-top:2px dashed #C5361B}
+body.rk .slip-foot{color:#6E5A61}
+/* BRAND END */
 </style>
 </head>
 <body class="air rk">
@@ -94,7 +110,7 @@ body.rk{--p:#A5163F;--c:#A5163F;--cs:#F9DFE7}
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at Rupeek</h1>
+        <h1>What I’d do in my first 6 months at <span class="bn">Rupeek</span></h1>
         <p class="lede">Some customers repay their gold loan and then struggle to get their gold back. I prototyped an app that says “you can go” only when the payment, the closed loan and the bank branch are all ready.</p>
         <p class="move"><b>The number I’d move:</b> customers who have their gold by the end of the working day after they repay.</p>
         <div class="links">
@@ -104,7 +120,7 @@ body.rk{--p:#A5163F;--c:#A5163F;--cs:#F9DFE7}
       </div>
       <div class="collage">
         <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 178, 168 200 M151 189 L170 202 L148 206"/></svg></div>
-        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: you can go, with the visit time, the address, who should come and what to bring" width="680" height="1424"></a>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: you can go, with the visit time, the address, who should come and what to bring" width="680" height="1426"></a>
         <figure class="slip"><div class="slip-card">
           <div class="says bk"><span>The customer has</span><b>A slot for 11 am</b></div>
           <div class="says ap"><span>The branch has</span><b>No word yet</b></div>
@@ -169,7 +185,7 @@ body.rk{--p:#A5163F;--c:#A5163F;--cs:#F9DFE7}
 <section>
   <h2>The prototype</h2>
   <div class="pshot">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: something changed, don’t travel for 11 am, with three new times held for the customer" width="680" height="1424"></a>
+    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: something changed, don’t travel for 11 am, with three new times held for the customer" width="680" height="1426"></a>
     <div>
       <p>Follow one customer from “I want to pay” to gold in hand. Before paying, they see the full amount and what to bring. Until all three checks are true, the app says “don’t travel yet”. The final “you can go” comes on the morning of the visit.</p>
       <p>Then make things go wrong: the bank doesn’t answer, the vault can’t open that morning, or the app can’t close the loan. Silence never counts as a yes, and the clock runs from the moment the customer pays.</p>
@@ -177,7 +193,7 @@ body.rk{--p:#A5163F;--c:#A5163F;--cs:#F9DFE7}
       <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
     </div>
   </div>
-  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The branch’s list for tomorrow: four visits, each answered with ready, gold isn’t here or vault can’t open" width="2160" height="1172"></a><figcaption>The second tab: the branch’s list for tomorrow. Every loan number and time in it is made up.</figcaption></figure>
+  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The branch’s list for tomorrow: four visits, each answered with ready, gold isn’t here or vault can’t open" width="2160" height="848"></a><figcaption>The second tab: the branch’s list for tomorrow. Every loan number and time in it is made up.</figcaption></figure>
   <p class="fine" style="margin-top:16px">A concept I built to show the idea, not Rupeek’s real product or data. It hasn’t been tested with customers or bank staff.</p>
 </section>
 
