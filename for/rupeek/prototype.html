@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Rupeek concept: don’t travel until it’s ready | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Rupeek: a customer who has repaid a gold loan is told to travel only when the payment, the closed loan and the bank branch are all ready.">
+<style>
+@font-face{font-family:Anek;src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-display:swap}
+/* pink is the paper Indian jewellers fold gold in; the red thread ties it */
+:root{--back:#F6DCE4;--paper:#EFB9CB;--fold:#E29DB5;--screen:#fff;--mist:#FBF0F3;--rule:#EBCFD8;--rule2:#C996A9;--ink:#3B0F2B;--soft:#74485F;--thread:#C2183F;--go:#0C6A4A;--gobg:#D6EEE2;--wait:#FBE3A6;--waitink:#523A00;--bad:#FBD3CB;--badink:#7A1E10;--gold:#D9A21B;--f:Anek,system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--back);color:var(--ink);font:18px/1.45 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:not(:disabled):active{transform:scale(.98)}
+:is(button,a):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font-size:clamp(36px,5vw,58px);line-height:.98;letter-spacing:-.03em;font-weight:750;margin:0;text-wrap:balance}
+header p{margin:10px 0 0;max-width:56ch;color:var(--soft)}
+header a{color:inherit}
+.tabs{display:flex;gap:26px;border-bottom:1.5px solid var(--rule2);margin:18px 0 22px}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:10px 0;font-weight:600;color:var(--soft);min-height:44px;margin-bottom:-1.5px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--thread)}
+.pickers{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:600;font-size:16px;padding:0;margin-bottom:6px;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:1.5px solid var(--rule2);background:none;border-radius:10px;padding:7px 13px;font-size:16.5px;line-height:1.2;min-height:44px;text-align:left}
+.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* the thread: five moments, with the clock starting at the knot where the customer pays */
+.thread{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 26px;padding:0;position:relative}
+.thread:before{content:"";position:absolute;left:10%;right:10%;top:15px;height:3px;background:var(--rule2)}
+.thread i{position:absolute;left:10%;top:15px;height:3px;background:var(--thread);transition:width .35s}
+.thread li{position:relative;text-align:center}
+.thread button{background:none;border:0;width:100%;padding:0 4px 6px;line-height:1.2;font-size:16px;min-height:44px}
+.thread button:before{content:"";display:block;width:20px;height:20px;border-radius:50%;margin:6px auto 9px;background:var(--back);border:3px solid var(--rule2);position:relative;z-index:1}
+.thread .past button:before{background:var(--thread);border-color:var(--thread)}
+.thread button[aria-current=step]:before{background:#fff;border:6px solid var(--thread);width:28px;height:28px;margin:2px auto 5px}
+.thread b{display:block;font-weight:650}.thread span{color:var(--soft);font-size:15px}
+.stage{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.phone{width:340px;max-width:100%;height:712px;border:3px solid var(--ink);border-radius:38px;background:var(--screen);overflow:hidden;display:flex;flex-direction:column}
+.stat{height:34px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 3px;font-size:14px;font-weight:600}
+.nav{height:42px;flex:none;display:flex;align-items:center;padding:0 20px;font-weight:650;font-size:19px}
+.app{position:relative;flex:1;overflow:auto;padding:2px 18px 18px;scrollbar-width:none}.app::-webkit-scrollbar{display:none}
+.big{font-size:39px;line-height:.98;letter-spacing:-.03em;font-weight:750;margin:0;text-wrap:balance}
+.sub{margin:8px 0 0;font-size:16.5px;line-height:1.35;color:var(--soft)}
+.face{margin:0 -18px 14px;padding:14px 18px 18px;position:relative}
+.face.wait{background:var(--wait);color:var(--waitink)}.face.wait .sub{color:inherit}
+.face.go{background:var(--go);color:#fff}.face.go .sub{color:#fff}.face.soon{background:var(--gobg);color:#0A4A34}.face.soon .sub{color:inherit}
+.face.bad{background:var(--bad);color:var(--badink)}.face.bad .sub{color:inherit}
+.pk{display:block;width:118px;height:92px;margin:0 0 8px -4px}
+.kv{margin:0;font-size:16.5px}
+.kv div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font-weight:600;text-align:right}
+.kv .tot{border-bottom:2px solid var(--ink);font-size:20px}.kv .tot dt{color:var(--ink);font-weight:600}
+.app p{margin:0 0 6px;font-size:16.5px;line-height:1.35}
+.app .h{font-weight:650;font-size:17px;margin:18px 0 5px}
+.tick{list-style:none;margin:0;padding:0;font-size:16.5px}
+.tick li{padding:4px 0 4px 26px;position:relative;line-height:1.3}
+.tick li:before{content:"";position:absolute;left:4px;top:7px;width:13px;height:7px;border:solid var(--go);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.tick.bring li:before{border:0;transform:none;width:7px;height:7px;border-radius:50%;background:var(--thread);left:5px;top:10px}
+.cta{width:100%;border:0;background:var(--ink);color:#fff;border-radius:12px;min-height:50px;font-weight:650;font-size:17.5px;margin-top:14px;padding:9px 12px;line-height:1.2}
+.cta:disabled{background:#B798A6}
+.cta.two{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.plain{width:100%;border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:16.5px;margin-top:2px}
+.slots{display:grid;gap:6px}
+.slots button{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid var(--rule2);border-radius:12px;background:none;min-height:44px;padding:2px 14px;font-weight:600;font-size:16.5px;text-align:left}
+.slots button span{font-weight:400;color:var(--soft);font-size:15px}
+.slots button[aria-pressed=true]{border-color:var(--ink);background:var(--mist);box-shadow:inset 0 0 0 1px var(--ink)}
+.tip{background:var(--mist);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:16px;line-height:1.35}
+.items{display:grid;gap:7px}
+.items button{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;border:1.5px solid var(--rule2);border-radius:12px;background:none;min-height:50px;padding:4px 14px 4px 12px;text-align:left;font-size:16.5px;font-weight:600}
+.items button span{font-weight:400;color:var(--soft)}
+.items button i{width:24px;height:24px;border:2px solid var(--rule2);border-radius:6px;position:relative}
+.items button[aria-pressed=true] i{background:var(--go);border-color:var(--go)}
+.items button[aria-pressed=true] i:after{content:"";position:absolute;left:5px;top:4px;width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.side h2{font-size:clamp(25px,2.8vw,32px);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance;font-weight:700}
+.side>div>p{margin:0;color:var(--soft);max-width:54ch}
+.three{list-style:none;margin:26px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.three li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--rule2);padding:11px 0;line-height:1.25}
+.three b{font-weight:650}.three small{display:block;font-size:15.5px;color:var(--soft)}
+.three em{font-style:normal;font-weight:600;font-size:16px;text-align:right}
+.three i{width:30px;height:30px;border-radius:50%;border:2.5px dashed var(--rule2);position:relative;transition:background-color .3s,border-color .3s}
+.three .y i{background:var(--go);border:2.5px solid var(--go)}
+.three .y i:after{content:"";position:absolute;left:6px;top:7px;width:13px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.three .n i{background:var(--thread);border:2.5px solid var(--thread)}
+.three .n i:after{content:"";position:absolute;left:6px;top:11px;width:13px;height:3px;background:#fff}
+.side .cap{font-size:16px;color:var(--soft);margin:28px 0 0;font-weight:600}
+.lock{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-width:400px}
+.lock>span{font-size:16px;color:var(--soft)}
+.lock div{background:#fff;border-radius:14px;padding:10px 14px;line-height:1.3;font-size:16.5px}
+.lock b{display:block}
+.ev{margin:22px 0 0;padding:0 0 0 20px;color:var(--soft);font-size:16.5px;max-width:56ch}.ev li{margin-bottom:6px}
+.banner{background:var(--wait);color:var(--waitink);border-radius:10px;padding:9px 14px;margin:0 0 18px;font-size:16.5px}
+.sheet{background:#fff;border-radius:6px;padding:clamp(16px,3vw,32px)}
+.sheet h2{font-size:28px;letter-spacing:-.02em;margin:0 0 4px;line-height:1.1}
+.sheet p{margin:0 0 14px;color:var(--soft);max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th{font-weight:500;color:var(--soft);font-size:15.5px;text-align:left;vertical-align:bottom;line-height:1.2;padding:6px 10px 6px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);height:58px;line-height:1.25}
+td b{font-weight:650}
+.yn{display:inline-flex;border:1.5px solid var(--rule2);border-radius:10px;overflow:hidden}
+.yn button{border:0;background:none;min-height:44px;padding:0 13px;font-weight:600;font-size:16px;white-space:nowrap}
+.yn button+button{border-left:1.5px solid var(--rule2)}
+.yn button[aria-pressed=true]{background:var(--go);color:#fff}.yn button+button[aria-pressed=true]{background:var(--thread)}
+.yn button:disabled{cursor:default}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:14px}
+.top b{background:var(--wait);color:var(--waitink);padding:4px 12px;border-radius:8px;font-weight:650}
+.intro{margin:0 0 18px;max-width:72ch;color:var(--soft)}
+#left{margin:16px 0 0}
+#after h2{font-size:23px;margin:28px 0 8px;letter-spacing:-.02em}
+.res{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.res li{display:grid;grid-template-columns:210px 1fr;gap:4px 20px;padding:11px 0;border-bottom:1px solid var(--rule2);line-height:1.35}
+.res span{color:var(--soft)}.res b{font-weight:650}.res .g{color:var(--go)}.res .r{color:var(--thread)}
+.cut{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
+.cut .cta{width:auto;margin:0;padding:9px 22px}.cut p{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin-top:34px;border-top:1.5px solid var(--ink);padding-top:22px}
+.pair h2{font-size:23px}.pair ul{margin:8px 0 0;padding-left:20px}.pair li{margin-bottom:7px}
+footer{margin-top:28px;font-size:16px;color:var(--soft);max-width:92ch}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.enter{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:820px){.stage,.pair{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}.thread{margin-left:-8px;margin-right:-8px}.thread button{font-size:14px;padding:0 2px}.thread span{font-size:13.5px}}
+@media(max-width:640px){.res li{grid-template-columns:1fr}.yn{display:flex}.yn button{flex:1;padding:4px 6px;white-space:normal;line-height:1.1}.sheet td{display:inline-block!important;padding-right:14px!important}.sheet td:last-child{display:block!important}.sheet table,.sheet tbody,.sheet tr,.sheet td{display:block}.sheet thead{display:none}.sheet tr{padding:12px 0;border-bottom:1px solid var(--rule)}.sheet td{border:0;height:auto;padding:3px 0}.sheet td[data-l]:before{content:attr(data-l) ": ";color:var(--soft)}.cut .cta{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Don’t travel until it’s ready</h1><p>A customer has repaid a gold loan and wants the jewellery back. The app says “you can go” only when the payment, the closed loan and the bank branch are all ready.</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-controls="cust" aria-selected="true">The customer’s app</button>
+  <button role="tab" id="t2" aria-controls="team" aria-selected="false">The branch’s list for tomorrow</button>
+</div>
+<section id="cust" role="tabpanel" aria-labelledby="t1">
+  <div class="pickers" id="pickers"></div>
+  <ol class="thread" id="thread"></ol>
+  <div class="stage">
+    <div class="phone"><div class="stat"><span id="clock"></span><span>82%</span></div><div class="nav" id="nav"></div><div class="app" id="app" tabindex="-1"></div></div>
+    <div class="side"><div aria-live="polite"><h2 id="wt"></h2><p id="wp"></p></div><div id="more"></div></div>
+  </div>
+</section>
+<section id="team" role="tabpanel" aria-labelledby="t2" hidden>
+  <p class="banner">Every loan number, time and branch here is made up. None of it is Rupeek’s or a bank’s data.</p>
+  <p class="intro">This is all the officer sees: once a day, after signing in, for their own branch. It can’t be forwarded, and it’s gone once the visits are over. Answer a few, leave one blank, then skip to 6 pm.</p>
+  <div class="sheet">
+    <div class="top"><h2>Gold to hand back on Tue 12 Jan</h2><b>Answer by 6 pm today</b></div>
+    <table><thead><tr><th>Visit</th><th>Loan</th><th>Can you hand it over at that time?</th></tr></thead><tbody id="rows"></tbody></table>
+    <p id="left" aria-live="polite"></p>
+  </div>
+  <div class="cut"><button class="cta" id="cut">Skip to 6 pm</button></div>
+  <div id="after" aria-live="polite"></div>
+  <div class="pair">
+    <div><h2>Why a tap would be worth it to the branch</h2><ul><li>One list a day, not a call for each customer.</li><li>Fewer people arriving for gold that isn’t ready.</li><li>A wrong “ready” is counted, so the list stays honest.</li></ul><p style="margin-top:10px">It still needs the bank to agree first. That’s the biggest open question in this idea.</p></div>
+    <div><h2>When to stop</h2><ul><li>Few customers wait past the next working day: fix those by hand and don’t build this.</li><li>The bank won’t agree to a daily cut-off, or most lists go unanswered.</li><li>Branches are ready, but there aren’t enough slots: that’s a staffing problem, not an app one.</li></ul></div>
+  </div>
+</section>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with Rupeek or any bank. The bank, branch, people, amounts and dates are invented. “As reviewers describe it” is rebuilt from public Play Store reviews. I haven’t taken a loan with Rupeek or seen these screens myself.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CASES={ok:'Everything is ready',quiet:'The bank doesn’t answer',vault:'The vault can’t open that morning',stuck:'The app can’t close the loan'};
+var M=[['Before paying','Mon 10:20 am','10:20'],['Just paid','Mon 12:05 pm','12:05'],['That evening','Mon 6:30 pm','6:30'],['Next morning','Tue 9:15 am','9:15'],['At the branch','','11:04']];
+var SL=['Tue 12 Jan, 11 am','Tue 12 Jan, 3 pm','Wed 13 Jan, 11 am'];
+var S={c:'ok',mode:'fix',m:0,slot:0,ns:-1,it:[0,0,0],x:'',show:0};
+/* the jeweller's packet: tied, tagged when ready, open at the end */
+function pk(o){var P='<path d="M10 22 L56 8 L108 20 L112 74 L62 88 L12 76Z" fill="#EFB9CB"/><path d="M10 22 L60 40 L108 20 M60 40 L62 88" fill="none" stroke="#D489A3" stroke-width="1.6"/><path d="M10 22 L60 40 L108 20 L56 8Z" fill="#F7D3DF"/>';
+ var T='<path pathLength="1" d="M11 50 C40 62 82 62 110 47" fill="none" stroke="#C2183F" stroke-width="3" stroke-linecap="round"/><path pathLength="1" d="M56 8 C57 30 60 60 62 88" fill="none" stroke="#C2183F" stroke-width="3" stroke-linecap="round"/>';
+ if(o==='open')return '<svg class="pk" viewBox="0 0 122 96" role="img" aria-label="An open packet with two bangles and a chain"><path d="M4 60 L40 34 L88 34 L118 58 L84 90 L34 92Z" fill="#EFB9CB"/><path d="M40 34 L60 62 L88 34 M60 62 L34 92 M60 62 L84 90" fill="none" stroke="#D489A3" stroke-width="1.6"/><g fill="none" stroke="#D9A21B"><ellipse cx="50" cy="50" rx="21" ry="17" stroke-width="5"/><ellipse cx="68" cy="56" rx="21" ry="17" stroke-width="5"/><path d="M34 74 q8 9 18 4 t18 1 t16 -4" stroke-width="3.500" stroke-dasharray="1 4.500" stroke-linecap="round"/></g></svg>';
+ return '<svg class="pk" viewBox="0 0 122 96" role="img" aria-label="A folded pink packet tied with red thread">'+P+'<g>'+T+'</g>'+(o==='go'?'<circle cx="61" cy="55" r="15" fill="#fff"/><path d="M54 55l5 5 9-10" fill="none" stroke="#0C6A4A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M61 55c-8-9-15-5-11 0s8 2 11 0c8-9 15-5 11 0s-8 2-11 0" fill="none" stroke="#C2183F" stroke-width="2.600"/>')+'</svg>'}
+function face(c,p,h,s){return '<div class="face '+c+' enter">'+(p?pk(p):'')+'<h3 class="big">'+h+'</h3><p class="sub">'+s+'</p></div>'}
+function kv(a){return '<dl class="kv">'+a.map(function(x){return '<div'+(x[2]?' class="tot"':'')+'><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'}
+var BRING='<p class="h">Bring with you</p><ul class="tick bring"><li>Photo ID, the original</li><li>Your original pledge card, given with the loan</li></ul>';
+function day(s){return s.split(',')[0]}function hr(s){return s.split(', ')[1]}
+function cur(){var s=SL[S.slot];if(S.c==='quiet'&&S.m>=3&&S.slot===0)s=SL[1];if(S.c==='vault'&&S.ns>=0)s=NS[S.ns];return s}
+var CALL='<div class="tip enter"><b>We’ll call you within the hour.</b> The number will match the one shown in this app. We’ll never ask for an OTP, a PIN or a payment.</div>';
+var NS=['Tue 12 Jan, 1 pm','Tue 12 Jan, 4 pm','Wed 13 Jan, 10 am'];
+/* returns nav, screen, title, text, checks [payment, loan, branch], lock?, evidence */
+function now(){var m=S.m,P='Rebuilt from what reviewers describe, not from Rupeek’s real screens.';
+ if(m===0)return ['My loan','<div class="face bad"><h3 class="big">Something went wrong</h3><p class="sub">We couldn’t close your loan. Please contact customer care.</p></div>'+kv([['Loan','ending 2041'],['Amount due','₹1,83,700']])+'<button class="cta" disabled>Close loan</button>','The first step is often the hardest','The customer wants to pay, and is sent to a phone line.',0,0,['11 of 28 reviewers couldn’t start or finish closing the loan. They describe an app error, a call-back that never came, or no slot.',P]];
+ if(m===1)return ['My loan',face('wait','','Payment received','Your loan manager will contact you.')+kv([['Paid','₹1,83,700'],['Next step','Not shown']]),'Paid, and no date','The money has gone, and nothing says what happens next.',0,0,['5 reviewers had paid or closed the loan and didn’t have the gold back.',P]];
+ if(m<4)return ['My loan',face('go','','Slot booked','Tue 12 Jan, 11 am, Lake Road branch')+kv([['Branch ready?','Not shown'],['Change slot','Call customer care']]),'A slot isn’t the same as ready','The screen looks finished. Nobody has asked the branch.',0,0,['Reviewers found out at the branch that something was missing.',P]];
+ return ['My loan',face('go','','Slot booked','Tue 12 Jan, 11 am, Lake Road branch')+kv([['Branch','“Nothing received yet”'],['Customer care','“It will take time”']]),'The customer finds out at the counter','The trip, the leave and the wait have already happened.',0,0,['5 of 28 reviews are about the visit itself. One waited up to 3 hours for a code. One had nobody arrive for 5 hours.',P]]}
+function fix(){var m=S.m,c=S.c,s=SL[S.slot],L=1;
+ if(m===0&&c==='stuck')return ['Get my gold back',face('wait','tied','We’ll fix this for you','The app can’t take this payment yet. We’ve opened a request, so you don’t need to call.')+kv([['Money taken','None'],['Extra interest','Shown before you pay'],['Looking after this','Gold return team'],['We’ll write by','1 pm today']])+(S.x==='call'?CALL:'<button class="cta two" data-x="call">Ask for a call instead</button>'),'The app fails, but the request doesn’t','When closing goes wrong, the app opens the request itself, with one owner and a time.',[0,0,0],0,['11 of 28 reviewers got stuck at this step.','The customer sees one owner. The team sees the detail.']];
+ if(m===0)return ['Get my gold back',kv([['Loan amount','₹1,80,000'],['Interest up to today','₹2,520'],['Closing charge, with GST','₹1,180'],['If you pay today','₹1,83,700',1]])+'<ul class="tick" style="margin-top:8px"><li>Pay today and there’s nothing more to pay at the branch</li><li>We found no other loan on this gold</li></ul><p class="h">Which visit would you like?</p><div class="slots">'+SL.map(function(x,i){return '<button data-slot="'+i+'" aria-pressed="'+(S.slot===i)+'">'+day(x)+'<span>'+hr(x)+'</span></button>'}).join('')+'</div>'+'<button class="cta" data-go="1">Pay and ask for this visit</button><p style="margin:8px 0 0;font-size:15.5px;color:var(--soft)">It’s a request. We’ll tell you when it’s confirmed.</p>','Everything, before paying','The full amount, anything that could block the gold, and a visit the customer asks for but doesn’t yet have.',[0,0,0],0,['Some reviewers mention charges they only heard about later.','The charges here are examples. The real ones depend on the lender and the scheme.']];
+ if(m===1)return ['Get my gold back',face('wait','tied','Don’t travel yet','We’ve received ₹1,83,700. We’re checking that the branch is ready for you.')+kv([['Your loan',c==='stuck'?'Being closed':'Closed'],['Visit, not confirmed yet',s],['We’ll write by','7 pm today'],['Looking after this','Gold return team']])+BRING+(S.x==='call'?CALL:'<button class="plain" data-x="call">Ask for a call</button>'),'Waiting is a real step, with a time on it','A requested visit never looks like a confirmed one.',[1,c==='stuck'?0:1,0],0,['The clock starts now, when the customer pays. Nobody can reset it.',c==='stuck'?'The gold return team fixed the closing problem and sent a payment link.':'No “call customer care”. One owner, one time.']];
+ if(m===2&&c==='quiet')return ['Get my gold back',face('wait','tied','Still don’t travel yet','The branch hasn’t answered. We won’t send you there until it does.')+kv([['Visit, not confirmed',s],['We’ll write by','9:15 am tomorrow'],['Looking after this','Team manager']])+'<p class="h">If there’s still no answer</p><p>We’ll move your visit, and you’ll choose a new time before anyone else.</p>','Silence is never a yes','No answer by the 6 pm cut-off counts as “not ready”.',[1,1,2],L,['A manager takes over the same evening.','If the visit still isn’t confirmed by the end of the next working day, it counts as a miss.']];
+ var go=cur();
+ if(m===2)return ['Get my gold back',face('soon','tied','Ready for tomorrow','Wait for our message at 9:15 am before you leave. We check once more that morning.')+kv([['Your visit',go],['Branch','Lake Road, North Bank'],['Checked','Today, 6:10 pm']])+BRING,'Ready, but not “go” yet','The branch has said yes for tomorrow. Only the morning check can say “you can go”.',[1,1,1],L,['The officer answers for the actual time: is the packet here, and can the vault be opened then?','Vaults have holidays, audits and staff on leave, so a yes from last night can change.']];
+ if(m===3&&(c!=='vault'||(S.ns>=0&&(S.x==='ok'||S.x==='lost'||S.x==='move')))){
+  var moved=(c==='quiet'&&S.slot===0),e=hr(go).split(' ');
+  return ['Get my gold back',face('go','go','You can go',go+'<br>Checked at 9:10 am. This is the final check.')+(moved?'<p><b>Your visit moved to 3 pm.</b> The branch confirmed it this morning.</p>':'')+kv([['Go to','12 Lake Road, North Bank'],['Arrive',e[0]+':00 to '+e[0]+':20 '+e[1]],['Who','You, in person'],['Ask for','The gold loan officer']])+'<p class="h">Bring the originals</p><p>Photo ID, and the pledge card you got with the loan</p>'+(S.x==='lost'?'<div class="tip enter"><b>Don’t leave yet.</b> The bank may need another form, or may not allow someone else to collect. We’ll call you within the hour.</div>':'<button class="plain" data-x="lost">Lost the card, or can’t come yourself?</button>')+(S.x==='move'?'<div class="tip enter">You keep this visit until a new one is confirmed.</div>':'<button class="plain" style="margin-top:0" data-x="move">Choose another time</button>'),moved?'Late, but the customer didn’t waste a trip':'One final answer, with everything needed for the trip','“You can go” needs a matched payment, a closed loan and a yes from the officer on duty, checked that morning.',[1,1,1],L,moved?['The gold is still on track for the end of the next working day.']:['It replaces last night’s message, so there’s only ever one answer on the screen.','Who may collect, and what they must bring, is always the lender’s rule.']]}
+ if(m===3)return ['Get my gold back',face('bad','tied','Something changed','Don’t travel for '+hr(s)+'. The branch can’t open the vault at that time.')+'<p class="h" style="margin-top:0">You choose first</p><p>The branch has confirmed these times. Choose by 10 am, or we’ll call you.</p><div class="slots">'+NS.map(function(x,i){return '<button data-ns="'+i+'" aria-pressed="'+(S.ns===i)+'">'+day(x)+'<span>'+hr(x)+'</span></button>'}).join('')+'</div><button class="cta" data-x="ok"'+(S.ns<0?' disabled':'')+'>'+(S.ns<0?'Choose a time':'Take '+NS[S.ns])+'</button>','They heard before they left home','The reason is in plain words, and they pick before anyone else.',[1,1,2],L,['The clock keeps running from the payment, so moving a visit can’t hide the delay.']];
+ if(S.x==='done'||S.x==='saved')return ['Get my gold back',face('go','open','Your gold is back with you','Loan ending 2041 is closed.')+kv([['Paid','Mon 11 Jan, 12:05 pm'],['Gold in hand',day(go)+', '+hr(go).replace(/^(\d+) /,'$1:20 ')],['Your loan','Closed']])+'<p class="h">Keep your closing letter</p><p>It’s your proof that the loan is finished.</p><button class="cta two" data-x="saved">'+(S.x==='saved'?'Saved to your phone':'Save the letter')+'</button>','This is the moment that counts','Not “loan closed” and not “visit done”. The gold is in the customer’s hands.',[1,1,1],0,['Main measure: of customers who repay in full, how many have their gold by the end of the next working day.']];
+ if(S.x==='no')return ['Get my gold back',face('bad','tied','Don’t sign yet','Stay with the officer. Your packet shouldn’t leave the counter.')+kv([['We’ll call you in','10 minutes'],['Looking after this','Gold return team'],['The bank’s complaint desk','In Help']])+'<button class="plain" data-x="">Back to the list</button>','A way to say no','The customer can stop before confirming, and a person calls back.',[1,1,1],0,['The app gives a role and a call back. It never shows a staff member’s own number.']];
+ var n=S.it[0]+S.it[1]+S.it[2];
+ return ['Get my gold back','<h3 class="big" style="font-size:33px;margin-bottom:6px">Check your gold first</h3><p>Compare each piece with your gold certificate. Ticking is only for you. Nothing is signed until the last button.</p>'+(!S.show?'<button class="cta two" data-show="1">I’m at the counter: show my items</button><p style="margin-top:10px;color:var(--soft)">Your items stay hidden until you ask, in case someone is looking at your phone.</p>':'<div class="items" style="margin-top:12px">'+[['Bangle','11.2 g'],['Bangle','11.3 g'],['Chain','8.6 g']].map(function(x,i){return '<button data-it="'+i+'" aria-pressed="'+!!S.it[i]+'"><i></i>'+x[0]+'<span>'+x[1]+'</span></button>'}).join('')+'</div>'+kv([['Total on the certificate','31.1 g']]))+'<button class="cta" data-x="done"'+(n<3?' disabled':'')+'>'+(n<3?n+' of 3 checked':'I have my gold: confirm')+'</button><button class="cta two" data-x="no">Something’s wrong: get help</button>','The branch is expecting this customer','No code to wait for. The customer checks first and confirms last.',[1,1,1],0,['Under RBI’s rules only the lender’s own staff handle pledged gold, so the bank does the hand-over.','The ID checks are the lender’s, and this doesn’t change them.']]}
+var CK=[['Payment matched','The money has reached the right loan'],['Loan closed','The lender has closed it'],['Branch ready','The officer on duty has the packet and can open the vault']];
+function og(n,l,o,v){return '<fieldset><legend>'+l+'</legend><div class="opts">'+Object.keys(o).map(function(k){return '<button data-'+n+'="'+k+'" aria-pressed="'+(v===k)+'">'+o[k]+'</button>'}).join('')+'</div></fieldset>'}
+function render(){var F=S.mode==='fix',r=F?fix():now(),m=S.m,g=cur();
+ $('pickers').innerHTML=og('mode','Show the app',{fix:'With this idea',now:'As reviewers describe it'},S.mode)+(F?og('case','What happens',CASES,S.c):'');
+ var t=F?hr(g):'11 am',dd=F?day(g).slice(0,3):'Tue';
+ $('thread').innerHTML='<i style="width:'+(m*20)+'%"></i>'+M.map(function(x,i){return '<li class="'+(i<m?'past':'')+'"><button data-m="'+i+'"'+(i===m?' aria-current="step"':'')+'><b>'+x[0]+'</b><span>'+(i===4?dd+' '+t.replace(/^(\d+) /,'$1:04 '):x[1])+'</span></button></li>'}).join('');
+ $('clock').textContent=m===4?t.replace(/^(\d+) .*/,'$1:04'):M[m][2];
+ $('nav').textContent=r[0];$('app').innerHTML=r[1];$('app').scrollTop=0;$('wt').textContent=r[2];$('wp').textContent=r[3];
+ var h='';
+ if(r[4])h+='<p class="cap">What has to be true before the app says go</p><ul class="three" style="margin-top:8px">'+CK.map(function(x,i){var v=r[4][i];return '<li class="'+(v===1?'y':v===2?'n':'')+'"><i></i><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><em>'+(v===1?'Yes':v===2?'No':'Not yet')+'</em></li>'}).join('')+'</ul>';
+ if(r[5])h+='<div class="lock"><span>What shows on the locked phone. It never mentions the gold, the place or the time.</span><div><b>Your loan app</b>You have an update. Open the app to read it.</div></div>';
+ h+='<ul class="ev">'+r[6].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';$('more').innerHTML=h}
+function reset(){S.x='';S.it=[0,0,0];S.show=0}
+$('cust').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset,sc=null;
+ if(d.mode){S.mode=d.mode;reset()}else if(d.case){S.c=d.case;S.ns=-1;S.slot=0;reset();if(S.c==='stuck')S.m=0;else if(S.c==='quiet')S.m=2;else if(S.c==='vault')S.m=3}
+ else if(d.m){S.m=+d.m;if(S.m<3)S.ns=-1;reset();if(S.m===4&&S.c==='vault'&&S.ns<0)S.ns=0}
+ else if(d.slot){S.slot=+d.slot;sc=1}else if(d.ns){S.ns=+d.ns;sc=1}else if(d.show){S.show=1;sc=1}else if(d.it){S.it[+d.it]^=1;sc=1}else if(d.go){S.m=1;reset()}else if('x' in d){S.x=d.x;if(d.x==='call'||d.x==='move'||d.x==='lost'||d.x==='saved')sc=1}else return;
+ var y=$('app').scrollTop,k=Object.keys(d)[0],q=k?'[data-'+k+'="'+d[k]+'"]':'';render();if(sc){$('app').scrollTop=y;[].forEach.call($('app').querySelectorAll('.enter'),function(n){n.classList.remove('enter')});var tp=$('app').querySelector('.tip');if(tp&&d.x)$('app').scrollTop=tp.offsetTop+tp.offsetHeight}
+ var f=q&&$('cust').querySelector(q);if(f&&!f.disabled)f.focus({preventScroll:true})});
+/* branch list: the officer only sees loans that are paid and closed */
+var R=[['11 am','2041'],['11:30 am','3187'],['2 pm','4412'],['3 pm','1976']],A=[1,0,0,0],CL=0,O=['','Ready','Gold isn’t here','Vault can’t open'];
+function rows(){var n=A.filter(function(a){return !a}).length;
+ $('rows').innerHTML=R.map(function(r,i){return '<tr><td><b>'+r[0]+'</b></td><td>ending '+r[1]+'</td><td><div class="yn" role="group" aria-label="Loan ending '+r[1]+'">'+[1,2,3].map(function(v){return '<button data-r="'+i+'" data-v="'+v+'" aria-pressed="'+(A[i]===v)+'"'+(CL?' disabled':'')+'>'+O[v]+'</button>'}).join('')+'</div></td></tr>'}).join('');
+ $('left').textContent=CL?'Closed at 6 pm.':n?n+' to answer. You can change an answer until 6 pm.':'All answered. You can change an answer until 6 pm.';
+ $('cut').textContent=CL?'Go back to before 6 pm':'Skip to 6 pm';
+ $('after').innerHTML=CL?'<h2>What happens next, without the officer</h2><ul class="res">'+R.map(function(r,i){var a=A[i];return '<li><span>'+r[0]+', ending '+r[1]+'</span><div><b class="'+(a===1?'g':'r')+'">'+(a===1?'Ready for tomorrow.':'Don’t travel yet.')+'</b> '+(a===1?'The branch is asked once more at 9 am, then the customer hears “you can go”.':a===2?'The team finds the packet first, then offers a time.':a===3?'The customer gets first pick of times when the vault can open.':'No answer counts as no. A manager calls the branch now.')+'</div></li>'}).join('')+'<li><span>12 noon, ending 2290</span><div><b class="r">Don’t travel yet.</b> The payment is still being checked, so the branch was never asked.</div></li></ul>':''}
+$('rows').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.r,v=+b.dataset.v;A[i]=A[i]===v?0:v;rows();$('rows').querySelector('[data-r="'+i+'"][data-v="'+v+'"]').focus()});
+$('cut').addEventListener('click',function(){CL^=1;rows()});
+function tab(n){$('cust').hidden=n!==1;$('team').hidden=n!==2;$('t1').setAttribute('aria-selected',n===1);$('t2').setAttribute('aria-selected',n===2)}
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
+render();rows();if(location.hash==='#team')tab(2);
+})();
+</script>
+</body>
+</html>
