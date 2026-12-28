@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lowe’s concept: when an installation can’t finish | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Lowe’s India’s product teams: one shared answer when an appliance installation can’t finish.">
+<style>
+@font-face{font-family:RD;src:url(fonts/rhd.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:RT;src:url(fonts/rht.woff2) format("woff2");font-weight:300 700;font-display:swap}
+/* the case is a job tag wired to the appliance, and the days are read off a tape measure */
+:root{--back:#E8EAED;--navy:#012169;--navy2:#0A2F86;--ink:#121A2E;--soft:#4B556B;--rule:#C3C9D4;--tag:#fff;--tape:#FFC81F;--tape2:#F2B400;--red:#C5221F;--go:#17693F;--steel:#8E98A8;--f:RT,system-ui,sans-serif;--d:RD,system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--back);color:var(--ink);font:400 17px/1.48 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:not(:disabled):active{transform:translateY(1px)}
+:is(button,a):focus-visible{outline:3px solid #0B6BD3;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font:800 clamp(34px,4.7vw,54px)/1.02 var(--d);letter-spacing:-.03em;margin:0;text-wrap:balance;max-width:17ch}
+header p{margin:12px 0 0;max-width:62ch;color:var(--soft)}header a{color:inherit}header p.cc{margin-top:6px;font-size:16px;font-weight:600;color:var(--ink)}
+.steps{list-style:none;display:flex;gap:6px;margin:28px 0;padding:0}.steps li{flex:1;min-width:0}
+.steps button{width:100%;border:0;background:none;border-top:5px solid var(--rule);padding:9px 6px 6px 0;text-align:left;font-weight:600;font-size:16px;line-height:1.2;min-height:50px;color:var(--soft)}
+.steps .past button{border-color:var(--navy)}.steps [aria-current=step]{border-color:var(--tape2);color:var(--ink)}
+h2{font:800 clamp(27px,3vw,36px)/1.08 var(--d);letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--soft);max-width:60ch}.lead b{color:var(--ink)}
+.stage{display:grid;grid-template-columns:344px minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+/* phone */
+.phone{width:344px;max-width:100%;min-height:716px;border:3px solid var(--ink);border-radius:38px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.stat{height:34px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 3px;font-size:14px;font-weight:600}
+.app{flex:1;overflow:auto;padding:12px 16px 18px;scrollbar-width:none}.app::-webkit-scrollbar{display:none}
+.app h3{font:800 24px/1.12 var(--d);letter-spacing:-.02em;margin:0 0 4px}.app p{margin:0;font-size:16px;line-height:1.38;color:var(--soft)}
+.lab{font-weight:600;font-size:16px;margin:14px 0 6px}
+.rs{display:grid;gap:6px}
+.r{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--rule);border-radius:8px;background:#fff;min-height:44px;padding:6px 12px;font-weight:600;font-size:16px;line-height:1.2}
+.r i{width:20px;height:20px;border:2px solid var(--soft);border-radius:50%}.r[aria-pressed=true]{border-color:var(--navy);background:#EAEFFA}.r[aria-pressed=true] i{border:6px solid var(--navy)}
+.r.c i{border-radius:5px}.r.c[aria-pressed=true] i{border:2px solid var(--navy);background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/14px no-repeat}
+.r.dg{border-color:var(--red);color:var(--red)}.r.dg i{border-color:var(--red)}
+.btn{min-height:48px;border:1.8px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-weight:600;width:100%;margin-top:10px;padding:8px 14px;line-height:1.2}
+.btn.p,.nx{background:var(--navy);color:#fff}.btn.dgb{background:var(--red);border-color:var(--red);color:#fff;margin:0 0 14px}.btn:disabled{background:#DFE3EA;border-color:#DFE3EA;color:#5B657A;cursor:default}
+.nx{border:0;border-radius:8px;font-weight:600;min-height:50px;padding:9px 20px;margin-top:24px}
+.shot{border-radius:8px;overflow:hidden;border:1.5px solid var(--rule);display:block;width:100%;background:#D9D4C8}
+.shot svg{display:block;width:100%;height:auto}
+.alarm{background:var(--red);color:#fff;border-radius:10px;padding:18px 16px;margin-top:12px}.alarm b{display:block;font:800 27px/1.1 var(--d);letter-spacing:-.02em;margin-bottom:8px}.app .alarm p{color:#fff;font-size:17px}
+.ok{background:#E3F1E9;color:#0F4A2C;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.35}.ok b{display:block}
+/* job tag */
+.tagw{position:relative;padding-top:34px}
+.tagw:before{content:"";position:absolute;left:50%;top:0;width:34px;height:52px;border:3px solid var(--steel);border-bottom:0;border-radius:18px 18px 0 0;transform:translateX(-50%)}
+.tag{position:relative;background:var(--tag);border:1.5px solid var(--ink);padding:44px 20px 18px;clip-path:none;border-radius:4px}
+.tag{--k:30px;clip-path:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,0 100%,0 var(--k));border:0;box-shadow:none}
+.tagw{filter:drop-shadow(0 0 1px var(--ink)) drop-shadow(0 10px 14px rgba(18,26,46,.2))}
+.tag:before{content:"";position:absolute;left:50%;top:9px;width:24px;height:24px;border-radius:50%;background:var(--hole,var(--back));border:5px solid var(--tape2);transform:translateX(-50%)}
+.tag h3{font:800 25px/1.12 var(--d);letter-spacing:-.02em;margin:0 0 2px}
+.tag .id{font-size:15px;color:var(--soft);margin:0 0 10px}
+.tag dl{margin:0}.tag dl>div{border-top:1px solid var(--rule);padding:9px 0;display:grid;grid-template-columns:minmax(0,11ch) minmax(0,1fr);gap:4px 14px}
+.tag dt{color:var(--soft);font-size:16px;line-height:1.3}.tag dd{margin:0;font-weight:600;font-size:16.5px;line-height:1.32}.tag dd small{display:block;font-weight:400;font-size:15.5px;color:var(--soft)}
+.tag s{color:#39435A;font-weight:600;text-decoration-thickness:1.5px;text-decoration-color:var(--red)}
+.app .tagw{--hole:#fff;margin:0 -4px}.app .tag{padding:40px 14px 10px;--k:24px}.app .tag dl>div{grid-template-columns:minmax(0,1fr);gap:0;padding:7px 0}.app .tag h3{font-size:23px}.app .tag dt{font-size:15px}.app .tag dd{font-size:16px}
+/* tape measure */
+.tape{margin-top:30px}
+.strip{position:relative;height:74px;background:linear-gradient(#FFD75A,var(--tape) 22%,var(--tape2));display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:3px 0 0 3px;margin-right:14px}
+.strip:after{content:"";position:absolute;right:-13px;top:-5px;width:13px;height:90px;background:linear-gradient(90deg,#C9D0DB,#8E98A8);border-radius:0 3px 3px 0}
+.dy{position:relative;border-left:2.5px solid var(--ink);padding:29px 0 0 8px;font:800 23px/1 var(--d);min-width:0;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1.2px),rgba(18,26,46,.75) calc(12.5% - 1.2px) 12.5%) 0 0/100% 13px no-repeat}
+.dy span{display:block;font:600 14px/1 var(--f);margin-top:4px}
+.dy.on:after{content:"";position:absolute;left:-10px;top:-13px;border:9px solid transparent;border-top:14px solid var(--red)}
+.marks{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 22px}
+.marks li{border-top:3px solid var(--red);padding-top:8px;font-size:16px;line-height:1.32;color:var(--soft)}.marks b{display:block;color:var(--ink);font-weight:600}
+.marks li.wait{border-top-style:dashed;border-color:var(--steel)}
+/* three views */
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:20px}.seg button{border:1.8px solid var(--navy);background:transparent;color:var(--navy);border-radius:8px;min-height:46px;padding:7px 16px;font-weight:600}.seg [aria-pressed=true]{background:var(--navy);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;margin-top:20px}
+.side h3{font:800 23px/1.15 var(--d);letter-spacing:-.02em;margin:34px 0 8px}.side ul{margin:0;padding:0;list-style:none}.side li{border-top:1px solid var(--rule);padding:11px 0;line-height:1.36}.side li:first-child{border-top:2px solid var(--ink)}
+.say{border-left:5px solid var(--tape2);padding:3px 0 3px 16px;margin:18px 0 0;font-size:18px;line-height:1.42}
+.chk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:26px}.chk>div{border-top:4px solid var(--navy);padding-top:14px}.chk h3{font:800 22px/1.15 var(--d);letter-spacing:-.02em;margin:0 0 8px}.chk ul{margin:0;padding-left:19px;color:var(--soft)}.chk li{margin:5px 0}.chk .no{border-color:var(--steel)}.chk .st{border-color:var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:#fff}
+th,td{text-align:left;padding:12px 15px;border:1px solid var(--rule);line-height:1.34;vertical-align:top}thead th{background:var(--navy);color:#fff;font-weight:600}tbody th{font-weight:600}td{color:var(--soft)}
+.stop{background:var(--tape);padding:16px 18px;margin-top:20px}.stop b{font:800 23px/1.15 var(--d);letter-spacing:-.02em;display:block;margin-bottom:4px}
+footer{margin-top:36px;font-size:16px;color:var(--soft);max-width:92ch}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.enter{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}}
+@media(max-width:820px){.in header p:not(.cc),.in footer{display:none}.in h1{font-size:25px;max-width:none}.in .steps{margin:16px 0 22px}.stage,.two,.chk{grid-template-columns:minmax(0,1fr)}.chk{gap:22px}.phone{justify-self:center}.steps{gap:4px 6px;flex-wrap:wrap}.steps li{flex:1 1 30%}.steps button{font-size:15px;min-height:46px}.marks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.dy{padding-left:4px;font-size:18px}.dy span{font-size:12.5px}.side h3:first-child{margin-top:0}th,td{padding:9px;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>The installer can’t finish. What happens next?</h1><p>One answer, shared by the customer, the store and the call center: why it stopped, who fixes it, who has the case, and when they’ll hear back.</p><p class="cc">Concept by Sreelakshmi Prakash, not affiliated with Lowe’s</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<ol class="steps" id="steps"></ol>
+<main id="v" tabindex="-1"></main>
+<footer>A concept by Sreelakshmi Prakash, not affiliated with Lowe’s. The customer, the case, the dates and the rules shown here are made up, and it hasn’t been tested with customers, store staff or installers. I can’t see Lowe’s own tools, so some of this may exist already.</footer>
+</div>
+<script>
+(function(){
+var ST=['The visit stops','The customer’s answer','Same facts for all','If it’s late','Finish the job','Test it first'];
+var R={
+ valve:{b:'The water valve won’t turn',h:'the water valve behind the washer won’t turn',c:'Your plumber replaces the valve',w:'Your plumber',o:'Plumbing repairs aren’t part of the install',m:'ask',md:1,part:'the water valve',nr:['The doorway and the path in','The space the washer goes in','The outlet']},
+ copper:{b:'The water line is copper',h:'the water line is copper, and we can’t connect to that',c:'Your plumber fits a water line we can connect',w:'Your plumber',o:'Plumbing repairs aren’t part of the install',m:'ask',md:1,part:'the new water line',nr:['The doorway and the path in','The space the washer goes in','The outlet']},
+ outlet:{b:'The outlet isn’t right',h:'the outlet isn’t the grounded, three-prong kind the washer needs',c:'Your electrician replaces the outlet',w:'Your electrician',o:'Electrical repairs aren’t part of the install',m:'ask',md:1,part:'the outlet',nr:['The doorway and the path in','The space the washer goes in','The water valves']},
+ part:{b:'A part is missing',h:'a hose was missing from the delivery',c:'Lowe’s brings the right hose',w:'Lowe’s',o:'You don’t need to do anything',m:'No extra charge for the hose or the next visit',md:0,part:'the new hose',nr:['The doorway and the path in','The space the washer goes in','The outlet and the valves']}};
+var D=[['11','Mon'],['12','Tue'],['13','Wed'],['14','Thu'],['15','Fri'],['16','Sat'],['17','Sun'],['18','Mon']];
+var S={m:0,r:'valve',p:0,a:0,b:0,v:'c',late:0,no:0,dg:0};
+function photo(k){var g=k==='outlet'?'<rect x="112" y="34" width="66" height="98" rx="6" fill="#F6F3EA" stroke="#6B665A" stroke-width="2"/><g fill="#3A372F"><rect x="130" y="54" width="5" height="16"/><rect x="154" y="54" width="5" height="16"/><rect x="130" y="96" width="5" height="16"/><rect x="154" y="96" width="5" height="16"/></g>':k==='part'?'<path d="M40 124c30-60 62-60 84-22" fill="none" stroke="#8B93A1" stroke-width="13" stroke-linecap="round"/><circle cx="204" cy="82" r="32" fill="none" stroke="#6B665A" stroke-width="3" stroke-dasharray="7 6"/><path d="M190 82h28" stroke="#6B665A" stroke-width="3"/>':'<rect x="132" y="0" width="22" height="166" fill="'+(k==='copper'?'#B8672F':'#A9B1BD')+'"/><rect x="120" y="58" width="46" height="42" rx="5" fill="'+(k==='copper'?'#93501F':'#7E8897')+'"/><rect x="166" y="68" width="40" height="20" fill="'+(k==='copper'?'#B8672F':'#A9B1BD')+'"/>'+(k==='valve'?'<ellipse cx="143" cy="48" rx="38" ry="13" fill="#B4402F" stroke="#6E2418" stroke-width="2.5"/><path d="M122 101c4 14-3 26 4 40M152 101c-3 10 5 20 1 32" stroke="#8A5A35" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>':'<ellipse cx="143" cy="48" rx="30" ry="10" fill="#4B5360"/>');
+ return '<svg viewBox="0 0 290 166" role="img" aria-label="Drawing standing in for a close-up photo of the connection"><rect width="290" height="166" fill="#D9D4C8"/><path d="M0 40h290M0 84h290M0 128h290" stroke="#C9C3B4" stroke-width="2"/>'+g+'</svg>'}
+function phone(b){return '<div class="phone"><div class="stat"><span>'+(S.m?'10:52':'10:40')+'</span><span>76%</span></div><div class="app" id="app">'+b+'</div></div>'}
+function nx(t){return '<button class="nx" data-m="'+(S.m+1)+'">'+t+'</button>'}
+function row(a,b,c){return '<div><dt>'+a+'</dt><dd>'+b+(c?'<small>'+c+'</small>':'')+'</dd></div>'}
+function owner(){return S.late?'<s>Install desk</s><br>Ron, install desk manager':'Install desk'}
+function upd(){return S.late?'<s>Tue, Jan 12, 6 pm</s><br>Wed, Jan 13, noon':'Tue, Jan 12, 6 pm'}
+function tag(r,who){var me=who==='c',fix=function(t){return me?t:t.replace('Your ','The customer’s ').replace('You don’t','The customer doesn’t')};
+ return '<div class="tagw"><div class="tag"><h3>'+(me?'Your washer isn’t connected yet':'Washer not connected')+'</h3><p class="id">Dana’s order, visit on Mon, Jan 11</p><dl>'
+ +row('Why',r.b,S.no&&me?'You told us this isn’t right. A person will call you.':'')
+ +row('The fix',fix(r.c),fix(r.o))
+ +row('Who has the case',owner(),me?'Call or text, 8 am to 8 pm':'Calls and texts go here')
+ +row('Next update',upd(),'Even if nothing has changed')
+ +(S.late?row('Return window','On hold','Our late answer can’t use it up'):row('Return window','We’ve asked to hold it','Answer by Tue, Jan 12, 6 pm'))
+ +row('The money',r.md?(S.late?'Ron':'The install desk')+' is deciding':r.m,r.md?'Answer by Wed, Jan 13, 6 pm':'')
+ +'</dl></div></div>'}
+function tape(ms){var on={};ms.forEach(function(x){if(x[0]>=0)on[x[0]]=1});return '<div class="tape"><div class="strip" aria-hidden="true">'+D.map(function(d,i){return '<div class="dy'+(on[i]?' on':'')+'">'+d[0]+'<span>'+d[1]+'</span></div>'}).join('')+'</div><ol class="marks">'+ms.map(function(x){return '<li class="'+(x[0]<0?'wait':'')+'"><b>'+x[1]+'</b>'+x[2]+'</li>'}).join('')+'</ol></div>'}
+function days(r){return [[0,'Mon, Jan 11','The visit stops'],S.late?[2,'Wed, Jan 13, noon','Next update, from the manager']:[1,'Tue, Jan 12, 6 pm','Next update'],r.md?[2,'Wed, Jan 13, 6 pm','Answer on the money']:[0,'Already answered','No extra charge'],[-1,'Return visit',r.w==='Lowe’s'?'Set once the hose is in stock':'Set once the repair is done']]}
+var V=[
+function(r){if(S.dg)return '<div class="stage">'+phone('<div class="alarm"><b>Stop. Get everyone out.</b><p>Don’t touch switches or take a photo. Call 911 from a safe place outside.</p></div><p style="margin-top:14px">The install desk is told only that you stopped for safety. They’ll write the record later, once everyone is safe.</p><button class="btn" data-dg="0">Go back</button>')+'<div><h2>Some visits shouldn’t end in a form</h2><p class="lead">If there’s a gas smell or sparks, nobody should be choosing a reason. The screen says what to do and gets out of the way.</p></div></div>';
+ var done=S.p&&S.a&&S.b;
+ return '<div class="stage">'+phone('<button class="btn dgb" data-dg="1">Gas smell or sparks? Stop here</button><h3>Can’t finish this one?</h3><p>Dana’s washer. Pick the main reason.</p><div class="rs" style="margin-top:10px">'+Object.keys(R).map(function(k){return '<button class="r" data-r="'+k+'" aria-pressed="'+(S.r===k)+'"><i></i>'+R[k].b+'</button>'}).join('')+'</div>'
+ +(S.p?'<div class="shot" style="margin-top:12px">'+photo(S.r)+'</div>':'<button class="btn" data-p="1">Take one photo of the connection</button>')
+ +'<div class="lab">How I left the home</div><div class="rs"><button class="r c" data-t="a" aria-pressed="'+!!S.a+'"><i></i>Water is off, nothing is leaking</button><button class="r c" data-t="b" aria-pressed="'+!!S.b+'"><i></i>New washer is safe and unplugged</button></div><button class="btn p" '+(done?'data-m="1"':'disabled')+'>'+(done?'Give Dana her answer':'Photo and both checks needed')+'</button>')
+ +'<div><h2>The washer is here, but it can’t be connected</h2><p class="lead">The installer picks a reason, takes one photo of the connection, and says how the home was left. No people or rooms in the photo.</p><p class="lead" style="margin-top:14px"><b>Installers already record reasons and photos in some delivery apps.</b> If Lowe’s has that, use it. The new part is what everyone else sees next.</p><p class="lead" style="margin-top:14px">This takes the installer’s time on a visit that already went wrong, so I’d measure that time and expect to pay for it.</p></div></div>'},
+function(r){return '<div class="stage">'+phone('<p style="margin-bottom:8px">Hi Dana. We couldn’t finish because '+r.h+'.</p>'+tag(r,'c')+(S.no?'<div class="ok" role="status"><b>Thanks for telling us.</b>The install desk will call you before anyone books a repair.</div><button class="btn" data-no="0">Undo</button>':'<button class="btn" data-no="1">This isn’t right</button>'))
+ +'<div><h2>Dana knows what happens next before the van leaves</h2><p class="lead">She knows why it stopped, who has to do what, and when she’ll hear back. If the reason is wrong, she can say so at the bottom of the card.</p>'+tape(days(r))+'<p class="lead" style="margin-top:24px"><b>There’s no return date yet, on purpose.</b> Booking one before the repair is done could waste a second visit.</p><p class="lead" style="margin-top:14px"><b>Her return window needs an answer first.</b> Lowe’s policy gives 48 hours from delivery for a major appliance, so hers would run out on Wednesday morning. I couldn’t find what happens while a repair is pending. Holding it is my proposal, and Lowe’s would have to agree.</p>'+nx('See what the store sees')+'</div></div>'},
+function(r){var v=S.v,X={c:['What Dana can do',['Say the reason is wrong','Reach the desk that has her case','Tell us when the repair is done'],'“I know what’s next, and I didn’t have to ask.”'],s:['What the store sees as well',['How the home was left, and the photo','What Dana has already been told','If the desk is late: one button to reach Ron, the desk manager'],'“I can see it, Dana. The install desk has your case and will update you by '+(S.late?'noon on Wednesday':'6 pm on Tuesday')+'.”'],d:['What the call center sees as well',['The photo, and how the home was left','Every time Dana has got in touch','Installer notes and charges, kept off Dana’s view'],'“You don’t need to explain it again. I have the photo and the reason here.”']}[v];
+ return '<h2>One record, three views</h2><p class="lead">The facts and dates are the same for everyone. Only the extras change.</p><div class="seg" role="group" aria-label="Who is looking">'+[['c','Dana'],['s','The store'],['d','The call center']].map(function(x){return '<button data-v="'+x[0]+'" aria-pressed="'+(v===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="two" id="team">'+tag(r,v)+'<div class="side"><h3>'+X[0]+'</h3><ul>'+X[1].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><p class="say">'+X[2]+'</p></div></div>'+tape(days(r))+nx('What if the desk is late?')},
+function(r){return '<h2>'+(S.late?'It’s late, so Ron takes it over':'The case can’t sit with nobody')+'</h2><p class="lead">'+(S.late?'Dana doesn’t have to chase. Ron, the desk manager, now has the case, and the old date stays visible, so nobody can pretend it was met.':'The install desk promised Dana an update by 6 pm on Tuesday. See what happens if that time passes.')+'</p><div class="seg" role="group" aria-label="Is the update on time?"><button data-late="0" aria-pressed="'+!S.late+'">Update sent on time</button><button data-late="1" aria-pressed="'+!!S.late+'">6 pm passes, no update</button></div><div class="two">'+tag(r,'c')+'<div class="side"><h3>Why only one step up</h3><ul><li>A chain of managers just moves the case around. One backup, by name, has to act.</li><li>The backup needs time set aside for it. Without people behind it, this is only a new label on the same wait.</li><li>Late cases are counted by week, so a desk that needs more people shows up early.</li></ul></div></div>'+tape(days(r))+nx('Dana’s repair is done')},
+function(r){return '<h2>Now there’s a date worth keeping</h2><p class="lead">'+(r.w==='Lowe’s'?'The hose is in stock':'Dana says the repair is done')+', so she picks Friday morning for the return visit. The installer arrives knowing what stopped it last time.</p>'+tape([[1,'Tue, Jan 12','Return window held until the washer works'],[2,'Wed, Jan 13',r.md?(S.late?'Ron':'The desk')+'’s answer: no charge for the second visit':'No extra charge, as promised'],[3,'Thu, Jan 14',r.w==='Lowe’s'?'The hose arrives':'Dana taps “the repair is done”'],[4,'Fri, Jan 15, 8 to 10 am','Return visit. Closed when Dana says it works.']])+'<p class="lead" style="margin-top:14px">These answers are examples. The real rules are Lowe’s to set.</p>'+'<div class="chk"><div><h3>Always do</h3><ul><li>Check '+r.part+'</li><li>Look for leaks</li><li>Level it and run a full test</li></ul></div><div class="no"><h3>No need to redo</h3><ul>'+r.nr.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div><div class="st"><h3>Start again from zero if</h3><ul><li>Anything was moved or changed</li><li>There’s water damage</li><li>The first stop was for safety</li></ul></div></div>'+nx('How I’d test this')},
+function(){return '<h2>Read past visits before building anything</h2><p class="lead">Take one area and one kind of appliance: the ones that need water. Count every installation, not only the ones that stopped. Otherwise nobody can say if this is rare.</p><div class="stop"><b>If unfinished visits are rare, or usually fixed within two days, I’d stop.</b>I’d agree what “rare” means, and how many visits to count, before anyone looks at the numbers.</div><p class="lead" style="margin-top:26px">If it’s worth going on, the install desk sends the same answer by hand in one area. A similar area carries on as usual, so we can compare.</p><table><thead><tr><th>What I’d compare</th><th>How it’s counted</th></tr></thead><tbody><tr><th>Days until the washer works</th><td>From the first stop until the customer says it works. The clock never pauses, and I’d look at the slowest cases, not only the middle one.</td></tr><tr><th>Finished without the customer chasing</th><td>No call, text or store visit to ask what’s going on. Silence alone doesn’t count.</td></tr><tr><th>Cancelled orders, installer time, safety stops</th><td>None of these may get worse. Cancelled cases stay in the count.</td></tr></tbody></table><p class="lead" style="margin-top:16px">There are no results here, because nothing has been tested.</p>'}];
+var $v;
+function render(k){document.querySelector('.wrap').classList.toggle('in',S.m>0);$v=document.getElementById('v');document.getElementById('steps').innerHTML=ST.map(function(t,i){return '<li class="'+(i<S.m?'past':'')+'"><button data-m="'+i+'"'+(i===S.m?' aria-current="step"':'')+'>'+t+'</button></li>'}).join('');var a=document.getElementById('app'),y=k&&a?a.scrollTop:0;$v.innerHTML='<div class="'+(k?'':'enter')+'">'+V[S.m](R[S.r])+'</div>';a=document.getElementById('app');if(a)a.scrollTop=y}
+document.querySelector('.wrap').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset,keep=1,q='';
+ if(d.m!==undefined){S.m=+d.m;S.dg=0;if(S.m===4)S.late=0;keep=0;q='[data-m="'+d.m+'"]'}else if(d.r){S.r=d.r;S.no=0;q='[data-r="'+d.r+'"]'}else if(d.p){S.p=1;q='[data-t=a]'}else if(d.t){S[d.t]=S[d.t]?0:1;q='[data-t="'+d.t+'"]'}else if(d.dg!==undefined){S.dg=+d.dg;q='[data-dg]'}else if(d.v){S.v=d.v;q='[data-v="'+d.v+'"]'}else if(d.late!==undefined){S.late=+d.late;q='[data-late="'+d.late+'"]'}else if(d.no!==undefined){S.no=+d.no;q='[data-no]'}
+ render(keep);if(!keep&&!b.closest('.steps')){document.getElementById('steps').scrollIntoView({block:'start'});$v.focus({preventScroll:true})}else{var f=document.querySelector(q);if(f)f.focus({preventScroll:true})}});
+render();window.go=function(o){for(var k in o)S[k]=o[k];render()};
+})();
+</script>
+</body>
+</html>
