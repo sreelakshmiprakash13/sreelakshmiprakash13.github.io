@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tesco: my first 6 months · Sreelakshmi Prakash</title>
+<meta name="description" content="What I’d work on in my first 6 months at Tesco, with one problem found in the product and a prototype of the fix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../case/case.css">
+<style>
+@font-face{font-family:Bar;src:url(fonts/bar8.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Bar;src:url(fonts/bar6.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Fig;src:url(fonts/fig.woff2) format("woff2");font-weight:300 900;font-display:swap}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
+.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.plan ul{margin:12px 0 0;font-size:16px}
+.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
+.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.probs div.top{border-top:3px solid var(--c)}
+.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.probs dl{margin:0;font-size:15px}
+.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
+.probs dd{margin:2px 0 0}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.measure div{padding:20px 24px 24px 0;min-width:0}
+.measure div+div{border-left:1px solid var(--line);padding-left:24px}
+.measure .lbl{margin-bottom:8px}
+.measure p{margin:0;font-size:17px;line-height:1.45}
+.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
+.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
+.proto img{border:0!important;border-radius:33px!important}
+.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
+.fine{font-size:14px;color:var(--muted);max-width:44em}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
+.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
+.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
+.move b{color:var(--ink);font-weight:600}
+.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
+.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
+.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
+.collage .slip strong{font-size:clamp(19px,2vw,24px)}
+.slip{margin:0;padding:0}
+.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
+.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
+.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
+@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
+  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
+  .note-fix span{animation:fade .5s ease 1s both}
+}
+.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
+.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
+.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
+.stats .kpi b{color:var(--c)}
+.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.pshot a{display:block;border-radius:28px}
+.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
+.pshot p:last-child{margin-bottom:0}
+.air .teamshot{margin-top:40px}
+.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
+@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
+@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
+.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
+.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
+.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
+.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
+@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
+/* BRAND START */
+body.te{--bg:#F2F5F9;--paper:#FFFFFF;--ink:#10203A;--muted:#4A5A73;--line:#C6D0DE;--shadow:rgba(16,32,58,.18);--p:#00539F;--c:#00539F;--cs:#E4EDF7;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:Bar,"Arial Narrow",sans-serif;--body:Fig,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.te{--bg:#0C1420;--paper:#152236;--ink:#EDF2F9;--muted:#AFBCCF;--line:#2E3F58;--shadow:rgba(0,0,0,.6);--p:#2F7FC4;--c:#7DB8EE;--cs:#1B3453;--on-proj:#FFFFFF;--on-accent:#0C1420}}
+:root[data-theme="dark"] body.te{--bg:#0C1420;--paper:#152236;--ink:#EDF2F9;--muted:#AFBCCF;--line:#2E3F58;--shadow:rgba(0,0,0,.6);--p:#2F7FC4;--c:#7DB8EE;--cs:#1B3453;--on-proj:#FFFFFF;--on-accent:#0C1420}
+/* a supermarket shelf edge: blue rail, white tickets, one yellow sticker */
+body.te :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b){font-weight:800;letter-spacing:-.01em}
+body.te h2{font-size:clamp(34px,4.4vw,48px)}
+body.te .head h1{line-height:.98;font-size:clamp(38px,4.9vw,60px)}
+body.te :is(.plan b,.probs b){font-size:25px}
+body.te .bn{color:var(--c)}
+body.te .tab{background:#00539F;color:#fff;border-radius:0}
+body.te .head{border-radius:0;border-top:12px solid #00539F}
+body.te .links a{border-radius:0}
+body.te .collage .slip-card{color:#10203A;border-color:#10203A;background:#fff;border-radius:0}
+body.te .says.bk{background:#fff}
+body.te .says.ap{background:#FFE03A;border-top:1.5px solid #10203A}
+body.te .slip-foot{color:#33435C;background:#fff;border-top:1.5px solid #10203A}
+body.te :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.te .probs dl{font-size:16px}
+body.te .teamshot img{border-radius:0}
+/* BRAND END */
+</style>
+</head>
+<body class="air te">
+<div class="wrap">
+<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<main>
+<header class="hero">
+  <span class="tab"><span>For Tesco</span><span>Dec 2026</span></span>
+  <div class="head">
+    <div class="hgrid">
+      <div>
+        <h1>What I’d do in my first 6 months at <span class="bn">Tesco</span></h1>
+        <p class="lede">Personal offers depend on labels about shoppers, like “has a cat”. Labels get old. Food has a use-by date, so I prototyped one for customer labels, checked before the offer goes out.</p>
+        <p class="move"><b>The number I’d move:</b> shoppers shown an offer because of a label that’s still true, without missing the ones who should have had it.</p>
+        <div class="links">
+          <a class="main" href="prototype.html">Try the prototype</a>
+          <a href="../../">My portfolio</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 190, 168 236 M149 226 L170 238 L149 245"/></svg></div>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: a shopper has tapped Not for me on a cat food offer, and the app says no more cat offers, without asking why" width="688" height="1380"></a>
+        <figure class="slip"><div class="slip-card">
+          <div class="says bk"><span>The label says</span><b>Has a cat</b></div>
+          <div class="says ap"><span>Last bought</span><b>14 months ago</b></div>
+          <p class="slip-foot">A made-up shopper. The label hasn’t been checked since.</p>
+        </div></figure>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
+      <div><b>For</b><span>The Data and AI product team in Bengaluru</span></div>
+      <div><b>Based on</b><span>Tesco’s job posts and public pages, and app reviews</span></div>
+      <div><b>What this is</b><span>My own concept work, not affiliated with Tesco</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The prototype</h2>
+  <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png" width="716" height="1268"><img src="team.png" alt="A shelf of packs showing 40,000 shoppers with the label Has a cat: 3,000 opted out, 2,000 left out on purpose, 7,000 in doubt because the label is past its date, and 28,000 who get the offer" width="2160" height="967"></picture></a><figcaption>What the colleague sees before sending. One pack is 1,000 shoppers. All the numbers are made up.</figcaption></figure>
+  <div class="pshot" style="margin-top:48px">
+    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: a £1 off cat food offer with a Not for me button" width="688" height="1380"></a>
+    <div>
+      <p>Before an offer goes out, the colleague sees how many labels came from real purchases, how many are guesses, and when to look again. The date comes from how often people buy the product. Cat food gets 3 months, and compost gets 15, because it’s mostly a spring buy.</p>
+      <p>Every shopper is counted once: opted out, left out on purpose, in doubt, or gets the offer. The screen suggests what to do about the doubtful ones and shows how many shoppers that costs.</p>
+      <p>The answer is saved like a till receipt. So when someone asks why a group got nothing last week, there’s a reply. Later, the shopper can fix a wrong label with one tap.</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:24px">A concept I built to show the idea, not Tesco’s real product or data. It hasn’t been tested with shoppers or colleagues.</p>
+</section>
+
+<section>
+  <h2>Why I picked this</h2>
+  <p>I started with the job, not the reviews. Tesco had an Associate Product Manager role in Bengaluru, now closed, that helps look after customer segments, audience filters and customer data. So I looked for a problem that person could work on.</p>
+  <div class="tablewrap wide"><table><thead><tr><th>Public page</th><th>What it says, checked on 28 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+  <tr><td>Tesco job post, Customer Data and AI lead (UK)</td><td data-l="Says">The role covers customer profiles, attributes and audiences, and making customer data easier to trust</td><td data-l="Can’t tell">What the team already has for this</td></tr>
+  <tr><td>Tesco’s privacy policy</td><td data-l="Says">Shoppers are grouped by their own habits and those of similar households. Some details, like age range and whether there are children, are estimates from outside companies.</td><td data-l="Can’t tell">How long a label lasts, and if it’s ever checked again</td></tr>
+  <tr><td>Tesco help, “I haven’t received any coupons”</td><td data-l="Says">Check that you’ve opted in to marketing, then contact us</td><td data-l="Can’t tell">How a colleague finds the reason</td></tr>
+  <tr><td>Adobe’s help pages</td><td data-l="Says">In Audience Manager, a trait can expire. The default is 120 days.</td><td data-l="Can’t tell">Whether Tesco uses this. I found no warning before an offer goes out.</td></tr>
+  </tbody></table></div>
+  <p class="note">So expiry isn’t a new idea. What I’d add is the check before sending, a record of the decision, and a way for the shopper to put it right.</p>
+  <p class="note">The review evidence is thin. I searched 671 low-star Play Store reviews from 1 Jul to 27 Dec 2026 for words about offers and read the matches once. At least 10 mention offers that never come or don’t fit. They can’t show that an old label was the cause.</p>
+</section>
+
+<section>
+  <h2>What else I considered</h2>
+  <div class="probs">
+  <div class="top"><b>Labels get old and nobody can see it</b><dl><dt>Who it hurts</dt><dd>Shoppers who get odd offers, and the colleague who has to explain them</dd><dt>Why first</dt><dd>It’s this team’s own data, and the first check needs nothing built</dd></dl></div>
+  <div><b>The Clubcard won’t open at the till</b><dl><dt>Who it hurts</dt><dd>Shoppers logged out or offline in the queue. At least 35 of the 671 reviews.</dd><dt>Why not first</dt><dd>It has more reviews, but it looks like a sign-in and app problem, not a customer data one</dd></dl></div>
+  <div><b>Groceries are harder to browse since October</b><dl><dt>Who it hurts</dt><dd>People doing a weekly shop. At least 70 reviews.</dd><dt>Why not first</dt><dd>It follows one app update, and the app team will know it better than I do</dd></dl></div>
+  </div>
+</section>
+
+<section>
+  <h2>My first 6 months</h2>
+  <div class="plan">
+  <div><span class="when">Months 1–2</span><b>Find out if labels are old</b><ul><li>Sit with the colleagues who build audiences and watch how they pick a label</li><li>Take one label and one past offer, and check it against what people bought later</li><li>Agree one meaning and one owner for each label we look at</li></ul><p class="done">Done when: we know how many labels were too old. If it’s fewer than 5 in 100, I’d stop and say so</p></div>
+  <div><span class="when">Months 3–4</span><b>Try the check by hand</b><ul><li>Run one real offer, with households split at random</li><li>Build half the usual way, and half after checking the label</li><li>If it helps, make a simple screen for one team</li></ul><p class="done">Done when: we can say if the check led to more offers used, and what it cost in shoppers reached</p></div>
+  <div><span class="when">Months 5–6</span><b>Let shoppers put it right</b><ul><li>With the app and privacy teams, try “Not for me” on one type of offer</li><li>Make sure a stopped label stays stopped for that offer type, and list where else it’s used</li><li>Change the dates that turned out to be wrong</li></ul><p class="done">Done when: we know if shoppers use it, and if their next offers fit better</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How I’d know it worked</h2>
+  <div class="measure">
+    <div><span class="lbl">Main metric, always as a pair</span><p>Shoppers shown the offer whose label still held up. And shoppers who should have had it, and did.</p></div>
+    <div><span class="lbl">Must not get worse</span><p>Total offers used, people opting out of marketing, and the time it takes to build an audience.</p></div>
+    <div><span class="lbl">Does it matter?</span><p>Offers used for every 100 shown.</p></div>
+  </div>
+  <p class="note">The first number alone is easy to fake: send to ten people you’re sure about and score 100%. The second one stops that. And if someone hasn’t bought cat food, that’s “not proven”, not “no cat”. They may buy it somewhere else.</p>
+</section>
+
+<section>
+  <h2>Four fair questions</h2>
+  <dl class="asks">
+    <dt>Your models already care about recent shopping. Why add this?</dt>
+    <dd>They may well, and I can’t see that from outside. But a model knowing something is different from a colleague seeing it in time to decide. If month 1 shows the labels are already fresh, I’d drop this.</dd>
+    <dt>Won’t this shrink an audience a supplier has paid for?</dt>
+    <dd>It could. So the screen shows how many shoppers each choice costs, and labels just past their date stay in by default, with the doubt noted. Only guesses and labels long past their date are left out unless the colleague says otherwise.</dd>
+    <dt>What about personal data?</dt>
+    <dd>Colleagues see counts, never names. There would be no labels about health, religion or pregnancy, and none that quietly stand in for them, so things like baby, alcohol and diet need a privacy review first. For UK shoppers, UK data protection law applies. The privacy team would decide how long a “Not for me” is kept.</dd>
+    <dt>What would make you stop?</dt>
+    <dd>If few labels are old, if checked offers aren’t used more, or if the check makes sending an offer so slow that people work around it.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Why me</h2>
+  <p>I’ve found labels that didn’t mean what people thought. At Mercedes-Benz India, I was grouping 70,000+ car loan contracts into 8 customer types. I found that many contracts were in the file twice, and that “Default” didn’t mean a loan was written off. It meant a payment was overdue at that moment. I corrected both, so the groups rested on the right data.</p>
+  <p>I’ve also asked who gets left out. For a pre-approved car loan link, only 207 of 810 visits were eligible, so about 3 in 4 stopped there. I haven’t worked in retail or on marketing audiences, which is why my plan starts beside the people who build them.</p>
+  <div class="next">
+    <a href="../../case/ai-kyc-eval.html"><span class="mono">Closest project</span><b>When should a lender trust AI to read KYC documents?</b></a>
+    <a href="../../"><span class="mono">Everything else</span><b>My portfolio</b></a>
+  </div>
+</section>
+
+</main>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with Tesco. Based on public information as of 28 Dec 2026.</footer>
+</div>
+</body>
+</html>

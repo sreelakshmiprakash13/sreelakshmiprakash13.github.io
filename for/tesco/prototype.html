@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tesco concept: customer labels need a use-by date | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Tesco’s Data and AI product team: check how old a customer label is before an offer goes out.">
+<style>
+@font-face{font-family:Fig;src:url(fonts/fig.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Bar;src:url(fonts/bar8.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Bar;src:url(fonts/bar6.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/mono6.woff2) format("woff2");font-weight:600;font-display:swap}
+/* a customer label is a shelf-edge ticket: it says where it came from and when to look at it again. Old ones get the yellow sticker. */
+:root{--back:#EDF1F6;--ink:#10203A;--soft:#4A5A73;--rule:#C6D0DE;--rail:#00539F;--rail2:#003B73;--tick:#fff;--yel:#FFE03A;--yink:#2B2300;--red:#C8102E;--go:#1C7A4A;--tin:#2F7FC4;--f:Fig,system-ui,sans-serif;--b:Bar,"Arial Narrow",sans-serif;--m:Mono,monospace}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--back);color:var(--ink);font:450 17px/1.45 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:not(:disabled):active{transform:translateY(1px)}
+:is(button,a):focus-visible{outline:3px solid #E07A00;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font:800 clamp(38px,5.4vw,62px)/.95 var(--b);letter-spacing:-.015em;margin:0;text-wrap:balance}
+header p{margin:12px 0 0;max-width:62ch;color:var(--soft)}header a{color:inherit}
+.steps{list-style:none;display:flex;gap:6px;margin:28px 0;padding:0}.steps li{flex:1;min-width:0}
+.steps button{width:100%;border:0;background:none;border-top:5px solid var(--rule);padding:9px 6px 6px 0;text-align:left;font-weight:650;font-size:16px;line-height:1.2;min-height:50px;color:var(--soft)}
+.steps .past button{border-color:var(--rail)}.steps [aria-current=step]{border-color:var(--red);color:var(--ink)}
+h2{font:800 clamp(28px,3.2vw,38px)/1.02 var(--b);letter-spacing:-.01em;margin:0 0 9px;text-wrap:balance}
+.lead{margin:0;color:var(--soft);max-width:60ch}
+.stage{display:grid;grid-template-columns:344px minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.stage.wide{display:block}
+/* ticket */
+.tk{position:relative;background:var(--tick);border:1.5px solid var(--ink);padding:12px 14px 11px;min-width:0;text-align:left;color:var(--ink)}
+.tk b{display:block;font:800 27px/1 var(--b)}
+.tk dl{margin:9px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:16px;line-height:1.3}
+.tk dt{color:var(--soft)}.tk dd{margin:0;font-weight:650;text-align:right}
+.stk{position:absolute;right:-6px;top:-13px;background:var(--yel);color:var(--yink);font:800 19px/1 var(--b);padding:6px 10px 7px;transform:rotate(3deg);box-shadow:0 2px 5px rgba(16,32,58,.3)}
+/* phone */
+.phone{width:344px;max-width:100%;height:690px;border:3px solid var(--ink);border-radius:38px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.stat{height:34px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 3px;font-size:14px;font-weight:650}
+.app{flex:1;overflow:auto;padding:14px 16px 18px;scrollbar-width:none}.app::-webkit-scrollbar{display:none}
+.app h3{font:800 31px/1 var(--b);margin:0 0 4px}.app p{margin:0;font-size:16.5px;line-height:1.38;color:var(--soft)}
+.offer{border:1.5px solid var(--rule);margin-top:14px;display:grid;grid-template-columns:104px 1fr}
+.offer .pic{background:#E4EDF7;display:grid;place-items:center;padding:10px}
+.offer .t{padding:12px 13px 13px}.offer .t b{display:block;font:800 26px/1 var(--b)}.offer .t span{display:block;font-size:16px;margin-top:4px;color:var(--soft);line-height:1.3}
+.offer.gone{opacity:.42}
+.btn{min-height:48px;border:1.8px solid var(--rail);background:#fff;color:var(--rail);font-weight:700;width:100%;margin-top:10px;padding:8px 14px;line-height:1.2}
+.btn.p{background:var(--rail);color:#fff}
+.note{background:#E4EDF7;padding:13px 15px;margin-top:14px;font-size:16.5px;line-height:1.38}.note b{display:block;font:800 23px/1.05 var(--b);margin-bottom:4px}
+/* the pack drawings */
+.pk{display:block;width:100%;height:auto}
+/* shelf */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:linear-gradient(var(--rail),var(--rail2));padding:24px 18px 20px;margin-top:26px}
+button.tk{width:100%}
+.pick .tk[aria-pressed=false]{opacity:.82}
+.pick .tk[aria-pressed=true]{outline:4px solid var(--yel);outline-offset:0;border-color:var(--yel)}
+.shelf{background:#fff;padding:20px 18px 0;margin-top:30px;border:1.5px solid var(--rule);border-bottom:0}
+.shelf .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:650;margin-bottom:14px}
+.grps{display:grid;gap:18px 26px;grid-template-columns:var(--cols)}
+.g{min-width:0;display:flex;flex-direction:column;justify-content:end}
+.g .n{font:800 32px/1 var(--b)}.g .w{font-size:16px;line-height:1.25;color:var(--soft);margin:2px 0 10px}
+.packs{display:flex;flex-wrap:wrap-reverse;gap:4px 4px;align-content:flex-start}
+.packs i{width:25px;height:33px;display:block}.packs svg{width:100%;height:100%;display:block}
+.rail{height:15px;background:linear-gradient(var(--rail),var(--rail2))}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.d{background:#fff;border:1.5px solid var(--rule);padding:16px 18px 18px}
+.d h3{font:800 24px/1.05 var(--b);margin:0 0 4px}.d p{margin:0 0 12px;font-size:16.5px;color:var(--soft);line-height:1.38}
+.opt{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;width:100%;border:0;border-top:1px solid var(--rule);background:none;min-height:54px;padding:6px 0;text-align:left;font-weight:650;line-height:1.2}
+.opt i{width:22px;height:22px;border:2px solid var(--soft);border-radius:50%}.opt[aria-pressed=true] i{border:7px solid var(--rail)}
+.opt em{font-style:normal;font-weight:650;color:var(--soft)}.opt small{display:block;font-size:15px;font-weight:450;color:var(--soft)}
+.tot{background:var(--ink);color:#fff;padding:15px 18px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.tot b{font:800 32px/1 var(--b)}.tot span{font-size:16.5px}
+/* receipt */
+.rc{background:#fff;font:400 15.5px/1.5 var(--m);padding:24px 22px 34px;max-width:430px;width:100%;filter:drop-shadow(0 6px 10px rgba(16,32,58,.18));clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.rc h3{font:600 18px/1.3 var(--m);margin:0 0 2px;text-align:center}.rc .c{text-align:center;margin:0 0 12px}
+.rc ul{list-style:none;margin:0;padding:10px 0;border-top:1.5px dashed var(--ink)}.rc li{display:flex;justify-content:space-between;gap:14px}.rc li b{font-weight:600;white-space:nowrap}
+.rc .big{font-weight:600;font-size:18px}
+.two{display:grid;grid-template-columns:430px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:26px}
+.ask{border-left:5px solid var(--red);padding:2px 0 2px 18px}.ask+.ask{margin-top:24px}.ask b{display:block;font:800 24px/1.1 var(--b);margin-bottom:5px}.ask p{margin:0;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:#fff}
+th,td{text-align:left;padding:12px 15px;border:1px solid var(--rule);line-height:1.3;vertical-align:top}thead th{background:var(--rail);color:#fff;font-weight:650}tbody th{font-weight:650}td{color:var(--soft)}
+.stop{background:var(--yel);color:var(--yink);padding:15px 18px;margin-top:18px}.stop b{font:800 24px/1.1 var(--b);display:block;margin-bottom:3px}
+.nx{border:0;background:var(--rail);color:#fff;font-weight:700;min-height:50px;padding:9px 20px;margin-top:22px}
+footer{margin-top:36px;font-size:16px;color:var(--soft);max-width:92ch}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.enter{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}}
+@media(max-width:820px){.in header p,.in footer{display:none}.in h1{font-size:28px}.in .steps{margin:16px 0 22px}.stage,.two,.dec{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}.pick{grid-template-columns:minmax(0,1fr);gap:20px}.grps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grps .wide{grid-column:1/-1}.steps{gap:4px 6px;flex-wrap:wrap}.steps li{flex:1 1 30%}.steps button{font-size:15px;min-height:46px}.rc{font-size:14.5px;padding:22px 16px 32px}th,td{padding:9px 9px;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Customer labels need a use-by date</h1><p>Personal offers depend on labels about shoppers, like “has a cat”. This checks how old a label is before the offer goes out, not after shoppers complain.</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<ol class="steps" id="steps"></ol>
+<main id="v" tabindex="-1"></main>
+<footer>A concept by Sreelakshmi Prakash, not affiliated with Tesco. The shopper, the offers, the labels and every number here are made up, and it hasn’t been tested with shoppers or colleagues. I can’t see Tesco’s own tools, so some of this may exist already.</footer>
+</div>
+<script>
+(function(){
+var ST=['The wrong offer','Check the label','Decide','Keep the receipt','“Not for me”','Test it first'];
+// u = shoppers per pack drawn; numbers are thousands: opted out, on purpose, just past the date, long past or a guess, gets it
+var L=[
+ {k:'cat',n:'Has a cat',o:'£1 off cat food',w:'household',why:'Cat food is bought every few weeks',rv:'3 months',old:'14 months ago',q:[3,2,4,3,28],g:9,col:'#2F7FC4',p:'had this offer last week'},
+ {k:'gar',n:'Grows a garden',o:'£2 off compost',w:'household',why:'Compost is mostly a spring buy, so a short date would be wrong',rv:'15 months',old:'20 months ago',q:[2,1,1,2,24],g:8,col:'#4E8A3A',p:'had this offer last week'},
+ {k:'bak',n:'Bakes at home',o:'50p off flour',w:'household',why:'Flour lasts, so people buy it less often',rv:'6 months',old:'11 months ago',q:[4,4,7,3,32],g:9,col:'#B5722A',p:'had this offer last week'}];
+var S={m:0,l:0,b:'in',g:'out',x:0},T=function(n){return (n*1000).toLocaleString('en-GB')};
+function sh(k,c,mode){ // little pack: tin, sack, bag
+ var f=mode==='doubt'?'#FFE03A':mode==='off'?'none':mode==='put'?'#C6D0DE':c,s=mode==='off'?'#8A98AD':'#10203A',d=mode==='off'?' stroke-dasharray="3 2"':'',band=mode==='off'?'':'<rect x="5" y="14" width="15" height="8" fill="#fff" opacity=".85"/>';
+ var body=k==='cat'?'<rect x="2.5" y="5" width="20" height="25" rx="2"'+d+' fill="'+f+'" stroke="'+s+'" stroke-width="1.5"/><path d="M2.5 8.5h20M2.5 27h20" stroke="'+s+'" stroke-width="1"'+d+'/>':k==='gar'?'<path d="M4 6l2-3h13l2 3v24H4z" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"'+d+'/>':'<path d="M5 8l3-5h9l3 5v22H5z" fill="'+f+'" stroke="'+s+'" stroke-width="1.5"'+d+'/><path d="M5 8h15" stroke="'+s+'"'+d+'/>';
+ return '<svg viewBox="0 0 25 33" aria-hidden="true">'+body+band+'</svg>'}
+function packs(n,k,c,m){var h='';for(var i=0;i<n;i++)h+='<i>'+sh(k,c,m)+'</i>';return '<div class="packs" aria-hidden="true">'+h+'</div>'}
+function tk(l,src,seen,rev,st,tag,at){return '<'+(tag||'div')+' class="tk"'+(at||'')+'>'+(st?'<span class="stk">'+st+'</span>':'')+'<b>'+l.n+'</b><dl><dt>From</dt><dd>'+src+'</dd><dt>Last bought</dt><dd>'+seen+'</dd><dt>Look again after</dt><dd>'+rev+'</dd></dl></'+(tag||'div')+'>'}
+function phone(b){return '<div class="phone"><div class="stat"><span>9:41</span><span>76%</span></div><div class="app" id="app">'+b+'</div></div>'}
+function off(l,g){return '<div class="offer'+(g?' gone':'')+'"><div class="pic"><div class="pk" style="width:62px">'+sh(l.k,l.col)+'</div></div><div class="t"><b>'+l.o+'</b><span>Picked for you. Ends Sun 17 Jan.</span></div></div>'}
+function off2(){return '<div class="offer" style="margin-top:22px"><div class="pic"><div style="width:62px">'+sh('bak','#B5722A')+'</div></div><div class="t"><b>50p off flour</b><span>Picked for you. You bought this 2 weeks ago.</span></div></div>'}
+function nx(t){return '<button class="nx" data-m="'+(S.m+1)+'">'+t+'</button>'}
+function shelf(l,dec){var q=l.q,inn=q[4]+(dec&&S.b==='in'?q[2]:0)+(dec&&S.g==='in'?q[3]:0),out=(S.b==='out'?q[2]:0)+(S.g==='out'?q[3]:0),all=q.reduce(function(a,b){return a+b},0);
+ var g=function(n,w,m,c){return '<div class="g '+(c||'')+'"><div class="n">'+T(n)+'</div><div class="w">'+w+'</div>'+packs(n,l.k,l.col,m)+'</div>'};
+ var gs=[[q[0],'opted out of marketing','off'],[q[1],'left out on purpose: '+l.p,'put'],dec?[out,'left out: label too old','doubt']:[q[2]+q[3],'in doubt: the label is past its date','doubt'],[inn,'get the offer','on','wide']];
+ return '<div class="shelf"><div class="cap"><span>'+T(all)+' shoppers have the label “'+l.n+'”</span><span>1 pack = 1,000 shoppers</span></div><div class="grps" style="--cols:1fr 1fr '+(dec?'1.2fr':'1.5fr')+' 3.4fr">'+gs.map(function(x){return g(x[0],x[1],x[2],x[3])}).join('')+'</div></div><div class="rail"></div>'}
+var V=[
+function(l){return '<div class="stage">'+phone('<h3>Your offers</h3><p>Hello Nora</p>'+off(L[0])+'<button class="btn p" disabled style="opacity:1;cursor:default">Add to Clubcard</button><button class="btn" data-m="4">Not for me</button>'+off2())+'<div><h2>Nora doesn’t have a cat any more</h2><p class="lead">The offer isn’t random. Somewhere, a label says she has one. It was true once, and nobody has looked at it since.</p><div style="max-width:400px;margin-top:32px">'+tk(L[0],'She bought it','14 months ago','3 months','Too old')+'</div><p class="lead" style="margin-top:24px">She won’t see this label. The colleague who builds the offer may not see how old it is either.</p>'+nx('See the colleague’s side')+'</div></div>'},
+function(l){return '<h2>Before the offer goes out, look at its label</h2><p class="lead">Pick an offer. Each label shows how many shoppers bought the product, how many are only a guess, and when to look again. That date comes from how often people buy the product.</p><div class="pick">'+L.map(function(x,i){return '<button class="tk" data-l="'+i+'" aria-pressed="'+(S.l===i)+'"><span class="stk">'+T(x.q[2]+x.q[3])+' past date</span><b>'+x.n+'</b><dl><dt>Offer</dt><dd>'+x.o+'</dd><dt>Bought it</dt><dd>'+T(x.q.reduce(function(a,b){return a+b},0)-x.g)+'</dd><dt>Only a guess</dt><dd>'+T(x.g)+'</dd><dt>Look again after</dt><dd>'+x.rv+'</dd></dl></button>'}).join('')+'</div><p class="lead" style="margin-top:16px"><b style="color:var(--ink)">Why '+l.rv+' for “'+l.n+'”?</b> '+l.why+'.</p>'+shelf(l)+'<p class="lead" style="margin-top:16px">Each shopper is counted once, in this order: opted out, left out on purpose, in doubt, gets the offer. Counts only, never names.</p>'+nx('Decide about the '+T(l.q[2]+l.q[3])+' in doubt')},
+function(l){var q=l.q,t=q[4]+(S.b==='in'?q[2]:0)+(S.g==='in'?q[3]:0),u=q[4]+q[2]+q[3];
+ var o=function(k,v,a,b,n){return '<button class="opt" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(S[k]===v)+'"><i></i><span>'+a+(b?'<small>Suggested</small>':'')+'</span><em>'+(v==='in'?'+'+T(n):'0')+'</em></button>'};
+ return '<h2>The screen suggests, the colleague decides</h2><p class="lead">Old doesn’t mean false. Some people buy their cat food somewhere else. So a label just past its date is treated differently from one that’s long past, or was only ever a guess.</p><div class="dec"><div class="d"><h3>'+T(q[2])+' are just past the date</h3><p>They bought it, and the date has only just gone by.</p>'+o('b','in','Include, and note the doubt',1,q[2])+o('b','out','Leave out',0,q[2])+'</div><div class="d"><h3>'+T(q[3])+' are long past it, or a guess</h3><p>'+(l.k==='cat'?'Like Nora, 14 months on. Or similar':'Bought once, long ago. Or similar')+' households buy it and these never did.</p>'+o('g','in','Include, and note the doubt',0,q[3])+o('g','out','Leave out',1,q[3])+'</div></div><div class="tot" aria-live="polite"><span><b>'+T(t)+'</b> shoppers get “'+l.o+'”</span><span>'+(t===u?'Same as without the check':T(u-t)+' fewer than without the check')+'</span></div>'+shelf(l,1)+nx('Send it, and keep the receipt')},
+function(l){var q=l.q,t=q[4]+(S.b==='in'?q[2]:0)+(S.g==='in'?q[3]:0),all=q.reduce(function(a,b){return a+b},0),r=function(a,b){return '<li><span>'+a+'</span><b>'+b+'</b></li>'};
+ return '<h2>Every offer keeps its receipt</h2><p class="lead">Weeks later, someone asks why a group got nothing. Today’s labels can’t answer that, because they’ve changed since. The receipt can.</p><div class="two"><div class="rc"><h3>OFFER CHECK</h3><p class="c">'+l.o+'<br>Mon 11 Jan 2027, 9:40</p><ul>'+r('Label',l.n)+r('About the',l.w)+r('Look again after',l.rv)+'</ul><ul>'+r('Had the label',T(all))+r('Opted out','-'+T(q[0]))+r('On purpose','-'+T(q[1]))+r('Long past or guess',S.g==='out'?'-'+T(q[3]):'kept')+r('Just past date',S.b==='out'?'-'+T(q[2]):'kept')+'</ul><ul class="big">'+r('GETS OFFER',T(t))+'</ul><ul>'+r('In, with a doubt',T((S.b==='in'?q[2]:0)+(S.g==='in'?q[3]:0)))+r('Names on this receipt','none')+'</ul></div><div><div class="ask"><b>“Why did this group get nothing last week?”</b><p>'+T(q[1])+' were left out on purpose. '+(S.g==='out'||S.b==='out'?T((S.g==='out'?q[3]:0)+(S.b==='out'?q[2]:0))+' had a label that was too old. ':'')+T(q[0])+' had opted out. '+(S.g==='out'||S.b==='out'?'Three different answers, and only the old labels are a problem to fix.':'Neither is a problem to fix.')+'</p></div><div class="ask"><b>“Were the doubtful ones worth it?”</b><p>The offer system keeps its usual list, so we can compare how many of them used the offer. If they did, the date for this label is too short, and it should change.</p></div>'+nx('Back to Nora')+'</div></div>'},
+function(l){var d=S.x;return '<div class="stage">'+phone('<h3>Your offers</h3><p>Hello Nora</p>'+off(L[0],d)+(d?'<div class="note" role="status"><b>Done. We’ve stopped cat offers.</b>This covers everyone who shares your Clubcard account. If you start buying cat food again, they may come back.</div><button class="btn" data-x="0">Undo</button>':'<button class="btn p" disabled style="opacity:1;cursor:default">Add to Clubcard</button><button class="btn" data-x="1">Not for me</button>')+off2())+'<div><h2>'+(d?'One tap, and no questions':'Now Nora can fix it herself')+'</h2><p class="lead">'+(d?'We don’t ask why, because it could hurt. Her cat may have died. There’s no better offer for tapping it, so there’s nothing to game.':'This comes later, once the colleague’s check has been shown to help. Tap “Not for me” on the phone.')+'</p>'+(d?'<div style="max-width:400px;margin-top:32px">'+tk(L[0],'She bought it','14 months ago','If she buys it again, more than once','Stopped by her')+'</div><p class="lead" style="margin-top:24px">The stop has an end date too. It’s kept only to respect her choice, never used as a new label like “no pets”.</p>'+nx('How I’d test this'):'')+'</div></div>'},
+function(l){return '<h2>Check one old offer before building anything</h2><p class="lead">Take one label and one offer that has already gone out. See how many labels were past their date, and how many of those shoppers have bought the product since. “Hasn’t bought it” counts as not proven, not as false.</p><div class="stop"><b>If fewer than 5 in 100 labels are too old and not proven, I’d stop.</b>5 is my starting number. I’d agree it with the team before anyone looks at the data.</div><p class="lead" style="margin-top:26px">If it’s worth going on, run one real offer. Split households at random, with the same offer and the same budget.</p><table><thead><tr><th>What I’d compare</th><th>Why</th></tr></thead><tbody><tr><th>Shoppers shown the offer whose label still held up</th><td>Are we reaching the right people?</td></tr><tr><th>Shoppers who should have had it, and did</th><td>Stops us looking good by sending to almost nobody</td></tr><tr><th>Offers used for every 100 shown</th><td>Does it matter to shoppers?</td></tr><tr><th>Total offers used, opt-outs, time to build the offer</th><td>None of these may get worse</td></tr></tbody></table><p class="lead" style="margin-top:16px">There are no results here, because nothing has been tested.</p>'}];
+function render(k){document.querySelector('.wrap').classList.toggle('in',S.m>0&&S.m<5);$v=document.getElementById('v');document.getElementById('steps').innerHTML=ST.map(function(t,i){return '<li class="'+(i<S.m?'past':'')+'"><button data-m="'+i+'"'+(i===S.m?' aria-current="step"':'')+'>'+t+'</button></li>'}).join('');$v.innerHTML='<div class="'+(k?'':'enter')+'">'+V[S.m](L[S.l])+'</div>'}
+var $v;
+document.querySelector('.wrap').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset,keep=1,q='';
+ if(d.m!==undefined){var from=S.m;S.m=+d.m;S.x=(from===0&&S.m===4)?1:0;keep=0;q='[data-m="'+d.m+'"]'}else if(d.l!==undefined){S.l=+d.l;q='[data-l="'+d.l+'"]'}else if(d.k){S[d.k]=d.v;q='[data-k="'+d.k+'"][data-v="'+d.v+'"]'}else if(d.x!==undefined){S.x=+d.x;q='[data-x]'}
+ render(keep);if(!keep&&!b.closest('.steps')){document.getElementById('steps').scrollIntoView({block:'start'});$v.focus({preventScroll:true})}else{var f=document.querySelector(q);if(f)f.focus({preventScroll:true})}});
+render();window.go=function(o){for(var k in o)S[k]=o[k];render()};
+})();
+</script>
+</body>
+</html>
