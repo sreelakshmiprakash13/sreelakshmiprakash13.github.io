@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>CRED: my first 6 months · Sreelakshmi Prakash</title>
+<meta name="description" content="What I’d work on in my first 6 months at CRED, with one problem found in the product and a prototype of the fix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Lato:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../case/case.css">
+<style>
+@font-face{font-family:Urb;src:url(fonts/urb.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Urb;src:url(fonts/rupee.woff2) format("woff2");font-weight:100 900;unicode-range:U+20B9}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
+.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.plan ul{margin:12px 0 0;font-size:16px}
+.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
+.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.probs div.top{border-top:3px solid var(--c)}
+.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.probs dl{margin:0;font-size:15px}
+.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
+.probs dd{margin:2px 0 0}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.measure div{padding:20px 24px 24px 0;min-width:0}
+.measure div+div{border-left:1px solid var(--line);padding-left:24px}
+.measure .lbl{margin-bottom:8px}
+.measure p{margin:0;font-size:17px;line-height:1.45}
+.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
+.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
+.proto img{border:0!important;border-radius:33px!important}
+.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
+.fine{font-size:14px;color:var(--muted);max-width:44em}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
+.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
+.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
+.move b{color:var(--ink);font-weight:600}
+.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
+.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
+.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
+.collage .slip strong{font-size:clamp(19px,2vw,24px)}
+.slip{margin:0;padding:0}
+.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
+.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
+.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
+@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
+  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
+  .note-fix span{animation:fade .5s ease 1s both}
+}
+.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
+.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
+.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
+.stats .kpi b{color:var(--c)}
+.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.pshot a{display:block;border-radius:28px}
+.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
+.pshot p:last-child{margin-bottom:0}
+.air .teamshot{margin-top:40px}
+.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
+@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
+@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
+.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
+.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
+.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
+.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
+@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
+/* BRAND START */
+body.cr{--bg:#EEF1EE;--paper:#FFFFFF;--ink:#101513;--muted:#4F5B55;--line:#CBD5CF;--shadow:rgba(16,30,24,.2);--p:#101513;--c:#0B6B4F;--cs:#CFE6DA;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:Urb,system-ui,sans-serif;--body:"Lato",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.cr{--bg:#0D100F;--paper:#191E1C;--ink:#EEF3F0;--muted:#B4C0BA;--line:#35403B;--shadow:rgba(0,0,0,.6);--p:#1C8A68;--c:#8FE0BF;--cs:#1D3A30;--on-proj:#FFFFFF;--on-accent:#0D100F}}
+:root[data-theme="dark"] body.cr{--bg:#0D100F;--paper:#191E1C;--ink:#EEF3F0;--muted:#B4C0BA;--line:#35403B;--shadow:rgba(0,0,0,.6);--p:#1C8A68;--c:#8FE0BF;--cs:#1D3A30;--on-proj:#FFFFFF;--on-accent:#0D100F}
+/* a loan offer as a cheque: celadon security paper, black desk, one yellow bank note */
+body.cr :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b){font-weight:800;letter-spacing:-.035em}
+body.cr .head h1{line-height:1}
+body.cr .bn{color:var(--c)}
+body.cr .tab{background:#CFE6DA;color:#101513;border-radius:0}
+body.cr .head{border-top:0;border-radius:0;border-left:3px dashed #5F8A78}
+body.cr .links a{border-radius:0}
+body.cr .collage .slip-card{color:#101513;border-color:#101513;background:#CFE6DA;border-radius:0}
+body.cr .says.bk{background:#CFE6DA}
+body.cr .says.ap{background:#FFE58A;border-top:1.5px solid #101513}
+body.cr .slip-foot{color:#33403A;background:#fff;border-top:1.5px solid #101513}
+body.cr :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.cr .probs dl{font-size:16px}
+body.cr .teamshot img{border-radius:0}
+/* BRAND END */
+</style>
+</head>
+<body class="air cr">
+<div class="wrap">
+<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<main>
+<header class="hero">
+  <span class="tab"><span>For CRED</span><span>Dec 2026</span></span>
+  <div class="head">
+    <div class="hgrid">
+      <div>
+        <h1>What I’d do in my first 6 months at <span class="bn">CRED</span></h1>
+        <p class="lede">Some members are offered a loan, tap withdraw, and get an error with no reason and no date. I prototyped a withdrawal that tells them what’s wrong, who has it, and when they’ll hear next.</p>
+        <p class="move"><b>The number I’d move:</b> members whose withdrawal fails and who get the money, or a clear final answer, within 3 days.</p>
+        <div class="links">
+          <a class="main" href="prototype.html">Try the prototype</a>
+          <a href="../../">My portfolio</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 178, 168 200 M151 189 L170 202 L148 206"/></svg></div>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: a cheque with a note saying the name doesn’t match, and one thing to fix, the bank account" width="688" height="1380"></a>
+        <figure class="slip"><div class="slip-card">
+          <div class="says bk"><span>First</span><b>An offer to borrow</b></div>
+          <div class="says ap"><span>Then, for weeks</span><b>A technical issue</b></div>
+          <p class="slip-foot">How some reviewers describe it. The offer keeps showing.</p>
+        </div></figure>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
+      <div><b>Based on</b><span>Public reviews, CRED’s terms and RBI’s rules</span></div>
+      <div><b>Looked at</b><span>28 Dec 2026</span></div>
+      <div><b>What this is</b><span>My own concept work, not affiliated with CRED</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The prototype</h2>
+  <div class="pshot">
+    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: withdrawals aren’t working, it’s our problem and not yours, with the next update by Tue 12 Jan, 6 pm" width="688" height="1380"></a>
+    <div>
+      <p>The offer looks like a cheque the lender hasn’t signed yet, because an offer isn’t a promise. It can come back with a note, or get signed, paid, refused or closed.</p>
+      <p>If a bank name doesn’t match, the member fixes only that. If something is broken at CRED, the amount comes off the cheque, the loan ads in the app stop, and the app tells the member when it works again.</p>
+      <p>Then play the lender. A loan that was approved but not paid has to end by a set date: paid, refused, or closed so completely that it can’t be paid later by mistake.</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+    </div>
+  </div>
+  <figure class="teamshot"><a href="prototype.html"><img src="team.png" alt="The lender can’t pay or refuse in time, so the member’s phone shows the loan closed, the auto-debit cancelled and a credit report correction sent" width="2160" height="1380"></a><figcaption>The lender runs out of time, so the loan is closed properly before any other offer opens. The lender, the member and the amounts are made up.</figcaption></figure>
+  <p class="fine" style="margin-top:16px">A concept I built to show the idea, not CRED’s real product or data. It hasn’t been tested with members.</p>
+</section>
+
+<section>
+  <h2>Why I picked this</h2>
+  <p>I searched 1,762 low-star Play Store reviews, from 1 Jul to 27 Dec 2026, for words about loans, and read the matches once. People who write these aren’t typical members, so the counts show a pattern, not how often it happens.</p>
+  <div class="kpis stats" style="margin-top:32px">
+  <div class="kpi"><b>26</b><span>say an offer or limit was showing, but the money couldn’t be taken out or didn’t arrive</span></div>
+  <div class="kpi"><b>10</b><span>of those saw a technical error, or were told it was one</span></div>
+  <div class="kpi"><b>8</b><span>more say their limit was paused, cut or gone without a clear reason</span></div>
+  </div>
+  <p class="note">Each count is “at least”. Only 3 of the 26 clearly say the loan was approved and never paid, so I’d test that part last. Ten of the 34 say it had gone on for a month or longer.</p>
+  <div class="tablewrap wide"><table><thead><tr><th>Public page</th><th>What it says, checked on 28 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+  <tr><td>CRED’s terms, CRED Cash</td><td data-l="Says">After KYC with one lender, other lenders’ offers close for a fixed time. If that lender says no, they open again. I found nothing on a loan that is neither paid nor refused.</td><td data-l="Can’t tell">How long the fixed time is, and what you do today when a loan is stuck</td></tr>
+  <tr><td>CRED’s terms, loans against mutual funds</td><td data-l="Says">If the fund is pledged but the loan isn’t paid out, the customer has a set time to finish: 14 or 120 days, depending on the lender</td><td data-l="Can’t tell">Whether personal loans have a limit like this</td></tr>
+  <tr><td>Paytm’s loan questions page</td><td data-l="Says">The money can take up to 48 hours. After that, contact support.</td><td data-l="Can’t tell">What happens next</td></tr>
+  <tr><td>RBI’s credit report rules</td><td data-l="Says">A complaint about a wrong entry has to be settled within 30 days</td><td data-l="Can’t tell">Whether a loan that was never paid gets reported at all</td></tr>
+  </tbody></table></div>
+  <p class="note">RBI has approved CRED owning its lender, Newtap, in full. If that goes through, you’d have one lender to try the harder part with.</p>
+</section>
+
+<section>
+  <h2>What else I considered</h2>
+  <div class="probs">
+  <div class="top"><b>The withdrawal fails and nobody says why</b><dl><dt>Who it hurts</dt><dd>Members who planned around money the app said they could have</dd><dt>Why first</dt><dd>CRED controls the screen, and the loan ads inside its own app. So the first step doesn’t wait for a lender’s systems.</dd></dl></div>
+  <div><b>A paid-off loan won’t close, or still shows as open</b><dl><dt>Who it hurts</dt><dd>People who have finished paying. At least 13 reviews.</dd><dt>Why not first</dt><dd>The lender holds the closing letter and the credit report entry. I’d go there next.</dd></dl></div>
+  <div><b>Too many calls after a missed EMI</b><dl><dt>Who it hurts</dt><dd>Borrowers in a bad month. At least 10 reviews.</dd><dt>Why not first</dt><dd>It hurts the most, but it needs people who know collections. I don’t yet.</dd></dl></div>
+  </div>
+</section>
+
+<section>
+  <h2>My first 6 months</h2>
+  <div class="plan">
+  <div><span class="when">Months 1–2</span><b>Find out why withdrawals fail</b><ul><li>Sit with support and with the people who chase lenders</li><li>Sort the last 90 days by step, cause and lender, and see how long each took to get an answer</li><li>Count who still saw the offer, or got a loan ad, after it failed</li><li>Start talking to one lender about a final date, because that will take the longest</li></ul><p class="done">Done when: we know how many last more than 48 hours. If it’s few, I’d fix the ads and stop there</p></div>
+  <div><span class="when">Months 3–4</span><b>Say what’s wrong</b><ul><li>Start with the most common failure. Everyone who hits it gets the clear message and a date for an update</li><li>Once Compliance agrees, test hiding the amount and stopping the ads for part of the group</li><li>Agree the words with the lenders behind most of the failures</li></ul><p class="done">Done when: fewer people try again and again, and working offers aren’t hidden by mistake</p></div>
+  <div><span class="when">Months 5–6</span><b>Try the 3-day date with one lender</b><ul><li>Work a daily list of approved but unpaid loans by hand</li><li>Pay, refuse or close each one within 3 days</li><li>Write down every step of a clean closing, and who does it</li></ul><p class="done">Done when: we can say if the date holds, with no member ending up with two loans. If no lender has agreed by then, I’d keep improving the messages</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How I’d know it worked</h2>
+  <div class="measure">
+    <div><span class="lbl">Main metric</span><p>Of members whose withdrawal fails, the share who get the money, or a clear final answer, within 3 days.</p></div>
+    <div><span class="lbl">Must not get worse</span><p>Two loans paid to one member: always zero. Late repayments, and working offers hidden by mistake.</p></div>
+    <div><span class="lbl">Does it matter?</span><p>Repeat tries, support contacts, cases opened again, and loan ads sent to people who can’t withdraw.</p></div>
+  </div>
+  <p class="note">A quick “no” would also lift the main metric. So I’d report paid, refused and closed separately, and watch if refusals go up. I’d set the targets with the team after months 1–2, because I can’t see today’s numbers.</p>
+</section>
+
+<section>
+  <h2>Four fair questions</h2>
+  <dl class="asks">
+    <dt>Why would a lender agree to any of this?</dt>
+    <dd>For the first part, it mostly doesn’t have to do anything new. When the hold is the lender’s, it approves the words. The date on the screen is only for CRED’s next update. The 3-day date comes later, with one lender that wants to try it.</dd>
+    <dt>RBI wants every matching offer shown. Can you hide one?</dt>
+    <dd>I wouldn’t hide it. The big amount and the button go, but the offer stays in the details with the lender’s name and the date it was shown. Whether a paused offer still counts as “matching” is a question for Compliance and the lenders, and I’d ask it before testing.</dd>
+    <dt>What about personal data?</dt>
+    <dd>Account numbers are never shown in full, and phone notifications don’t mention a loan. Moving to another lender needs fresh consent, and the first lender’s KYC isn’t passed on. Most of India’s new data protection rules apply from 13 May 2027, but I’d design for them now, and ask Legal which duties already apply. They’d also decide how long a lender keeps the details of a loan that never happened.</dd>
+    <dt>What would make you stop?</dt>
+    <dd>If most failures clear within two days, if most are really a lender’s “no”, or if closing a loan cleanly can’t be proved.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Why me</h2>
+  <p>I work on what happens when an automatic check fails in a loan. At Mercedes-Benz India I wrote the error cases and pass or fail rules for PAN, Aadhaar and company checks in a new loan system. I also set out who picks up a failed case, the time limit, who steps in if it’s late, and what they can decide. If one document can’t be read, only that one is sent again. The failed-check steps have been tested with business users, and the system isn’t live yet.</p>
+  <p>I’ve also seen how far an offer is from a loan. For a pre-approved car loan link, I owned the visit, eligibility and lead numbers: 810 visits, and 207 of them eligible. I haven’t worked on personal loans, payouts or apps with many lenders, which is why my plan starts with the people who do.</p>
+  <div class="next">
+    <a href="../../case/kyc-recovery-study.html"><span class="mono">Closest project</span><b>The KYC recovery gap: helping blocked customers get unstuck</b></a>
+    <a href="../../case/ai-kyc-eval.html"><span class="mono">Also relevant</span><b>When should a lender trust AI to read KYC documents?</b></a>
+  </div>
+</section>
+
+</main>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with CRED. Based on public information as of 28 Dec 2026.</footer>
+</div>
+</body>
+</html>
