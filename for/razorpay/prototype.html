@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Razorpay concept: know before you pay | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Razorpay: a small business learns whether it can be supported before paying a fee or sharing any ID, and fixes only the item that is wrong.">
+<style>
+@font-face{font-family:Tasa;src:url(fonts/tasa.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Tasa;src:url(fonts/rupee.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:Baloo;src:url(fonts/baloo.woff2) format("woff2");font-weight:400 800;font-display:swap}
+/* a shop with its shutter down: it only goes up as checks are cleared */
+:root{--back:#E9F0FA;--screen:#fff;--mist:#F1F6FD;--rule:#D9E3F0;--rule2:#A9BAD0;--ink:#0B1D3A;--soft:#4C5D78;--blue:#0D5BD8;--sh1:#7C93B0;--sh2:#93A8C2;--mari:#FFC21A;--go:#0B6E4F;--gobg:#D8F0E5;--wait:#FFE9A8;--waitink:#4A3500;--bad:#FCE0D9;--badink:#8A2412;--f:Tasa,system-ui,sans-serif;--s:Baloo,Tasa,system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--back);color:var(--ink);font:17px/1.45 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:not(:disabled):active{transform:scale(.98)}
+:is(button,a):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font-size:clamp(34px,4.8vw,54px);line-height:1;letter-spacing:-.035em;font-weight:750;margin:0;text-wrap:balance}
+header p{margin:12px 0 0;max-width:60ch;color:var(--soft)}
+header a{color:inherit}
+.pick{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;margin:30px 0 26px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:600;font-size:15.5px;padding:0;margin-bottom:9px;color:var(--soft)}
+/* painted signboards pick the shop */
+.boards{display:flex;flex-wrap:wrap;gap:12px}
+.boards button{border:0;border-radius:4px;font:700 20px/1.1 var(--s);padding:9px 16px 6px;min-height:52px;text-align:left;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.boards button small{display:block;font:500 14px/1.2 var(--f);padding-bottom:3px}
+.boards button[aria-pressed=true]{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 0 0 3px var(--back),0 0 0 6px var(--ink)}
+.b0{background:var(--mari);color:#5B1230}.b1{background:#C8324B;color:#fff}.b2{background:#13705A;color:#FFF3C4}
+.boards button:disabled{opacity:.35;cursor:default}
+.mode{display:flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.mode button{border:0;background:none;min-height:46px;padding:6px 16px;font-weight:600;font-size:16px;line-height:1.2}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 28px;padding:0}
+.steps button{width:100%;border:0;background:none;border-top:5px solid var(--rule2);padding:9px 6px 6px 0;text-align:left;font-weight:600;line-height:1.2;min-height:48px;color:var(--soft)}
+.steps .past button{border-color:var(--blue)}
+.steps button[aria-current=step]{border-color:var(--ink);color:var(--ink)}
+.stage{display:grid;grid-template-columns:344px minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.phone{width:344px;max-width:100%;height:724px;border:3px solid var(--ink);border-radius:38px;background:var(--screen);overflow:hidden;display:flex;flex-direction:column}
+.stat{height:32px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 3px;font-size:14px;font-weight:600}
+.shop{flex:none;position:relative;height:132px;margin:6px 0 0;background:#FFF1D2;overflow:hidden}
+.sign{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:center;font:700 25px/1 var(--s);padding-top:5px;z-index:3;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7);letter-spacing:-.01em}
+.inside{position:absolute;left:0;right:0;top:46px;bottom:0}
+.inside svg{width:100%;height:100%;display:block}
+.shut{position:absolute;left:0;right:0;top:46px;height:86px;z-index:2;background:repeating-linear-gradient(180deg,var(--sh2) 0 8px,var(--sh1) 8px 11px);border-bottom:7px solid #4C6078;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.shut b{position:absolute;left:0;right:0;bottom:11px;text-align:center;color:#fff;font:700 21px/1.1 var(--s);text-shadow:0 1px 0 rgba(11,29,58,.45)}
+.app{position:relative;flex:1;overflow:auto;padding:16px 18px 18px;scrollbar-width:none}.app::-webkit-scrollbar{display:none}
+.grey .shop{filter:grayscale(1)}
+.big{font-size:27px;line-height:1.06;letter-spacing:-.03em;font-weight:750;margin:0;text-wrap:balance}
+.app p{margin:7px 0 0;font-size:16px;line-height:1.36}
+.app .sub{color:var(--soft)}
+.app .h{font-weight:700;font-size:16px;margin:16px 0 4px}
+.ticks{display:grid;gap:0;margin-top:10px;border-top:1px solid var(--rule)}
+.ticks button{display:grid;grid-template-columns:24px 1fr;gap:11px;align-items:center;border:0;border-bottom:1px solid var(--rule);background:none;min-height:46px;padding:4px 0;text-align:left;font-size:16.5px;font-weight:550}
+.ticks i{width:23px;height:23px;border:2px solid var(--rule2);border-radius:5px;position:relative}
+.ticks [aria-pressed=true] i{background:var(--blue);border-color:var(--blue)}
+.ticks [aria-pressed=true] i:after,.done:before{content:"";position:absolute;left:4px;top:4px;width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--rule2);border-radius:10px;overflow:hidden;margin-top:6px}
+.seg button{border:0;background:none;min-height:46px;font-size:15px;font-weight:600;line-height:1.1;padding:3px}
+.seg button+button{border-left:1.5px solid var(--rule2)}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.cta{width:100%;border:0;background:var(--blue);color:#fff;border-radius:10px;min-height:50px;font-weight:700;font-size:17px;margin-top:14px;padding:9px 12px;line-height:1.2}
+.cta:disabled{background:#B8C6D8;color:#fff;cursor:default}
+.cta.line{background:none;border:1.5px solid var(--ink);color:var(--ink);margin-top:9px}
+.plain{width:100%;border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:16px;margin-top:2px}
+.flag{margin:-16px -18px 14px;padding:14px 18px 15px}
+.flag.w{background:var(--wait);color:var(--waitink)}.flag.n{background:var(--bad);color:var(--badink)}.flag.g{background:var(--gobg);color:#07402E}.flag.i{background:var(--mist)}
+.lst{list-style:none;margin:0;padding:0;font-size:16px;border-top:1px solid var(--rule)}
+.lst li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);line-height:1.25}
+.lst span{color:var(--soft);text-align:right}.lst .ok{color:var(--go);font-weight:650}
+.fee{border:2px solid var(--ink);border-radius:12px;padding:11px 14px 12px;margin-top:14px}
+.fee>b{font-size:21px;letter-spacing:-.02em;display:block;line-height:1.1}
+.fee p{margin-top:5px;font-size:15.5px}
+.tip{background:var(--mist);border-radius:10px;padding:10px 13px;margin-top:12px;font-size:15.5px;line-height:1.36}
+.fix{border:1.5px solid var(--rule2);border-radius:12px;padding:11px 13px 12px;margin-top:10px;font-size:15.5px;line-height:1.32}
+.fix b.t{display:block;font-size:17px;margin-bottom:4px}
+.fix div{display:grid;grid-template-columns:66px 1fr;gap:3px 8px}
+.fix dt,.fix em{color:var(--soft);font-style:normal}
+.fix button{margin-top:9px;border:1.5px solid var(--blue);color:var(--blue);background:none;border-radius:9px;min-height:44px;width:100%;font-weight:700}
+.fix.ok{border-color:var(--go);background:var(--gobg)}
+.fix.ok b.t{margin:0;color:var(--go)}
+.side h2{font-size:clamp(24px,2.7vw,31px);line-height:1.1;margin:0 0 9px;letter-spacing:-.03em;text-wrap:balance;font-weight:700}
+.side>div>p{margin:0;color:var(--soft);max-width:56ch}
+.gave{margin:26px 0 0;width:100%;border-collapse:collapse;max-width:560px}
+.gave caption,.cap{text-align:left;font-weight:650;font-size:16.5px;padding:0 0 8px}
+.gave td{border-top:1px solid var(--rule2);padding:9px 0;line-height:1.25}
+.gave tr:last-child td{border-bottom:1px solid var(--rule2)}
+.gave td+td{text-align:right;font-weight:650;color:var(--soft)}
+.gave .y td+td{color:var(--ink)}
+.gave .y td+td:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--blue);margin-right:8px}
+.grey-side .gave .y td+td:before{background:var(--badink)}
+.rev{margin-top:26px;background:#fff;border-radius:6px;padding:18px 20px 20px;max-width:560px}
+.rev p{margin:0 0 10px;font-size:16px;color:var(--soft)}
+.rev .ticks button{min-height:50px}
+.rev small{display:block;color:var(--soft);font-size:15px;font-weight:400}
+.ev{margin:22px 0 0;padding:0 0 0 19px;color:var(--soft);font-size:16.5px;max-width:58ch}.ev li{margin-bottom:7px}
+.lock{margin-top:22px;max-width:400px;font-size:16px;line-height:1.3}
+.lock>span{color:var(--soft)}.lock div{background:#fff;border-radius:14px;padding:11px 15px;margin-top:6px}.lock b{display:block}
+footer{margin-top:34px;font-size:15.5px;color:var(--soft);max-width:92ch}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.enter{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}.steps button{font-size:14.5px;padding-right:2px}.boards button{padding:8px 11px 5px;font-size:18px}.boards button small{font-size:13px}.boards{gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Know before you pay</h1><p>A small business wants to take payments online. It learns whether it can be supported before it pays a fee or shares any ID. If something is wrong later, it sees exactly what, and fixes only that.</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<div class="pick">
+  <fieldset><legend>Pick a shop</legend><div class="boards" id="boards"></div></fieldset>
+  <fieldset><legend>Show me</legend><div class="mode" id="mode"><button data-mode="new">The idea</button><button data-mode="now">What reviewers describe</button></div></fieldset>
+</div>
+<ol class="steps" id="steps"></ol>
+<div class="stage" id="stage">
+  <div class="phone"><div class="stat"><span id="clock"></span><span>82%</span></div>
+    <div class="shop"><div class="sign" id="sign"></div><div class="inside" id="inside"></div><div class="shut" id="shut"><b id="shutt"></b></div></div>
+    <div class="app" id="app" tabindex="-1"></div></div>
+  <div class="side" id="side"><div aria-live="polite"><h2 id="wt"></h2><p id="wp"></p></div><div id="more"></div></div>
+</div>
+<footer>A concept by Sreelakshmi Prakash, not affiliated with Razorpay. The shops, names, dates and screens are made up, and it hasn’t been tested with merchants. What the app does today may differ.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SH=[
+ {n:'Little Wick',cert:'Little Wick Candles',k:'Candles',who:'Asha',full:'Asha Rao',cat:0,where:1},
+ {n:'Meera’s Oven',cert:'Meera’s Oven Bakes',k:'Home-baked cakes',who:'Meera',full:'Meera Nair',cat:1,where:1},
+ {n:'Hookah Point',cert:'Hookah Point Stores',k:'Hookah and flavours',who:'Karan',full:'Karan Shah',cat:3,where:2}];
+var CAT=['Candles and home decoration','Cakes and other food','Classes or services','Tobacco or hookah','Something else'],SHORT=['candles and home decoration','cakes and other food','classes or services','tobacco or hookah','something else'];
+var ART=[
+ '<svg viewBox="0 8 344 87" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 84H344" stroke="#A86B2D" stroke-width="7"/><g fill="#5B1230"><rect x="52" y="44" width="26" height="37"/><rect x="98" y="56" width="34" height="25"/><rect x="152" y="34" width="20" height="47"/><rect x="194" y="52" width="38" height="29"/><rect x="254" y="42" width="26" height="39"/></g><g fill="#FFC21A"><path d="M65 24q9 11 0 18q-9-7 0-18M115 36q9 11 0 18q-9-7 0-18M162 14q9 11 0 18q-9-7 0-18M213 32q9 11 0 18q-9-7 0-18M267 22q9 11 0 18q-9-7 0-18"/></g></svg>',
+ '<svg viewBox="0 8 344 87" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 84H344" stroke="#A86B2D" stroke-width="7"/><g fill="#C8324B"><path d="M44 80V58q30-16 60 0v22z"/><path d="M242 80V58q30-16 60 0v22z"/></g><path d="M44 66q30-10 60 0M242 66q30-10 60 0" stroke="#fff" stroke-width="5" fill="none"/><g fill="#7A3B1D"><rect x="134" y="58" width="78" height="22"/><rect x="146" y="38" width="54" height="20"/></g><path d="M134 62q10 10 20 0t20 0 20 0 18 0M146 42q9 9 18 0t18 0 18 0" stroke="#FFF1D2" stroke-width="5" fill="none"/><rect x="171" y="22" width="4" height="16" fill="#C8324B"/></svg>',
+ '<svg viewBox="0 8 344 87" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 84H344" stroke="#A86B2D" stroke-width="7"/><g fill="#13705A"><path d="M80 80q-14-20 6-28V26h8v26q20 8 6 28z"/><path d="M165 80q-14-20 6-28V26h8v26q20 8 6 28z"/><path d="M250 80q-14-20 6-28V26h8v26q20 8 6 28z"/></g></svg>'];
+var IT=[
+ {t:'Business name',s:'The form says “{n}”. The Udyam certificate says “{c}”.',n:'The same name as on the certificate, letter for letter.',f:'Change the name',r:'Business name doesn’t match',first:1},
+ {t:'Address proof',s:'The right side of the photo is cut off.',n:'One photo that shows all 4 corners of the paper.',f:'Take a new photo',r:'Address proof is cut off'},
+ {t:'Bank account',s:'The account is in a different name from the PAN.',n:'An account in {f}’s own name.',f:'Change the account',r:'Bank account is in another name'}];
+var S={mode:'new',b:0,m:0,c:[1,0,0,0,0],w:1,lic:0,drop:0,x:'',fl:[1,1,0],risk:0,fx:[0,0,0],sent:0};
+var ST={new:['Say what you’ll sell','Hear back, then pay','Get checked','Open'],now:['Fill in the form','Pay','Wait','Hear “no”']};
+function kind(){var c=S.c;if(c[3]&&!S.drop)return 'no';if(c[4])return 'ask';if(c[1])return S.lic?'ok':'lic';return 'ok'}
+function names(){var a=[];S.c.forEach(function(v,i){if(v&&!(i===3&&S.drop))a.push(SHORT[i])});return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||''}
+function fill(t,b){return t.replace('{n}',b.n).replace('{c}',b.cert).replace('{f}',b.full)}
+function cta(x,t,c,d){return '<button class="'+(c||'cta')+'" data-x="'+x+'"'+(d?' disabled':'')+'>'+t+'</button>'}
+function gave(r){return '<table class="gave"><caption>What '+SH[S.b].who+' has handed over so far</caption>'+[['Phone number and email',r[0]],['What the shop sells',r[1]],['The fee',r[2]],['PAN and proof of identity',r[3]],['Bank account',r[4]]].map(function(l){return '<tr class="'+(l[1]?'y':'')+'"><td>'+l[0]+'</td><td>'+(l[1]?'Given':'Not asked')+'</td></tr>'}).join('')+'</table>'}
+function view(){var b=SH[S.b],k=kind(),any=S.c.some(Boolean),o={up:0,s:'Not open yet',t:'Mon 11 Jan, 10:05'};
+ if(S.mode==='now')return now(b);
+ if(S.m===0){o.h='<h2 class="big">What will customers pay you for?</h2><p class="sub">Choose all that you sell. You don’t pay or send any ID for this step.</p><div class="ticks">'+CAT.map(function(t,i){return '<button data-c="'+i+'" aria-pressed="'+!!S.c[i]+'"><i></i>'+t+'</button>'}).join('')+'</div><p class="h">Where do you sell?</p><div class="seg">'+['Website','Instagram or WhatsApp','In person'].map(function(t,i){return '<button data-w="'+i+'" aria-pressed="'+(S.w===i)+'">'+t+'</button>'}).join('')+'</div>'+cta('next','Check if I can join',0,!any);
+  o.wt='One question comes before the money and the ID';o.wp='Try ticking more than one thing, or something from the list Razorpay doesn’t support, such as tobacco. A shop can sell several things, and it doesn’t need a website to answer.';o.g=[1,0,0,0,0]}
+ else if(S.m===1){o.up=.16;o.g=[1,1,0,0,0];
+  if(k==='no'){o.up=0;var rest=S.c.some(function(v,i){return v&&i!==3}),kept=S.c.map(function(v,i){return v&&i!==3?SHORT[i]:0}).filter(Boolean).join(' and ');o.s=rest?'Not for tobacco or hookah':'Can’t open for payments';
+   if(S.x==='notme')o.h='<div class="flag i"><h2 class="big">Tell us what you do sell</h2></div><p>You can ask once. A person will read it and reply by <b>Wed 13 Jan, 6 pm</b>.</p><div class="tip">Your first answer stays on this application, so please say what’s different. You still haven’t paid anything.</div>'+cta('back','Send it to a person');
+   else if(S.x==='back')o.h='<div class="flag i"><h2 class="big">A person is reading it</h2></div><p>We’ll reply by <b>Wed 13 Jan, 6 pm</b>. No fee and no ID until then.</p>';
+   else o.h='<div class="flag n"><h2 class="big">We can’t take payments for tobacco or hookah</h2></div><p><b>You haven’t paid. You haven’t sent any ID.</b></p><p>It’s on the list of businesses Razorpay can’t accept today. The list may change.</p>'+(rest?'<div class="tip"><b>You can still join with '+kept+'.</b> A person will check that your shop matches. A payment for anything else can put the account on hold.</div>'+cta('drop','Go on without tobacco or hookah'):'')+cta('notme','I don’t sell this','cta line')+'<p class="sub" style="font-size:15px">We keep your phone number, email and this answer for a fixed time. You can ask us to change or delete them.</p>';
+   o.wt=S.x==='notme'||S.x==='back'?'A changed answer goes to a person':'The “no” arrives while it still costs nothing';
+   o.wp=S.x==='notme'||S.x==='back'?'If editing the words were enough to pass, this screen would teach people what to type. So the first answer is kept and a person decides.':'The check uses only the shop’s own answer and Razorpay’s public list. It never uses fraud or risk signals, so it can’t teach anyone what those look for.'}
+  else if(k==='ask'){o.h='<div class="flag w"><h2 class="big">A person needs to look first</h2></div><p>We couldn’t place “something else” on our list. Tell us in a line what customers will pay for.</p><p>You’ll hear by <b>Wed 13 Jan, 6 pm</b>. Nothing to pay and no ID until then.</p>'+cta('n','Send it to a person');if(S.x==='n')o.h='<div class="flag w"><h2 class="big">A person is looking</h2></div><p>You’ll hear by <b>Wed 13 Jan, 6 pm</b>. Nothing to pay and no ID until then.</p>';
+   o.wt='When the list doesn’t fit, it doesn’t guess';o.wp='Small shops don’t always match a category. This one gets a person and a time, not a forced choice.'}
+  else if(k==='lic'){o.h='<div class="flag w"><h2 class="big">For food, first send your FSSAI licence</h2></div><p>A person checks it before you pay. <b>The licence alone doesn’t mean you’re approved.</b></p><div class="tip"><b>Check before you send:</b> the licence hasn’t expired, and the name on it is the name of your shop or your own.</div>'+cta('lic','Send my FSSAI licence')+'<button class="plain" data-x="nolic">I don’t have this licence</button>'+(S.x==='nolic'?'<div class="tip">Get the licence first, then come back. Your answers stay here, and there’s nothing to pay until then.</div>':'');
+   o.wt='If a licence is needed, it’s named now';o.wp='Razorpay’s help pages already list which certificate each kind of business needs. This puts the right one in front of the right shop, before the fee.'}
+  else{o.up=.24;o.h='<div class="flag w"><h2 class="big">You’re not approved. We still need to check 3 things.</h2></div>'+(S.lic?'<p class="sub" style="margin:0 0 8px">A person has read your FSSAI licence.</p>':'')+(S.drop?'<p class="sub" style="margin:0 0 8px">This account can’t take payments for tobacco or hookah.</p>':'')+'<ul class="lst"><li>Your identity<span>PAN and photo ID</span></li><li>Your bank account<span>we send ₹1 to it</span></li><li>Your shop<span>does it match your answer?</span></li></ul><div class="fee"><b>₹234.82, paid once</b><p>₹199 plus 18% tax. It pays for the checks. It doesn’t buy approval. <b>If we say no, we don’t return it.</b> Sending a fix costs nothing.</p></div>'+cta('pay','Pay ₹234.82 for the checks')+'<button class="plain" data-x="later">Not now</button>'+(S.x==='later'?'<div class="tip">Saved. Nothing has been charged.</div>':'');
+   o.wt='This is the moment that has to be clear';o.wp='Before paying, the shop knows it isn’t approved, what is still to be checked, and what happens to the money if the answer is no. Whether the fee is returned is Razorpay’s decision. What matters is saying it here.'}}
+ else if(S.m===2){o.g=[1,1,1,1,1];o.up=.55;o.t=S.sent?'Tue 12 Jan, 4:55':'Tue 12 Jan, 4:40';var n=S.fl.reduce(function(a,b){return a+b},0),d=S.fl.reduce(function(a,v,i){return a+(v&&S.fx[i]?1:0)},0);
+  if(S.risk){o.up=0;o.s='Can’t open for payments';o.h='<div class="flag n"><h2 class="big">After our check, we can’t give this shop a payment account</h2></div><p>We can’t tell you more about this check.</p><p>You can ask once for another person to check again. They’ll reply by <b>Fri 15 Jan</b>.</p>'+cta('again',S.x==='again'?'Asked. You’ll hear by Fri 15 Jan':'Ask another person to check',0,S.x==='again')+'<div class="tip">The fee paid for the checks and isn’t returned, as we said before you paid. We aren’t holding any of your customers’ money.</div>'}
+  else if(!n||S.sent)o.h='<div class="flag i"><h2 class="big">We’re checking. You don’t need to do anything now.</h2></div><ul class="lst"><li>Your identity<span class="ok">Checked</span></li><li>Your bank account<span class="ok">Checked</span></li><li>Your shop<span>a person is checking</span></li></ul><p>You’ll hear from us by <b>Thu 14 Jan, 6 pm</b>, even if the news is that we need more time.</p>';
+  else o.h='<div class="flag w"><h2 class="big">Please fix '+(n===1?'this 1 thing':'these '+n+' things')+'</h2></div><p style="margin:0">Send '+(n===1?'it':'them')+' by <b>Mon 18 Jan</b>. No new fee, no new account. We haven’t finished checking the rest.</p>'+IT.map(function(t,i){if(!S.fl[i])return '';return S.fx[i]?'<div class="fix ok"><b class="t">'+t.t+': ready to send</b></div>':'<div class="fix"><b class="t">'+t.t+'</b><div><em>We saw</em><span>'+fill(t.s,b)+'</span><em>Send</em><span>'+fill(t.n,b)+'</span></div><button data-f="'+i+'">'+t.f+'</button></div>'}).join('')+cta('send',d===n?'Send '+(n===1?'it':'all '+n):d+' of '+n+' ready',0,d!==n)+'<button class="plain" data-x="person">None of this fits my case</button>'+(S.x==='person'?'<div class="tip">A person will call you by tomorrow, 6 pm. Your deadline stops until they do.</div>':'');
+  o.wt=S.risk?'Some reasons have to stay general':S.sent||!n?'A date, even when there’s no news':'One list, in the same application';
+  o.wp=S.risk?'Naming a fraud or risk check would tell a dishonest merchant what to change. So the shop hears that the answer is no, what happened to the fee, and that it can ask for one more look.':S.sent||!n?'The next update has a time on it. If Razorpay is the one who is slow, the shop still hears by then.':'Only the listed items open for editing. Razorpay already works this way for partners who sign up shops through its API. This gives the same to a shop that signs up on its own.';
+  o.rev=1}
+ else{o.g=[1,1,1,1,1];o.up=1;o.s='';o.t='Thu 14 Jan, 11:20';o.h='<div class="flag g"><h2 class="big">You’re open, '+b.who+'. You can take payments.</h2></div><p>For: <b>'+names()+'</b>.</p><p>If you start selling something else, tell us first. Payments that don’t match can put your account on hold.</p>'+cta('link','Make my first payment link')+(S.x==='link'?'<div class="tip">The concept ends here.</div>':'')+(S.sent?'<div class="tip">You fixed what was asked in the same application, so nothing else had to be sent again.</div>':'');
+  o.wt='The shutter only goes all the way up here';o.wp='“Approved” is said once, and only when every check is done. The shop also learns what could cause trouble later, while it’s still easy to avoid.'}
+ return o}
+function now(b){var o={up:0,s:'Not open yet',t:'10:05',grey:1};
+ if(S.m===0){o.h='<h2 class="big">Set up your account</h2><ul class="lst" style="margin-top:12px"><li>Name and phone<span>filled in</span></li><li>Business and PAN<span>filled in</span></li><li>Identity proof<span>filled in</span></li><li>What you sell<span>filled in</span></li></ul>'+cta('next','Continue');o.g=[1,1,0,1,0];o.wt='The shop answers everything first';o.wp='In Razorpay’s setup guide, the business category is confirmed after the identity proof. The guide shows no warning for a kind of business that isn’t supported. The app itself may differ.'}
+ else if(S.m===1){o.h='<h2 class="big">Pay ₹199 for KYC</h2><p>One-time charge.</p>'+cta('next','Pay ₹199');o.g=[1,1,1,1,0];o.wt='Then it pays';o.wp='Several reviewers say they paid around ₹199 for verification before getting an answer. I can’t see exactly when the fee is charged today.'}
+ else if(S.m===2){o.h='<h2 class="big">Your account is under review</h2><p>We’ll email you.</p>'+cta('next','Wait');o.g=[1,1,1,1,1];o.wt='Then it waits';o.wp='Some reviewers wait days, or are asked for details they believe they already gave, without hearing which one is wrong.'}
+ else{o.s='Rejected';o.h='<h2 class="big">Your business type isn’t supported</h2><p>Your application has been rejected.</p>';o.g=[1,1,1,1,1];o.wt='The “no” comes last, after the money and the ID';o.wp='A rejected merchant is told they can open a new account.';o.ev=['A reviewer on 30 May 2026 paid, then heard their business type wasn’t supported. They said it could have been rejected at registration.','Five Play Store reviewers between January and December 2026 say they paid and were then rejected.','A reviewer on 23 November 2026 warned that the fee isn’t returned and that mistakes couldn’t be corrected.']}
+ return o}
+function render(){var o=view(),b=SH[S.b],nw=S.mode==='now';
+ $('boards').innerHTML=SH.map(function(s,i){return '<button class="b'+i+'" data-b="'+i+'" aria-pressed="'+(S.b===i)+'"'+(nw&&i!==2?' disabled':'')+'>'+s.n+'<small>'+s.k+'</small></button>'}).join('');
+ [].forEach.call($('mode').children,function(x){x.setAttribute('aria-pressed',x.dataset.mode===S.mode)});
+ var stop=!nw&&(S.m<2&&kind()!=='ok');
+ $('steps').innerHTML=ST[S.mode].map(function(t,i){return '<li class="'+(i<S.m?'past':'')+'"><button data-m="'+i+'"'+(i===S.m?' aria-current="step"':'')+(stop&&i>1?' disabled title="This shop hasn’t got past the first check"':'')+'>'+t+'</button></li>'}).join('');
+ $('clock').textContent=o.t;$('sign').className='sign b'+S.b;$('sign').textContent=b.n;$('inside').innerHTML=ART[S.b];
+ $('shut').style.transform='translateY(-'+Math.round(o.up*86)+'px)';$('shutt').textContent=o.s;
+ $('stage').className='stage'+(o.grey?' grey':'');$('side').className='side'+(o.grey?' grey-side':'');
+ $('app').innerHTML='<div class="enter">'+o.h+'</div>';$('wt').textContent=o.wt;$('wp').textContent=o.wp;
+ var h='';
+ if(o.rev)h='<div class="rev"><div class="cap">Now play the reviewer</div><p><b>Only Razorpay’s reviewer would see this list.</b> Tick what’s wrong and watch the phone. The reviewer picks from a list, so every shop gets the same clear words.</p><div class="ticks">'+IT.map(function(t,i){return '<button data-r="'+i+'" aria-pressed="'+!!(S.fl[i]&&!S.risk)+'"><i></i><span>'+t.r+(t.first?'<small>Shown first: a wrong name can make other papers look wrong too.</small>':'')+'</span></button>'}).join('')+'<button data-risk="1" aria-pressed="'+!!S.risk+'"><i></i><span>Risk or fraud check failed<small>The shop gets a general reason only.</small></span></button></div></div>';
+ else h=gave(o.g);
+ if(nw)h='<p class="cap" style="margin:20px 0 0">Pieced together from reviews and the setup guide. It isn’t a copy of Razorpay’s app.</p>'+h;
+ if(!nw&&S.m===2&&!S.risk&&(S.sent||!S.fl.some(Boolean)))h='<button class="cta line" style="max-width:260px" data-x="open">Skip to Thu 14 Jan</button>'+h;
+ if(o.ev)h+='<ul class="ev">'+o.ev.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+ if(o.rev&&!S.risk&&!S.sent&&S.fl.some(Boolean))h+='<div class="lock"><span>The message never shows a PAN, Aadhaar or account number.</span><div><b>Razorpay</b>Your application needs a fix. Open the app to see what.</div></div>';
+ $('more').innerHTML=h}
+function shop(i){S.b=i;S.c=[0,0,0,0,0];S.c[SH[i].cat]=1;S.w=SH[i].where;S.lic=S.drop=S.risk=S.sent=0;S.x='';S.fx=[0,0,0];S.fl=[1,1,0];S.m=0}
+document.querySelector('.wrap').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset,k=Object.keys(d)[0],keep=0;
+ if(k==='mode'){S.mode=d.mode;shop(d.mode==='now'?2:0)}
+ else if(k==='b')shop(+d.b);
+ else if(k==='m'){var m=+d.m;if(S.mode==='new'){S.x='';if(m===2&&S.m!==2){S.sent=0;S.fx=[0,0,0];S.risk=0}if(m===3)S.risk=0}S.m=m}
+ else if(k==='c'){S.c[+d.c]^=1;S.lic=S.drop=0;keep=1}
+ else if(k==='w'){S.w=+d.w;keep=1}
+ else if(k==='r'){if(S.risk||S.sent){S.risk=0;S.sent=0}S.fl[+d.r]^=1;S.fx=[0,0,0];S.x=''}
+ else if(k==='risk'){S.risk^=1;S.sent=0;S.x=''}
+ else if(k==='f'){S.fx[+d.f]=1;keep=1}
+ else if(k==='x'){var x=d.x;if(x==='next')S.m++,S.x='';else if(x==='pay'){S.m=2;S.x='';S.sent=0;S.fx=[0,0,0]}else if(x==='lic'){S.lic=1;S.x=''}else if(x==='drop'){S.drop=1;S.x=''}else if(x==='send'){S.sent=1;S.x=''}else if(x==='open'){S.m=3;S.x=''}else{S.x=x;keep=1}}
+ var y=$('app').scrollTop;render();
+ if(keep){[].forEach.call($('app').querySelectorAll('.enter'),function(n){n.classList.remove('enter')});$('app').scrollTop=y;var t=$('app').querySelector('.tip:last-of-type');if(k==='x'&&t)t.scrollIntoView({block:'nearest'})}else $('app').scrollTop=0;
+ var f=k&&document.querySelector('[data-'+k+'="'+d[k]+'"]');if(f&&!f.disabled)f.focus({preventScroll:true});else $('app').focus({preventScroll:true})});
+shop(0);render();
+window.go=function(o){for(var k in o)S[k]=o[k];render()};window.shopTo=shop;
+})();
+</script>
+</body>
+</html>
