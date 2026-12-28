@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>FirstClub concept: a time you can plan around | Sreelakshmi Prakash</title>
+<style>
+@font-face{font-family:Schib;src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--back:#DCE5DA;--ink:#15241A;--soft:#506055;--line:#B9C7B8;--leaf:#1D6A3C;--leafbg:#D3E8D5;--sun:#F4C33B;--sunbg:#FCEFC4;--sunink:#5B4300;--tom:#B8341C;--f:Schib,system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--ink);font:16px/1.5 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font-size:clamp(28px,3.8vw,42px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0}
+header p{margin:8px 0 0;max-width:58ch;color:var(--soft)}
+header a{color:inherit;font-size:15px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid #93A594;margin:20px 0 24px}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:10px 0;font-weight:600;color:var(--soft);min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+/* the evening ruler */
+.ruler{background:#fff;padding:18px 24px 14px;margin-bottom:28px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:12px}
+.rhead h2{margin:0;font-size:19px;letter-spacing:-.01em}
+.next{border:0;background:var(--ink);color:#fff;border-radius:4px;padding:10px 16px;font-weight:600;font-size:15px;min-height:44px}
+.next:disabled{background:#8D9B8F;cursor:default}
+.track{position:relative;height:148px;border-bottom:2px solid var(--ink)}
+.bar{position:absolute;height:32px;display:flex;align-items:center;padding:0 9px;font-size:14px;font-weight:600;white-space:nowrap;border-right:4px solid var(--ink)}
+.b0{top:4px;background:var(--leafbg)}.b1{top:44px;background:var(--sun)}.b2{top:84px;background:var(--sun)}
+.bar.old{background:repeating-linear-gradient(135deg,#E9EEE8 0 5px,#D6DED5 5px 10px);color:var(--soft);border-right-color:#8D9B8F}
+.now{position:absolute;top:0;bottom:-2px;width:2px;background:var(--tom);pointer-events:none}
+.home{position:absolute;bottom:0;transform:translateX(-50%);background:var(--leaf);color:#fff;font-size:13px;font-weight:600;padding:4px 8px;white-space:nowrap}
+.ticks{position:relative;height:24px;font-size:13px;color:var(--soft)}
+.ticks span{position:absolute;transform:translateX(-50%);top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:calc(100% + 28px);margin:2px -14px 0;height:44px;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#C9D3C8}
+input[type=range]::-moz-range-track{height:4px;background:#C9D3C8}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--tom);border:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--tom);border:0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 326px minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.side h2{font-size:20px;line-height:1.2;margin:0 0 8px;letter-spacing:-.015em}
+.side p{margin:0 0 14px;color:var(--soft);font-size:15px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.opts{display:grid;gap:6px;justify-items:start}
+.opts button{border:1px solid #8FA190;background:none;border-radius:4px;padding:9px 12px;font-size:15px;line-height:1.3;min-height:42px;text-align:left}
+.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.phone{width:326px;max-width:100%;height:660px;border:3px solid var(--ink);border-radius:40px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.stat{height:38px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 4px;font-size:13px;font-weight:600}
+.nav{height:46px;flex:none;display:flex;align-items:center;padding:0 20px;font-weight:600;border-bottom:1px solid #DCE3DB}
+.app{flex:1;overflow:auto;padding:18px 20px 20px;display:flex;flex-direction:column;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.lab{font-size:14px;color:var(--soft);margin:0}
+.big{font-size:50px;line-height:1;letter-spacing:-.045em;font-weight:800;margin:4px 0 4px}
+.big small{font-size:20px;letter-spacing:-.01em;font-weight:600;margin-left:4px}
+.was{font-size:14px;color:var(--soft);margin:0;min-height:21px}
+.msg{padding:12px 14px;margin:14px 0 0;font-size:15px;line-height:1.4;background:var(--leafbg)}
+.msg.late{background:var(--sunbg);color:var(--sunink)}
+.msg b{display:block;margin-bottom:2px}
+.new{outline:2px dashed var(--leaf);outline-offset:3px}
+.st{list-style:none;padding:0;margin:20px 0 0;font-size:15px}
+.st li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #DCE3DB;color:#7C897E}
+.st li.d{color:var(--ink)}.st li.d b{font-weight:600}.st b{font-weight:500}
+.foot{margin-top:auto;padding-top:16px;display:grid;gap:8px}
+.ph{width:100%;border:1.5px solid var(--ink);background:#fff;border-radius:4px;min-height:46px;font-weight:600;font-size:15px;padding:10px}
+.ph.q{border:0;text-decoration:underline;text-underline-offset:4px;font-weight:500;min-height:44px}
+.trace{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid #93A594;font-size:15px}
+.trace li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.key{display:inline-flex;gap:9px;align-items:center;font-size:14px;color:var(--soft)}
+.key i{width:22px;height:13px;outline:2px dashed var(--leaf)}
+.banner{background:var(--sunbg);color:var(--sunink);padding:10px 14px;margin:0 0 20px;font-size:15px}
+.desk{background:#fff;padding:clamp(16px,3vw,32px)}
+.desk h2{font-size:22px;letter-spacing:-.015em;margin:0 0 4px;line-height:1.2}
+.desk p{margin:0 0 16px;color:var(--soft);max-width:68ch;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;color:var(--soft);font-size:14px;text-align:right;vertical-align:bottom;line-height:1.25;padding:6px 8px;border-bottom:1px solid var(--ink)}
+td{text-align:right;padding:12px 8px;border-bottom:1px solid #DCE3DB}
+th:first-child,td:first-child{text-align:left;padding-left:0}td:first-child{font-weight:600}
+.pad{margin-top:36px;padding-top:24px;border-top:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.pad output{font-weight:800;font-size:26px;letter-spacing:-.02em}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.res div{border-top:4px solid var(--leaf);padding-top:8px}.res div+div{border-color:var(--sun)}
+.res b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.res span{font-size:15px;color:var(--soft);line-height:1.35;display:block}
+.say{margin:18px 0 0!important;color:var(--ink)!important}
+.stop{margin:36px 0 0;border-top:1px solid var(--ink);padding-top:24px}
+.stop ul{margin:10px 0 0;padding-left:20px;max-width:70ch}.stop li{margin-bottom:8px}
+footer{margin-top:28px;font-size:14px;color:var(--soft)}
+@media(max-width:980px){.stage{grid-template-columns:326px minmax(0,1fr)}.phone{grid-row:1/3;grid-column:1}.ctl,.why{grid-column:2}}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}.stage>*{grid-column:1!important;grid-row:auto!important}.phone{justify-self:center;order:0}.why{order:1}.ctl{order:2}.ruler{padding:14px 16px 8px;margin-bottom:20px}.bar{font-size:13px;padding:0 6px}.pad{grid-template-columns:minmax(0,1fr)}th,td{padding-left:5px;padding-right:5px;font-size:14px}.next{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>A time you can plan around</h1><p>When an order is going to be late, tell the customer once, early, with a time that will hold.</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-controls="cust" aria-selected="true">One order, minute by minute</button>
+  <button role="tab" id="t2" aria-controls="team" aria-selected="false">The team’s check</button>
+</div>
+<section id="cust" role="tabpanel" aria-labelledby="t1">
+  <div class="ruler">
+    <div class="rhead"><h2 id="rh"></h2><button class="next" id="next">Skip to the next change</button></div>
+    <div class="track" id="track"></div>
+    <div class="ticks" id="ticks"></div>
+    <input type="range" id="m" min="0" max="66" value="0" aria-label="Time of the evening">
+  </div>
+  <div class="stage">
+    <div class="side ctl">
+      <h2>Change the evening</h2>
+      <p>Drag the red marker, or change what goes wrong.</p>
+      <div id="controls"></div>
+    </div>
+    <div class="phone">
+      <div class="stat"><span id="clock"></span><span>86%</span></div>
+      <div class="nav">Your order</div>
+      <div class="app" id="app"></div>
+    </div>
+    <div class="side why">
+      <div aria-live="polite"><h2 id="wt"></h2><p id="wp"></p></div>
+      <ul class="trace" id="trace"></ul>
+      <span class="key"><i></i>New in this concept</span>
+    </div>
+  </div>
+</section>
+<section id="team" role="tabpanel" aria-labelledby="t2" hidden>
+  <p class="banner">Every number here is made up to show how the check works. None of it is FirstClub’s data or a forecast.</p>
+  <div class="desk">
+    <h2>First, run it silently</h2>
+    <p>For two weeks the system works out the new time but shows it to nobody. This table asks one question: if we had told the customer, would we have been right?</p>
+    <div class="scroll"><table><thead><tr><th>Why it was late</th><th>Late orders</th><th>Spotted before the first time passed</th><th>Minutes of warning, middle order</th></tr></thead><tbody>
+      <tr><td>No rider in time</td><td>120</td><td>108</td><td>14</td></tr>
+      <tr><td>A stop was added</td><td>90</td><td>81</td><td>11</td></tr>
+      <tr><td>Slow on the way</td><td>60</td><td>33</td><td>4</td></tr>
+      <tr><td>Packing took longer</td><td>30</td><td>24</td><td>9</td></tr></tbody></table></div>
+    <div class="pad">
+      <div><h2>How much room to add?</h2><p>A longer time is easier to keep, but it makes people wait on a guess. The team picks the smallest number that holds often enough.</p>
+        <label for="pad">Minutes added to the estimate: <output id="po"></output></label>
+        <input type="range" id="pad" min="0" max="20" step="1" value="8"></div>
+      <div><div class="res"><div><b id="kept"></b><span>of new times would have been kept</span></div><div><b id="early"></b><span>minutes the order arrives before the time given, on average</span></div></div><p class="say" id="say"></p></div>
+    </div>
+    <div class="stop"><h2>When to stop</h2><ul>
+      <li>Late customers come back as often as everyone else: the problem is too small to build for.</li>
+      <li>Most late orders can’t be spotted early: fix the estimate first.</li>
+      <li>In the live test, late orders are split at random. If people who got a new time don’t contact support less or order again more, don’t add anything else.</li></ul></div>
+  </div>
+</section>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with FirstClub. Sample orders and sample data only. I haven’t seen what the app shows today when an order runs late.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},MAX=66,FIRST=30;
+function t(m){var x=7*60+12+m;return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+/* minutes after payment at 7:12 pm. risk: when the system can tell. nt: new time. If it fails: hand = a person takes over, pt = their time, sent at ps */
+var K={
+ rider:{n:'No rider is free',pack:10,risk:15,nt:46,leave:28,arr:43,hand:40,ps:44,pt:63,leave2:48,arr2:61,why:'We’re still finding a rider. Your order is packed and waiting at the store.',rule:'Packed, but no rider 15 minutes after payment.'},
+ stop:{n:'Another stop is added',pack:10,risk:18,nt:42,leave:18,arr:39,hand:36,ps:39,pt:55,leave2:18,arr2:53,why:'Your rider is dropping off another order first.',rule:'A second order joined the trip before it left the store.'},
+ slow:{n:'The ride is slow',pack:9,risk:23,nt:43,leave:15,arr:41,hand:37,ps:40,pt:56,leave2:15,arr2:54,why:'Your rider is on the way, but moving slower than planned.',rule:'The live estimate went past the time shown.'},
+ fine:{n:'Nothing goes wrong',pack:9,leave:15,arr:27}};
+var S={k:'rider',hold:1,later:0,m:0,ask:0,cancel:null};
+function ev(){var k=K[S.k],e=[k.pack];if(S.k==='fine')e.push(k.leave,k.arr);else{e.push(k.risk);if(S.hold)e.push(k.leave,k.arr);else e.push(k.leave2,k.hand,k.ps,k.arr2)}
+ if(S.cancel!==null)e=e.filter(function(x){return x<=S.cancel});
+ return e.sort(function(a,b){return a-b}).filter(function(x,i,a){return a.indexOf(x)===i})}
+function st(){var k=K[S.k],m=S.m,f=S.k==='fine',fail=!f&&!S.hold,arr=fail?k.arr2:k.arr,leave=fail?k.leave2:k.leave;
+ return{k:k,m:m,arr:arr,leave:leave,done:m>=arr&&S.cancel===null,packed:m>=k.pack,left:m>=leave,late:!f&&m>=k.risk,hand:fail&&m>=k.hand,ps:fail&&m>=k.ps,can:S.cancel!==null&&m>=S.cancel}}
+function pos(m){return(100*m/MAX)+'%'}
+function render(){var s=st(),k=s.k,h='',app=$('app');
+ var shown=s.ps?k.pt:s.late?k.nt:FIRST;
+ /* ruler */
+ var b='<div class="bar b0'+(s.late?' old':'')+'" style="left:0;width:'+pos(FIRST)+'">'+(s.late?'First time: ':'Told: by ')+t(FIRST)+'</div>';
+ if(s.late)b+='<div class="bar b1'+(s.ps?' old':'')+'" style="left:'+pos(k.risk)+';width:'+pos(k.nt-k.risk)+'">'+(s.ps?'New time: ':'Told: by ')+t(k.nt)+'</div>';
+ if(s.ps)b+='<div class="bar b2" style="left:'+pos(k.ps)+';width:'+pos(k.pt-k.ps)+'">By '+t(k.pt)+'</div>';
+ if(s.done)b+='<div class="home" style="left:'+pos(Math.max(8,Math.min(58,s.arr)))+'">Arrived '+t(s.arr)+'</div>';
+ b+='<div class="now" style="left:'+pos(s.m)+'"></div>';$('track').innerHTML=b;
+ $('rh').textContent='It’s '+t(s.m)+' pm';$('clock').textContent=t(s.m);$('m').value=s.m;$('m').setAttribute('aria-valuetext',t(s.m)+' pm');
+ $('next').disabled=!ev().some(function(x){return x>s.m});
+ /* phone */
+ if(s.can){h='<p class="lab">Order cancelled</p><div class="big">'+t(S.cancel)+'<small>pm</small></div><p class="was">Before it left the store</p><div class="msg new"><b>Full refund started</b>It goes back to the way you paid.</div>'}
+ else if(s.done){var early=shown-s.arr;h='<p class="lab">Arrived</p><div class="big">'+t(s.arr)+'<small>pm</small></div><p class="was">'+(s.late?'First shown: by '+t(FIRST):'')+'</p><div class="msg'+(s.late?' new':'')+'"><b>'+early+' minutes before the '+(s.late?'time we gave you':'time shown')+'</b>'+(s.late?'We were '+(s.arr-FIRST)+' minutes later than the first time you saw. Sorry about that.':'Enjoy your groceries.')+'</div>'}
+ else{h='<p class="lab">Arriving by</p><div class="big">'+(s.hand&&!s.ps?'<span style="font-size:34px;letter-spacing:-.03em">Checking</span>':t(shown)+'<small>pm</small>')+'</div><p class="was">'+(s.late?'First shown: <s>'+t(FIRST)+' pm</s>'+(s.hand?', then <s>'+t(k.nt)+' pm</s>':''):'')+'</p>';
+  if(s.ps)h+='<div class="msg late new"><b>Asha at the store</b>I’ve spoken to your rider. You’ll have it by '+t(k.pt)+'. I’m watching this one until it reaches you.</div>';
+  else if(s.hand)h+='<div class="msg late new"><b>We won’t make '+t(k.nt)+'</b>A person at the store has your order now. They’ll send you a time by '+t(k.nt)+'.</div>';
+  else if(s.late)h+='<div class="msg late new"><b>It’ll be later than we said</b>'+k.why+'</div>';
+  else h+='<div class="msg"><b>All going to plan</b>We’ll tell you if this time changes.</div>'}
+ h+='<ul class="st">'+[['Paid',0,1],['Packed',k.pack,s.packed],['Left the store',s.leave,s.left&&!s.can],['At your door',s.arr,s.done]].map(function(r){return'<li class="'+(r[2]?'d':'')+'"><b>'+r[0]+'</b><span>'+(r[2]?t(r[1])+' pm':'')+'</span></li>'}).join('')+'</ul>';
+ h+='<div class="foot">';
+ if(S.later&&s.late&&!s.left&&!s.can&&!s.done)h+='<button class="ph new" data-a="cancel">Cancel for a full refund</button>';
+ if(!s.can&&!s.done)h+='<button class="ph q" data-a="ask">'+(S.ask?'A person will reply in this order':'Ask a person')+'</button>';
+ h+='</div>';app.innerHTML=h;
+ /* explanation */
+ var T,P,R=[];
+ if(s.can){T='The customer decides while it’s still possible';P='The order never left the store, so nobody made a wasted trip.';R=['Fresh items go back only if they’re still fit to sell. The cost of the rest has to be counted.','Today’s terms don’t allow this after an order is accepted. That’s why it’s tested last.']}
+ else if(s.done&&!s.late){T='Most orders should look like this';P='No extra messages. The new part stays out of the way when nothing goes wrong.';R=['The first time shown is still the one that matters most.']}
+ else if(s.done){T=S.hold?'Judged on both times':'Better than silence, still a miss';P=S.hold?'The order kept the new time, but it was still late against the first one. Both are counted.':'The last time held, but the two before it didn’t. All of them are counted.';R=['Main measure: of orders that miss the first time, how many got a new time before it passed and arrived by it.','<b>To stop cheating:</b> also track how many minutes later the new time was. A very late time is easy to keep.',S.hold?'Cancelled orders count as a miss.':'This order counts as a miss, because the new time wasn’t kept.']}
+ else if(s.ps){T='A person gives the last time';P='They’ve checked with the rider, so this time comes from someone who knows.';R=['One name, one thread. The customer doesn’t have to explain the order again.','No refund or credit is promised by the app.']}
+ else if(s.hand){T='The app stops guessing';P='The new time won’t hold either. A third automatic time would only make it worse, so a person takes over.';R=['The customer hears '+(k.nt-k.hand)+' minutes before the new time passes.','If too many orders reach this step, the estimate is the problem. Fix that before adding more people.']}
+ else if(s.late&&s.m<k.risk+4){T='Told '+(FIRST-k.risk)+' minutes before the first time passes';P='One message, with the reason and a time that has room in it.';R=['<b>What set it off:</b> '+k.rule,'The first time stays on screen, crossed out. Nobody has to wonder if they misread it.','The rider isn’t blamed or rushed to make up the gap.']}
+ else if(s.late){T='The time doesn’t creep';P='It stays at '+t(k.nt)+', even if the live estimate moves around by a few minutes.';R=['The app speaks up again only if '+t(k.nt)+' can’t be kept.','“On time” never appears once the first time has been missed.']}
+ else{T='A first time, checked in the background';P='The customer sees one time. The system keeps asking if it still holds.';R=['It watches three things: is there a rider, has a stop been added, and does the live estimate still fit?']}
+ $('wt').textContent=T;$('wp').textContent=P;$('trace').innerHTML=R.map(function(x){return'<li>'+x+'</li>'}).join('')}
+function controls(){function g(l,key,o){return'<fieldset><legend>'+l+'</legend><div class="opts">'+o.map(function(x){return'<button data-s="'+key+'" data-v="'+x[0]+'" aria-pressed="'+(String(S[key])===String(x[0]))+'">'+x[1]+'</button>'}).join('')+'</div></fieldset>'}
+ $('controls').innerHTML=g('What goes wrong?','k',Object.keys(K).map(function(x){return[x,K[x].n]}))+(S.k==='fine'?'':g('Does the new time hold?','hold',[[1,'Yes'],[0,'No, it slips again']])+g('What are we testing?','later',[[0,'First test: the new time only'],[1,'Later test: add a way to cancel']]))}
+$('controls').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset.s,v=b.dataset.v;S[s]=s==='k'?v:+v;S.ask=0;S.cancel=null;if(s==='k')S.m=v==='fine'?0:K[v].risk;if(s==='hold'&&!S.hold&&S.m>K[S.k].hand)S.m=K[S.k].hand;if(s==='later'&&S.later)S.m=K[S.k].risk;controls();render();$('controls').querySelector('[data-s='+s+'][data-v="'+v+'"]').focus()});
+$('app').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.a==='ask')S.ask=1;else S.cancel=S.m;render()});
+$('m').addEventListener('input',function(){S.m=+this.value;if(S.cancel!==null&&S.m<S.cancel)S.cancel=null;render()});
+$('next').onclick=function(){var n=ev().filter(function(x){return x>S.m})[0];if(n!==undefined){S.m=n;render()}};
+$('ticks').innerHTML=[8,18,28,38,48,58].map(function(m){return'<span style="left:'+pos(m)+'">'+t(m)+'</span>'}).join('');
+/* sample: how far each of 20 estimates was off, in minutes (positive = later than estimated) */
+var OFF=[-4,-3,-2,-2,-1,0,0,1,1,2,3,3,4,5,6,7,9,12,16,24];
+function pad(){var p=+$('pad').value,k=OFF.filter(function(x){return x<=p}),pc=Math.round(100*k.length/OFF.length),e=k.reduce(function(a,x){return a+p-x},0)/k.length;
+ $('po').textContent=p;$('kept').textContent=pc+'%';$('early').textContent=Math.round(e);
+ $('say').textContent=p<5?'Too tight. Too many customers would be let down a second time.':p<=12?'A sensible place to start: most times hold, without a long wait on a guess.':'Easy to keep, but customers are told to wait much longer than they need to.'}
+$('pad').addEventListener('input',pad);
+[['t1','cust','t2','team'],['t2','team','t1','cust']].forEach(function(x){$(x[0]).onclick=function(){$(x[1]).hidden=false;$(x[3]).hidden=true;$(x[0]).setAttribute('aria-selected','true');$(x[2]).setAttribute('aria-selected','false')}});
+S.m=K.rider.risk;controls();render();pad();
+if(location.hash==='#team')$('t2').click();
+})();
+</script>
+</body>
+</html>

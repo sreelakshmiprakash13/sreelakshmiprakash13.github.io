@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>FirstClub: my first 6 months · Sreelakshmi Prakash</title>
+<meta name="description" content="What I’d work on in my first 6 months at FirstClub, with one problem found in the product and a prototype of the fix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../case/case.css">
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
+.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.plan ul{margin:12px 0 0;font-size:16px}
+.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
+.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.probs div.top{border-top:3px solid var(--c)}
+.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.probs dl{margin:0;font-size:15px}
+.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
+.probs dd{margin:2px 0 0}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.measure div{padding:20px 24px 24px 0;min-width:0}
+.measure div+div{border-left:1px solid var(--line);padding-left:24px}
+.measure .lbl{margin-bottom:8px}
+.measure p{margin:0;font-size:17px;line-height:1.45}
+.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
+.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
+.proto img{border:0!important;border-radius:33px!important}
+.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
+.fine{font-size:14px;color:var(--muted);max-width:44em}
+body.fc{--p:#1D6A3C;--c:#1D6A3C;--cs:#D3E8D5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.fc{--p:#8FD0A4;--c:#8FD0A4;--cs:#1F3A28}}
+:root[data-theme="dark"] body.fc{--p:#8FD0A4;--c:#8FD0A4;--cs:#1F3A28}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
+.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
+.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
+.move b{color:var(--ink);font-weight:600}
+.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
+.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
+.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
+.collage .slip strong{font-size:clamp(19px,2vw,24px)}
+.slip{margin:0;padding:0}
+.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
+.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
+.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
+@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
+  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
+  .note-fix span{animation:fade .5s ease 1s both}
+}
+.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
+.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
+.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
+.stats .kpi b{color:var(--c)}
+.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.pshot a{display:block;border-radius:28px}
+.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
+.pshot p:last-child{margin-bottom:0}
+.air .teamshot{margin-top:40px}
+.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
+@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
+@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+.tbar{height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 0 18px;font-weight:600;font-size:15px;border-right:5px solid #15241A;white-space:nowrap}
+.tbar b{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.tbar.old{width:62%;color:#506055;border-right-color:#8D9B8F;background:repeating-linear-gradient(135deg,#E9EEE8 0 5px,#D6DED5 5px 10px)}
+.tbar.old b{text-decoration:line-through;text-decoration-thickness:2px}
+.tbar.new{margin:8px 0 0 22%;width:70%;background:#F4C33B;color:#15241A}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
+@media (max-width:420px){.collage .slip-card{padding:14px 0 12px}.tbar{height:38px;font-size:14px;padding:0 8px 0 12px}.tbar b{font-size:19px}.slip-foot{font-size:13px;padding:0 12px}}
+</style>
+</head>
+<body class="air fc">
+<div class="wrap">
+<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<main>
+
+<header class="hero">
+  <span class="tab"><span>For FirstClub</span><span>Dec 2026</span></span>
+  <div class="head">
+    <div class="hgrid">
+      <div>
+        <h1>What I’d do in my first 6 months at FirstClub</h1>
+        <p class="lede">Your customers will wait for better groceries. What some can’t plan around is a delivery time that slips. I prototyped a way to tell them once, early, with a time that holds.</p>
+        <p class="move"><b>The number I’d move:</b> late orders where the customer got a new time before the first one passed, and the order arrived by it.</p>
+        <div class="links">
+          <a class="main" href="prototype.html">Try the prototype</a>
+          <a href="../../">My portfolio</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 178, 168 200 M151 189 L170 202 L148 206"/></svg></div>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype order screen: arriving by 7:58 pm, first shown 7:42 pm crossed out, with the reason for the change" width="652" height="1320"></a>
+        <figure class="slip">
+          <div class="slip-card">
+            <div class="tbar old"><span>First time</span><b>7:42</b></div>
+            <div class="tbar new"><span>New time</span><b>7:58</b></div>
+            <p class="slip-foot">Sent at 7:27, with the reason. That’s 15 minutes before the first time passes.</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
+      <div><b>Based on</b><span>Public reviews, your terms, job posts and interviews</span></div>
+      <div><b>Looked at</b><span>28 Dec 2026</span></div>
+      <div><b>What this is</b><span>My own concept work, not affiliated with FirstClub</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="kpis stats">
+  <div class="kpi"><b>29+</b><span>of 298 recent low-star Play Store reviews are about a late order</span></div>
+  <div class="kpi"><b>16</b><span>of those describe a time that kept moving or stayed wrong, or no useful answer while waiting</span></div>
+  <div class="kpi"><b>30 min</b><span>is what the app listing promises, with live tracking</span></div>
+</div>
+<p class="note">Reviews with one to three stars, 1 Oct to 26 Dec 2026. They show a pattern, not how often it happens.</p>
+
+<section>
+  <h2>What I looked at</h2>
+  <p>Everything here is public. FirstClub doesn’t deliver where I live yet, so I haven’t placed an order, and I haven’t seen your data or internal tools. I checked all of it on 28 Dec 2026.</p>
+  <div class="tablewrap wide"><table>
+    <thead><tr><th>Source</th><th>What I checked</th></tr></thead>
+    <tbody>
+      <tr><td>Play Store reviews</td><td>298 reviews with one to three stars (1 Oct to 26 Dec), sorted by problem in a single pass. Each count is “at least”.</td></tr>
+      <tr><td>Play Store listing</td><td>What the app promises about delivery time, tracking and support</td></tr>
+      <tr><td>FirstClub’s terms</td><td>What customers are told about delivery times, cancelling and refunds</td></tr>
+      <tr><td>Supply Chain product job post</td><td>What the team owns, including the Promise Engine: availability and delivery time</td></tr>
+      <tr><td>Co-founder interview, BestMediaInfo, 16 Apr 2026</td><td>Why speed isn’t central to how FirstClub wants to be seen</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What already works</h2>
+  <p>Most people are happy: 324 of the newest 500 reviews (6 Nov to 27 Dec) gave five stars.</p>
+  <ul>
+    <li>Quality comes through. About 4 in 10 of the 670 four- and five-star reviews since October mention “fresh” or “quality”.</li>
+    <li>You don’t race on speed. That leaves room to give a time that’s honest, not just short.</li>
+    <li>Every one of the 29 late-order reviews has a reply from FirstClub.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Where people get stuck</h2>
+  <p>Three problems stood out in those 298 reviews. People who write low-star reviews aren’t typical customers, so treat these counts as a pattern, not a rate.</p>
+  <div class="probs">
+    <div class="top">
+      <b>The delivery time slips without a clear update</b>
+      <dl><dt>Evidence</dt><dd>At least 29 reviews are about a late order. In 6, the time shown kept moving or stayed wrong. In 13, the customer couldn’t get a useful answer while waiting. Three describe both.</dd>
+      <dt>Who it hurts</dt><dd>Anyone planning a meal, a school run or a trip to work around the delivery</dd>
+      <dt>Likely cost</dt><dd>Repeat support chats, and customers who don’t trust the next time they see</dd></dl>
+    </div>
+    <div>
+      <b>An item arrives spoiled or below par</b>
+      <dl><dt>Evidence</dt><dd>At least 34 reviews describe stale, spoiled or poor items.</dd>
+      <dt>Who it hurts</dt><dd>Customers who pay more because they expect better</dd>
+      <dt>Likely cost</dt><dd>Refunds, waste, and doubt about the main promise</dd></dl>
+    </div>
+    <div>
+      <b>Getting a problem fixed takes too long</b>
+      <dl><dt>Evidence</dt><dd>At least 18 reviews. Some say the time to report had closed, or that they could report only one item at a time.</dd>
+      <dt>Who it hurts</dt><dd>Customers with a fair complaint, and the support team</dd>
+      <dt>Likely cost</dt><dd>Repeat contacts, and a small mistake turning into a lost customer</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What I’d fix first, and why</h2>
+  <div class="tablewrap wide"><table>
+    <thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td>Tell late customers once, early, with a time that holds</td><td data-l="Impact">High for people whose order is late</td><td data-l="Effort">Medium: needs an estimate that can spot trouble early</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
+      <tr><td>Report every wrong item in one go, with one answer</td><td data-l="Impact">Medium</td><td data-l="Effort">Low to medium</td><td data-l="How sure I am">Low: only a few reviews mention it</td></tr>
+      <tr><td>Show Club House teams item complaints by batch, the same day</td><td data-l="Impact">Could be high</td><td data-l="Effort">Medium: depends on stock systems I can’t see</td><td data-l="How sure I am">Low</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">More reviews mention poor items than late ones. I’d still start with the time, because it can be tested in one area without changing suppliers, stock or staffing, and it fits what your Promise Engine is for.</p>
+</section>
+
+<section>
+  <h2>The prototype</h2>
+  <div class="pshot">
+    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: the new time won’t hold, so a named person at the store has checked with the rider and given a last time" width="652" height="1320"></a>
+    <div>
+      <p>Drag a marker through one evening. When there’s no rider, a stop is added or the ride is slow, the app sends one new time with the reason, before the first one passes.</p>
+      <p>If that time won’t hold either, the app stops guessing. A named person checks with the rider and gives the last time.</p>
+      <p>It doesn’t make deliveries faster. It makes the wait something people can plan around. Cancelling for a refund is a later test, because your terms don’t allow it once an order is accepted and fresh food can go to waste.</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+    </div>
+  </div>
+  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The team’s check: how early each kind of delay could be spotted, and how much room to add to the new time" width="2240" height="1286"></a><figcaption>The second tab: run it silently first, then choose how much room to add. Every number in it is made up.</figcaption></figure>
+  <p class="fine" style="margin-top:16px">A concept I built to show the idea, not FirstClub’s real product or data. It hasn’t been tested with customers.</p>
+</section>
+
+<section>
+  <h2>My first 6 months</h2>
+  <div class="plan">
+    <div>
+      <span class="when">Months 1–2</span>
+      <b>Find out how big it is</b>
+      <ul>
+        <li>Work shifts with Club House teams, riders and support, and follow late orders from start to finish</li>
+        <li>Count orders that miss the first time shown, and check if those customers come back less often</li>
+        <li>Work out new times silently and see how many would have held</li>
+      </ul>
+      <p class="done">Done when: we know the size, know how early trouble can be spotted, and have decided to go on or stop</p>
+    </div>
+    <div>
+      <span class="when">Months 3–4</span>
+      <b>Test it in one area</b>
+      <ul>
+        <li>Send one new time for late orders around one Club House</li>
+        <li>Split late orders at random and compare all of them</li>
+        <li>Give Club House teams a simple way to take over when a time won’t hold</li>
+      </ul>
+      <p class="done">Done when: the test has a clear result, good or bad</p>
+    </div>
+    <div>
+      <span class="when">Months 5–6</span>
+      <b>Widen what worked</b>
+      <ul>
+        <li>Add Club Houses if the main metric and repeat orders improved</li>
+        <li>Test cancelling while the order is still at the Club House, and count the waste</li>
+        <li>Start on reporting several wrong items in one go</li>
+      </ul>
+      <p class="done">Done when: the team reviews kept and missed times by Club House every week and acts on them</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How I’d know it worked</h2>
+  <div class="measure">
+    <div><span class="lbl">Main metric</span><p>Of orders that miss the first time shown, the share where the customer got a new time before it passed and the order arrived by it. Cancelled orders count as misses.</p></div>
+    <div><span class="lbl">Must not get worse</span><p>How many minutes later the new time is. A very late time is easy to keep.</p></div>
+    <div><span class="lbl">Does it matter?</span><p>Whether late customers contact support less and order again within 14 days, compared with late customers who saw today’s screen.</p></div>
+  </div>
+  <div class="later"><span class="lbl">What I don’t know yet</span>
+    <ul>
+      <li>How many orders are late, and how much of that comes from riders, stops or packing</li>
+      <li>What the app shows today when an order runs late</li>
+      <li>What the Promise Engine already does, and what is being built</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Three fair questions</h2>
+  <dl class="asks">
+    <dt>Why not just deliver faster?</dt>
+    <dd>More riders cost money, and speed isn’t what you want to be known for. Your co-founder has said customers will wait 20 to 30 minutes for better quality. This is about keeping that wait predictable.</dd>
+    <dt>What if you already have this?</dt>
+    <dd>Then I’d start with your numbers: how often the new time is sent before the old one passes, and how often it holds. The reviews suggest at least one of those still slips.</dd>
+    <dt>What would make you stop?</dt>
+    <dd>If late customers come back as often as everyone else, if most delays can’t be spotted early, or if people who get a new time behave no differently.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Why me</h2>
+  <p>Part of my job is deciding what happens when a step in a customer journey fails. At Mercedes-Benz India I specified the manual check that takes over when an ID check fails in a new loan system. It has been tested in user acceptance testing and isn’t live yet.</p>
+  <p>I also like working where the work happens. I sat with dealer sales teams, cut the manual fields that slowed them most, and had 7 fields filled in automatically for 36 dealerships. That’s been tested too, but isn’t live yet. I’ve trained 62 sales and business users on the new workflow. I haven’t worked in grocery or delivery before, which is why my plan starts in your Club Houses.</p>
+  <div class="next">
+    <a href="../../case/dishwasher-fit-check.html"><span class="mono">Closest project</span><b>Dishwasher fit check: what 67 unhappy reviews were really about</b></a>
+    <a href="../../case/kyc-recovery-study.html"><span class="mono">Also relevant</span><b>The KYC recovery gap: helping blocked customers get unstuck</b></a>
+  </div>
+</section>
+
+</main>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with FirstClub. Based on public information as of 28 Dec 2026.</footer>
+</div>
+</body>
+</html>
