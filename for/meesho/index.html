@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Meesho: my first 6 months · Sreelakshmi Prakash</title>
+<meta name="description" content="What I’d work on in my first 6 months at Meesho, with one problem found in the product and a prototype of the fix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../case/case.css">
+<style>
+@font-face{font-family:RZ;src:url(fonts/rz-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:MK;src:url(fonts/mk-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MK;src:url(fonts/mk-latin-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
+.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.plan ul{margin:12px 0 0;font-size:16px}
+.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
+.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.probs div.top{border-top:3px solid var(--c)}
+.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.probs dl{margin:0;font-size:15px}
+.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
+.probs dd{margin:2px 0 0}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.measure div{padding:20px 24px 24px 0;min-width:0}
+.measure div+div{border-left:1px solid var(--line);padding-left:24px}
+.measure .lbl{margin-bottom:8px}
+.measure p{margin:0;font-size:17px;line-height:1.45}
+.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
+.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
+.proto img{border:0!important;border-radius:33px!important}
+.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
+.fine{font-size:14px;color:var(--muted);max-width:44em}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
+.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
+.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
+.move b{color:var(--ink);font-weight:600}
+.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
+.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
+.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
+.collage .slip strong{font-size:clamp(19px,2vw,24px)}
+.slip{margin:0;padding:0}
+.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
+.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
+.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
+@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
+  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
+  .note-fix span{animation:fade .5s ease 1s both}
+}
+.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
+.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
+.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
+.stats .kpi b{color:var(--c)}
+.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.pshot a{display:block;border-radius:28px}
+.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
+.pshot p:last-child{margin-bottom:0}
+.air .teamshot{margin-top:40px}
+.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
+@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
+@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
+.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
+.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
+.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
+.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
+@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
+/* BRAND START */
+body.me{--bg:#E9DDEB;--paper:#FFFFFF;--ink:#2B0A25;--muted:#654A60;--line:#CDB6CB;--shadow:rgba(43,10,37,.2);--p:#4A0B3D;--c:#4A0B3D;--cs:#F4EAF4;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:RZ,Georgia,serif;--body:MK,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.me{--bg:#21081C;--paper:#34102D;--ink:#F8EAF5;--muted:#D3B4CC;--line:#5E3354;--shadow:rgba(0,0,0,.6);--p:#7A2467;--c:#FFB51F;--cs:#4A1A40;--on-proj:#FFFFFF;--on-accent:#2B0A25}}
+:root[data-theme="dark"] body.me{--bg:#21081C;--paper:#34102D;--ink:#F8EAF5;--muted:#D3B4CC;--line:#5E3354;--shadow:rgba(0,0,0,.6);--p:#7A2467;--c:#FFB51F;--cs:#4A1A40;--on-proj:#FFFFFF;--on-accent:#2B0A25}
+/* the page hangs from the tin strip of a wall calendar; the slip is one of its leaves */
+body.me :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b){font-weight:400;letter-spacing:0}
+body.me h2{font-size:clamp(32px,4vw,45px)}
+body.me :is(.plan b,.probs b){font-size:25px}
+body.me .head h1{line-height:1.03;font-size:clamp(37px,4.6vw,57px)}
+body.me .bn{color:var(--c)}
+body.me .tab{background:#4A0B3D;color:#fff;border-radius:5px 5px 0 0}
+body.me .head{border-radius:0 0 6px 6px;border:0;position:relative;padding-top:clamp(46px,5vw,70px)}
+body.me .head:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(#8E2A78,#4A0B3D)}
+body.me .links a{border-radius:6px}
+body.me .collage .slip-card{color:#2B0A25;background:#fff;border:0;border-radius:0 0 5px 5px;border-top:13px solid #C4152F}
+body.me .says.bk{background:#fff}
+body.me .says.ap{background:#FFB51F;border-top:0}
+body.me .slip-foot{color:#58394F;background:#fff}
+body.me{font-size:18px}
+body.me :is(.fine,.note,.probs dt,.plan .done,.move,.slip-foot){font-size:17px}body.me :is(.probs dl,.plan ul){font-size:17px}
+body.me .teamshot img{border-radius:0;box-shadow:none}
+body.me .tablewrap td{font-size:18px;color:var(--ink)}
+/* BRAND END */
+</style>
+</head>
+<body class="air me">
+<div class="wrap">
+<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<main>
+<header class="hero">
+  <span class="tab"><span>Concept for Meesho</span><span>Dec 2026</span></span>
+  <div class="head">
+    <div class="hgrid">
+      <div>
+        <h1>What I’d do in my first 6 months at <span class="bn">Meesho</span></h1>
+        <p class="lede">A customer asks for a return in time, and the pickup never comes. I prototyped one rule for that: the days we miss, and the days she then waits for us, are added back to her return window.</p>
+        <p class="move" style="margin-bottom:10px"><b>My own concept, not affiliated with Meesho.</b></p>
+        <p class="move"><b>The number I’d move:</b> days from asking for a return to the item being picked up, without the customer having to chase.</p>
+        <div class="links">
+          <a class="main" href="prototype.html">Try the prototype</a>
+          <a href="../../">My portfolio</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M122 136 C 138 128, 152 130, 172 142 M158 127 L173 143 L152 148"/></svg></div>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: we didn’t come today, that’s our mistake, today won’t count, and a new pickup time" width="688" height="1200"></a>
+        <figure class="slip"><div class="slip-card">
+          <div class="says bk"><span>The customer</span><b>“I asked on day 3.”</b></div>
+          <div class="says ap"><span>Day 8, still no pickup</span><b>“So is it too late now?”</b></div>
+          <p class="slip-foot">A made-up return. In the 3,997 low-star reviews I searched, at least 6 describe something like it.</p>
+        </div></figure>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
+      <div><b>For</b><span>Meesho’s product teams in Bengaluru</span></div>
+      <div><b>Based on</b><span>Meesho’s policy and blog, and app reviews</span></div>
+      <div><b>What this is</b><span>My own concept work, not affiliated with Meesho</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The prototype</h2>
+  <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png"><img src="team.png" alt="A row of calendar leaves. Two are stamped “We missed”, one is stamped “Waited”, and three yellow leaves have been added at the end. Below, the returns desk owns the pickup with a deadline."></picture></a><figcaption>Two missed days and one day of waiting, so three days come back. The case is made up.</figcaption></figure>
+  <div class="pshot" style="margin-top:48px">
+    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="The same kind of message in Hindi: this return is closed, why, and a button to ask again"></a>
+    <div>
+      <p>After every visit she gets one clear answer: picked up, we missed it, the agent says you weren’t home, or it failed the check. Only our misses add days. If she wasn’t home, the day counts, and a second time closes the request.</p>
+      <p>If she says “nobody came” and the agent says “not home”, neither one decides it. A person looks at the call, the location and the photo together. If it still isn’t clear, she gets the day back, once.</p>
+      <p>After two misses, the returns desk owns it, with a deadline. If that fails too, the head of the desk has to decide. And a return never closes silently: she hears why, by app, SMS or phone call, in English or Hindi.</p>
+      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:24px">A concept I built to show the idea, not Meesho’s real product, rules or data. It hasn’t been tested with customers, pickup agents or sellers.</p>
+</section>
+
+<section>
+  <h2>Why I picked this</h2>
+  <p>I searched 3,997 low-star Play Store reviews from 1 Nov to 27 Dec 2026 for words about returns. Not every match was read, so these are minimums. At least 37 describe a return or exchange pickup that never came or kept moving. At least 6 say the return got stuck and the window then closed. Low-star reviews only show that this happens, not how often, so my first job would be to count.</p>
+  <p>I passed on a bigger problem: cash orders that never get delivered. On Meesho’s call about its July to September 2026 results, the CFO said software changes are already bringing those down. I’d rather bring something that isn’t already being worked on in public.</p>
+  <div class="tablewrap wide"><table><thead><tr><th>Public page</th><th>What it says, checked on 29 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+  <tr><td>Meesho’s returns policy</td><td data-l="Says">The wording talks about raising an exchange inside the window, but about returning a return inside it. The window is usually 7 days.</td><td data-l="Can’t tell">What happens if she asks in time and the pickup doesn’t come</td></tr>
+  <tr><td>Meesho’s blog, 22 May 2026</td><td data-l="Says">Returns are photographed and scanned at each step, so sellers don’t have to prove a wrong return</td><td data-l="Can’t tell">What the customer sees when a pickup is missed</td></tr>
+  <tr><td>Meesho’s blog, 5 Jun 2026</td><td data-l="Says">The agent sees a picture of the item, and should only accept a match</td><td data-l="Can’t tell">What’s recorded when nobody reaches the door</td></tr>
+  <tr><td>A 2025 study in Management Science, with an Indian delivery firm</td><td data-l="Says">Some drivers record reasons like “customer unavailable” without going to the address</td><td data-l="Can’t tell">Whether it happens with return pickups, or at Meesho. The study is about deliveries.</td></tr>
+  </tbody></table></div>
+  <p class="note">So the photos and scans aren’t my idea. They already protect the seller. What I’d add is a promise to the customer, built on the same records.</p>
+</section>
+
+<section>
+  <h2>My first 6 months</h2>
+  <div class="plan">
+  <div><span class="when">Months 1–2</span><b>Find out whose miss it was</b><ul><li>Sit with support, pickup agents and a few sellers</li><li>In one city and a few small towns, take returns asked for in time but not picked up</li><li>Don’t trust the recorded reason alone: compare calls and location, and ring some customers</li></ul><p class="done">Done when: we know how many misses are ours. If it’s few, I’d stop and say so</p></div>
+  <div><span class="when">Months 3–4</span><b>Run the rule by hand</b><ul><li>Agree the limits with the returns, seller and legal teams</li><li>In one area, give the days back and send the message after each visit</li><li>Compare it with a similar area that carries on as usual</li></ul><p class="done">Done when: we can say if pickups finished sooner, and what the extra days cost</p></div>
+  <div><span class="when">Months 5–6</span><b>Build the small version, or drop it</b><ul><li>If it helped, build only the stamped date, the four answers and “ask again”</li><li>Use the photos and scans that already exist</li><li>Keep a person on the unclear cases</li></ul><p class="done">Done when: one area runs without me, or we’ve written down why it didn’t work</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How I’d know it worked</h2>
+  <div class="measure">
+    <div><span class="lbl">Main metric, always as a pair</span><p>Days from asking to picked up. And how many got there without having to chase. Days from pickup to refund are counted separately.</p></div>
+    <div><span class="lbl">Must not get worse</span><p>How many orders are returned, how many come back used or wrong, the cost of each return, and the agent’s time.</p></div>
+    <div><span class="lbl">Does it matter?</span><p>Whether people whose pickup was missed order again.</p></div>
+  </div>
+  <p class="note">This is easy to fake: mark every miss as “not home”, or let the extra days hide the delay. So the count starts the day she asks and never pauses, and we ring a sample of the “not home” customers every week.</p>
+</section>
+
+<section>
+  <h2>What people at Meesho might ask me</h2>
+  <dl class="asks">
+    <dt>Trust and safety: won’t people abuse this?</dt>
+    <dd>Some will try. So days only come back for our misses, two “not home” visits close the request, and seven extra days is the most anyone gets before a person decides. If the same customer, agent or courier keeps having unclear cases, someone looks closer.</dd>
+    <dt>The pickup agent: will this go on my record?</dt>
+    <dd>Not for an unclear case, and not for a missed visit the route made impossible. That’s my proposal, and it has to be written into the agent’s side too, or nobody will believe it. “We missed it” means the company, not the person.</dd>
+    <dt>The seller: who pays, and when do I get my stock?</dt>
+    <dd>I’d propose no extra charge for pickups we missed, and a date for when to expect the item. I can’t see who pays today when a pickup fails, so that’s a question for month 1. Extra days don’t allow extra wear: the item still has to pass the same check. Festival clothes lose value fast, so they’d need a shorter limit.</dd>
+    <dt>Legal: what about personal data?</dt>
+    <dd>One photo of the item, with no faces or rooms in it. The agent’s location is checked only around the visit. Sellers see the reason, not her number or address. I’d delete it all once the return and any dispute are closed, and legal would set how long that is under India’s data protection law.</dd>
+    <dt>My manager: what would make you stop?</dt>
+    <dd>If few misses are ours, if a request made in time is already protected inside Meesho’s systems, or if there’s nobody to run the desk. Without people behind it, the promise would only be a nicer message.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Why me</h2>
+  <p>I’ve written the rules for a case that gets stuck. At Mercedes-Benz India, when an identity check fails in our new loan system, a person has to take over. I wrote down who picks it up, the time limit, who takes over if it’s late, what they can decide and how the case gets back on track. If one document can’t be read, only that one is sent again.</p>
+  <p>I also start with the people who use the tool. I sat with dealer sales staff at their dealerships, and they told me which fields slowed them down most, so I cut those. Both have been tested with business users and aren’t live yet. I haven’t worked in e-commerce or delivery, which is why my plan starts by sitting with the people who have.</p>
+  <div class="next">
+    <a href="../../case/kyc-recovery-study.html"><span class="mono">Closest project</span><b>Why borrowers who changed their phone number can’t finish KYC</b></a>
+    <a href="../../"><span class="mono">Everything else</span><b>My portfolio</b></a>
+  </div>
+</section>
+
+</main>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with Meesho. Based on public information as of 29 Dec 2026.</footer>
+</div>
+</body>
+</html>
