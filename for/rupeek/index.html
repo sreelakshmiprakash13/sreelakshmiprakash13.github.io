@@ -10,7 +10,7 @@
 <style>
 @font-face{font-family:Anek;src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:Mul;src:url(fonts/mulish.woff2) format("woff2");font-weight:200 1000;font-display:swap}
-:root{color-scheme:light;--bg:#FBF6F1;--paper:#FFFDFB;--ink:#2C1324;--mut:#65505A;--line:#E6D6CC;--sh:rgba(30,5,20,.4);--band:#F8DFC6;--hot:#C23312;--act:#C23312;--act2:#99270C;--on-act:#FFFDFB;--top:#43163A;--top2:#5B2450;--on-top:#FFFDFB;--ring:#C23312;--ring-top:#FFC98A;--why:#FF9A4D;--on-why:#2C1324;--me:#2C1324;--on-me:#FFFDFB;--rule-me:#7F5F74;--pick:#43163A;--on-pick:#FFFDFB;--or:#FF9A4D;--go:#0C6A4A;--bad:#FBE1CF;--badink:#8C2D12;--wait:#FBE3A6;--waitink:#523A00;--pap:#F1D9A8;--pap2:#F8E3C3;--papl:#D2AE6E;--thr:#E5401F;--r:10px;--rp:14px;--dw:750;--d:Anek,system-ui,sans-serif;--b:Mul,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:light;--bg:#FBF6F1;--paper:#FFFDFB;--ink:#2C1324;--mut:#65505A;--line:#E6D6CC;--sh:rgba(30,5,20,.4);--band:#F8DFC6;--hot:#C23312;--act:#C23312;--act2:#99270C;--on-act:#FFFDFB;--top:#F1D9A8;--top2:#E9CB90;--on-top:#2C1324;--ring:#C23312;--ring-top:#99270C;--why:#FF9A4D;--on-why:#2C1324;--me:#2C1324;--on-me:#FFFDFB;--rule-me:#7F5F74;--pick:#43163A;--on-pick:#FFFDFB;--or:#FF9A4D;--go:#0C6A4A;--bad:#FBE1CF;--badink:#8C2D12;--wait:#FBE3A6;--waitink:#523A00;--pap:#F1D9A8;--pap2:#F8E3C3;--papl:#D2AE6E;--thr:#E5401F;--r:10px;--rp:14px;--dw:750;--d:Anek,system-ui,sans-serif;--b:Mul,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:var(--act) var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--b);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -69,11 +69,11 @@ table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{borde
 @media (max-width:640px){nav{padding:12px 0;gap:0 12px;font-size:14.5px;display:grid;grid-template-columns:1fr auto auto}nav span{grid-column:1/-1;grid-row:2}.hero{padding-top:8px;gap:20px}.lede{font-size:17px;line-height:1.42;margin:12px 0 8px}.own{font-size:15px;margin-bottom:16px}.btn{padding:0 20px;font-size:16px;min-height:44px}.prog{grid-template-columns:minmax(0,1fr)}.prog a.im,.prog figure{max-width:300px;margin-inline:auto}}
 @media (max-width:359px){nav{grid-template-columns:auto 1fr;gap:4px 16px}nav a:first-child,nav span{grid-column:1/-1;grid-row:auto}}
 body{font-size:18px}h1{font-size:clamp(46px,6vw,80px);line-height:.98;letter-spacing:-.035em}h2{letter-spacing:-.03em}h3,.why dt,.qa dt,.nx b,.ms .big{letter-spacing:-.015em}
-.top .btn:not(.o){background:var(--or);color:var(--ink)}.top .btn:not(.o):hover{background:var(--paper)}
+.top .btn:not(.o){background:var(--act);color:var(--on-act)}.top .btn:not(.o):hover{background:var(--act2)}.top .btn:not(.o):hover{background:var(--paper)}
 /* a jeweller's packet: the thread is tied until all three checks are true */
 .gp{width:100%;max-width:500px;justify-self:end}
-.gp>p{font:750 24px/1.2 var(--d);margin:0 0 12px}.gp .seg{margin-bottom:16px;--ring:var(--ring-top)}.gp .seg button{background:var(--top);color:var(--on-top);border-color:var(--or)}.gp .seg button:hover{background:var(--top2)}.gp .seg button[aria-pressed=true]{background:var(--or);color:var(--ink)}
-.fc{background:var(--go);color:var(--on-top);border-radius:14px 14px 0 0;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:16px;align-items:center;min-height:204px;transition:background-color .25s var(--ease)}
+.gp>p{font:750 24px/1.2 var(--d);margin:0 0 12px}.gp .seg{margin-bottom:16px;--ring:var(--ring-top)}.gp .seg button{background:var(--paper);color:var(--on-top);border-color:var(--act)}.gp .seg button:hover{background:var(--bg)}.gp .seg button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.fc{background:var(--go);color:var(--on-act);border-radius:14px 14px 0 0;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:16px;align-items:center;min-height:204px;transition:background-color .25s var(--ease)}
 .fc strong{display:block;font:800 43px/.98 var(--d);letter-spacing:-.03em}.fc p{margin:8px 0 0;font-size:17px;line-height:1.38}.fc svg{width:100%;height:auto;display:block}
 .gp[data-v=quiet] .fc{background:var(--wait);color:var(--waitink)}.gp[data-v=vault] .fc{background:var(--bad);color:var(--badink)}
 .fc .ok{display:none}.gp[data-v=ok] .fc .ok{display:inline}.gp[data-v=ok] .fc .bow{display:none}
