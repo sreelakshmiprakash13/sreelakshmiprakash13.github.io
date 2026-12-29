@@ -200,7 +200,7 @@ button:not(:disabled):active{transform:scale(.97)}
       <div><h2>How much room to add?</h2><p>A longer time is easier to keep, but it makes people wait on a guess. The team picks the smallest number that holds often enough.</p>
         <label for="pad">Minutes added to the estimate: <output id="po"></output></label>
         <input type="range" id="pad" min="0" max="20" step="1" value="8"></div>
-      <div><div class="res"><div><b id="kept"></b><span>of new times would have been kept</span></div><div><b id="early"></b><span>minutes the order arrives before the time given, on average</span></div></div><p class="say" id="say"></p></div>
+      <div><div class="res"><div><b id="kept"></b><span>of new times would have been kept</span></div><div><b id="early"></b><span>minutes early, on average, when the time is kept</span></div></div><p class="say" id="say"></p></div>
     </div>
     <div class="stop"><h2>When to stop</h2><ul>
       <li>Late customers come back as often as everyone else: the problem is too small to build for.</li>
@@ -244,7 +244,7 @@ function render(){var s=st(),k=s.k,h='',app=$('app');
  else{h='<p class="lab">Arriving by</p><div class="big">'+(s.hand&&!s.ps?'<span style="font-size:34px;letter-spacing:-.03em">Checking</span>':t(shown)+'<small>pm</small>')+'</div><p class="was">'+(s.late?'First shown: <s>'+t(FIRST)+' pm</s>'+(s.hand?', then <s>'+t(k.nt)+' pm</s>':''):'')+'</p>';
   if(s.ps)h+='<div class="msg late new"><b>Asha at the store</b>I’ve spoken to your rider. You’ll have it by '+t(k.pt)+'. I’m watching this one until it reaches you.</div>';
   else if(s.hand)h+='<div class="msg late new"><b>We won’t make '+t(k.nt)+'</b>A person at the store has your order now. They’ll send you a time by '+t(k.nt)+'.</div>';
-  else if(s.late)h+='<div class="msg late new"><b>It’ll be later than we said</b>'+k.why+'</div>';
+  else if(s.late)h+='<div class="msg late new"><b>It’ll be later than we said</b>'+(S.k==='rider'&&s.left?'Your rider has your order and is on the way.':k.why)+'</div>';
   else h+='<div class="msg"><b>All going to plan</b>We’ll tell you if this time changes.</div>'}
  var BK=(s.can?'':BASKET);
  h+='<div class="foot">';
@@ -273,8 +273,8 @@ function render(){var s=st(),k=s.k,h='',app=$('app');
  else{T='A first time, checked in the background';P='The customer sees one time. The system keeps asking if it still holds.';R=['It watches three things: is there a rider, has a stop been added, and does the live estimate still fit? None of them needs new information about the customer.']}
  $('wt').textContent=T;$('wp').textContent=P;$('trace').innerHTML=R.map(function(x){return'<li>'+x+'</li>'}).join('')}
 function controls(){function g(l,key,o){return'<fieldset><legend>'+l+'</legend><div class="opts">'+o.map(function(x){return'<button data-s="'+key+'" data-v="'+x[0]+'" aria-pressed="'+(String(S[key])===String(x[0]))+'">'+x[1]+'</button>'}).join('')+'</div></fieldset>'}
- $('controls').innerHTML=g('What goes wrong?','k',Object.keys(K).map(function(x){return[x,K[x].n]}))+(S.k==='fine'?'':g('Does the new time hold?','hold',[[1,'Yes'],[0,'No, it slips again']])+g('What are we testing?','later',[[0,'First test: the new time only'],[1,'Later test: add a way to cancel']]))}
-$('controls').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset.s,v=b.dataset.v;S[s]=s==='k'?v:+v;S.ask=0;S.cancel=null;if(s==='k')S.m=v==='fine'?0:K[v].risk;if(s==='hold'&&!S.hold&&S.m>K[S.k].hand)S.m=K[S.k].hand;if(s==='later'&&S.later)S.m=K[S.k].risk;controls();render();$('controls').querySelector('[data-s='+s+'][data-v="'+v+'"]').focus()});
+ $('controls').innerHTML=g('What goes wrong?','k',Object.keys(K).map(function(x){return[x,K[x].n]}))+(S.k==='fine'?'':g('Does the new time hold?','hold',[[1,'Yes'],[0,'No, it slips again']])+(S.k!=='rider'?'':g('What are we testing?','later',[[0,'First test: the new time only'],[1,'Later test: add a way to cancel']])))}
+$('controls').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=b.dataset.s,v=b.dataset.v;S[s]=s==='k'?v:+v;S.ask=0;S.cancel=null;if(s==='k'){S.m=v==='fine'?0:K[v].risk;if(v!=='rider')S.later=0}if(s==='hold'&&!S.hold)S.m=K[S.k].hand;if(s==='later'&&S.later)S.m=K[S.k].risk;controls();render();$('controls').querySelector('[data-s='+s+'][data-v="'+v+'"]').focus()});
 $('app').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.a==='ask')S.ask=1;else S.cancel=S.m;render()});
 $('m').addEventListener('input',function(){S.m=+this.value;if(S.cancel!==null&&S.m<S.cancel)S.cancel=null;render()});
 $('next').onclick=function(){var n=ev().filter(function(x){return x>S.m})[0];if(n!==undefined){S.m=n;render()}};

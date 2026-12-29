@@ -179,11 +179,11 @@ footer{margin-top:28px;font-size:15px;color:var(--soft);max-width:90ch}
   <p class="banner">Every name and number here is made up to show how the check works. None of it is Scapia’s data or a forecast.</p>
   <div class="desk">
     <h2>First test: one bank, North Bank</h2>
-    <p>Once a day, North Bank’s status for applications that came through the app is compared with what the app shows. It uses application numbers, never card numbers. Only the ones that disagree land here, with the fewest days left to switch on at the top.</p>
+    <p>Once a day, North Bank’s list of cards issued through the app is compared with what the app shows. It uses application numbers, never card numbers. Only the ones that disagree land here, with the fewest days left to switch on at the top. This is the first day of the check, so old gaps show up too.</p>
     <div class="two"><table><thead><tr><th>Application</th><th>Bank says</th><th class="hid">App says</th><th class="n">Days left</th></tr></thead><tbody id="q"></tbody></table><div class="note" id="note" aria-live="polite"></div></div>
     <div class="pad two">
-      <div><h2>How long to wait before asking the bank?</h2><p>Ask too soon and the team chases updates that were already on their way. Wait too long and the card gets there first. In this sample, cards arrive four days after approval.</p>
-        <label for="w">Hours after approval: <output id="wo"></output></label><input type="range" id="w" min="12" max="96" step="12" value="48"></div>
+      <div><h2>How long to wait before stepping in?</h2><p>Step in too soon and the team chases updates that were already on their way. Wait too long and the card gets there first. In this sample, cards arrive four days after approval.</p>
+        <label for="w">Hours after the bank’s list shows the card as issued: <output id="wo"></output></label><input type="range" id="w" min="12" max="96" step="12" value="24"></div>
       <div><div class="res"><div><b id="r1"></b><span>days left to fix a lost update before the card is delivered</span></div><div><b id="r2"></b><span>needless checks for every 100 approvals</span></div></div><p class="say" id="say"></p></div>
     </div>
     <div class="stop"><h2>When to stop</h2><ul>
@@ -204,19 +204,21 @@ var K={
  swap:{n:'The card came from a different bank',b:'Harbour Bank',stuck:2,seg:'“Finish KYC with North Bank”',h:'Finish your video KYC',p:'North Bank needs to verify you before we can go further.',ev:'Two reviewers had a card or approval from one bank while the app still showed another.'},
  no:{n:'The app says “not eligible”',b:'North Bank',stuck:3,seg:'“Not eligible”',h:'You’re not eligible right now',p:'We can’t offer you a card at the moment.',ev:'Two reviewers saw a rejection in the app after the bank had approved them.'},
  fine:{n:'Everything arrives on time',b:'North Bank',ev:''}};
-var S={k:'lost',mode:'fix',ans:1,d:0,scr:'home',pick:''};
+var S={k:'lost',mode:'fix',ans:1,d:0,scr:'home',pick:'',known:'',kd:0};
 function bankAt(d){return d<2?0:d<5?1:d<9?2:3}
 var BL=['Applied','KYC done','Card issued','Card delivered'];
 function fixKnown(d){ /* does the app agree with the bank on day d, with the fix */
  if(S.k==='fine')return true; if(d<K[S.k].stuck)return true; if(d<5)return S.k==='lost'; return d>=(S.ans?6:12)}
 function active(){return S.scr==='done'}
-function evs(){var e=[2,5,9];if(S.k!=='fine'){e.push(K[S.k].stuck);if(S.mode==='fix'){e.push(6);if(!S.ans)e.push(12)}else e.push(12)}return e.filter(function(x,i){return e.indexOf(x)===i}).sort(function(a,b){return a-b})}
+function evs(){var e=[2,5,9];if(S.k!=='fine'){e.push(K[S.k].stuck);if(S.mode==='fix'){if(S.known!=='found')e.push(6);if(!S.ans)e.push(12)}else e.push(12)}return e.filter(function(x,i){return e.indexOf(x)===i}).sort(function(a,b){return a-b})}
 function segs(){var a=[],k=K[S.k];
  if(S.k==='fine')return [[0,'Applied'],[2,'KYC done'],[5,'Card issued'],[9,'Card delivered']];
  a.push([0,'Applied']);if(k.stuck>2)a.push([2,'KYC done']);
  if(S.mode==='now'){a.push([k.stuck,k.seg,'off']);return a}
  if(S.k==='lost')a.push([2,'KYC done']);else a.push([k.stuck,'Out of date','off']);
- if(S.k==='lost')a.push([5,'Late','off']);
+ if(S.known==='found'){a.push([S.kd,'Card issued']);a.push([9,'Card delivered']);return a}
+ if(S.known==='early'){if(S.kd===k.stuck)a.pop();a.push([S.kd,'With the bank'])}
+ if(S.k==='lost'||S.known==='early')a.push([5,'Late','off']);
  if(S.ans){a.push([6,'Card issued']);a.push([9,'Card delivered'])}else{a.push([6,'Asked the bank','ask']);a.push([12,'Card delivered'])}
  return a}
 function draw(el,a){el.innerHTML=a.map(function(s,i){var e=i+1<a.length?a[i+1][0]:MAX;return '<div class="seg '+(s[2]||'')+(s[0]>S.d?' fut':'')+'" style="left:'+(s[0]/MAX*100)+'%;width:calc('+((e-s[0])/MAX*100)+'% - 2px)" title="'+s[1]+'"><span>'+s[1]+'</span></div>'}).join('');[].forEach.call(el.children,function(g){if(g.scrollWidth>g.clientWidth+1)g.firstChild.style.visibility='hidden'})}
@@ -242,7 +244,9 @@ function home(){var d=S.d,k=K[S.k],b=bankAt(d),h='',W={};
   return [h,{t:d<9?'The usual case stays quiet':'The deadline is on the screen',p:d<9?'No extra messages when the bank and the app agree.':'The date comes from the bank’s own 30-day rule.',l:d<9?[]:['Switching on happens with the bank, not here. The app only sends the customer to the right place.']}]}
  if(d<k.stuck||(S.k==='lost'&&d<6)){
   var late=d===5;return [pass(late?'behind':'wait','Status',late?'Still with the bank':'With the bank',36,'North Bank',['Next update by',dt(5)])+msg('Nothing for you to do','North Bank is deciding. We’ll tell you either way.',0,0)+steps(2,'North Bank'),{t:late?'The bank approved today. The app hasn’t heard':'Nothing is wrong yet',p:late?'The promise runs out tonight. If nothing arrives, the app asks.':'The bank is deciding, and the promised date hasn’t passed.',l:['“Next update by” is when the app will write again, even if the bank has no answer yet. It isn’t a decision date.']}]}
- if(d<6)return [pass(S.k==='no'?'bad':'wait','Status',k.h,30,'North Bank',['We’ll re-check',dt(6)])+msg('Has a bank already approved you?','Tell us and we’ll check now. You don’t need to apply again.',0,1)+'<button class="cta two" data-s="report">I have a card or an approval</button>',{t:'Wrong, but not a dead end',p:'The app doesn’t know yet. It still gives the customer a way to say so.',l:['The daily check with the bank catches this on '+dt(6)+' even if the customer does nothing.',k.ev]}];
+ /* what the bank told us stays on the screen */
+ if(S.known&&d>=S.kd&&d<(S.known==='found'?9:6)){S.scr=S.known;var y=screen();S.scr='home';y[0]=y[0].replace('<button class="plain" data-s="home">Back to my card</button>',S.known==='early'?'<button class="cta two" data-s="report">I have a card or an approval</button>':'');return y}
+ if(d<6)return [pass(S.k==='no'?'bad':'wait','Status',k.h,30,'North Bank',['We’ll re-check',dt(6)])+msg('Has a bank already approved you?','Tell us and we’ll check now. You don’t need to apply again.',0,1)+'<button class="cta two" data-s="report">I have a card or an approval</button>',{t:'Wrong, but not a dead end',p:'The app doesn’t know yet. It still gives the customer a way to say so.',l:['The daily check looks at cards the bank has issued. So it can catch this on '+dt(6)+', the day after approval, even if the customer does nothing.',k.ev]}];
  if(S.ans||d>=12){
   if(d<9)h=pass('','Status','Approved. On its way',64,'Courier',['Arrives by',dt(9)])+msg('We were behind. Now fixed',k.b+' approved you on 11 Jan, but we didn’t show it. You haven’t missed anything.',1,1)+steps(3,k.b);
   else h=pass('','Status','Ready to switch on',86,'You',['Switch on by',LAST])+(S.ans?'':msg('Meera sorted it out',k.b+' has confirmed your card. Thank you for waiting.',0,1))+'<button class="cta" data-s="bank">Switch on with '+k.b+'</button>'+steps(4,k.b);
@@ -289,9 +293,9 @@ function render(fc){var d=S.d,x=S.scr==='home'?home():screen();
  $('controls').innerHTML=c;
  if(fc){var f=document.querySelector(fc);if(f)f.focus({preventScroll:true})}}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
- if(b.dataset.g){var g=b.dataset.g,v=b.dataset.v;S[g]=g==='ans'?+v:v;S.scr='home';S.pick='';render('[data-g="'+g+'"][data-v="'+v+'"]')}
+ if(b.dataset.g){var g=b.dataset.g,v=b.dataset.v;S[g]=g==='ans'?+v:v;S.scr='home';S.pick='';S.known='';render('[data-g="'+g+'"][data-v="'+v+'"]')}
  else if(b.dataset.s){var s=b.dataset.s;
-  if(s==='check')S.scr=S.pick!==K[S.k].b?'nomatch':S.d<5?'early':(!S.ans&&S.d<12)?'person':'found';else{S.scr=s;S.pick=''}
+  if(s==='check')S.scr=S.pick!==K[S.k].b?'nomatch':S.d<5?'early':(!S.ans&&S.d<12)?'person':'found';if(s==='check'&&S.scr!=='nomatch'&&S.d<6){S.known=S.scr;S.kd=S.d}if(s!=='check'){S.scr=s;S.pick=''}
   render('#app button')}
  else if(b.dataset.b){S.pick=b.dataset.b;render('[data-b="'+S.pick+'"]')}
  else if(b.id==='next'){S.d=evs().filter(function(x){return x>S.d})[0];S.scr='home';S.pick='';render()}
@@ -303,11 +307,11 @@ var Q=[['A4471','North Bank','Issued 24 days ago','KYC pending',6,'The bank’s 
 ['A2086','North Bank','Issued 17 days ago','Not eligible',13,'Harbour Bank turned the customer down, then North Bank approved them. The app kept the first answer.','Show the newest answer from any bank.','Product and engineering'],
 ['A9312','North Bank','Issued 9 days ago','Reviewing',21,'The update arrived with an old phone number, so it matched no one.','Ask the customer to confirm the number, then link the card.','Support'],
 ['A5520','North Bank','Issued 4 days ago','KYC with Harbour Bank',26,'The application moved from Harbour Bank to North Bank. The app still follows the first.','Move the status to the bank that issued the card.','Product and engineering'],
-['A7748','North Bank','Issued 2 days ago','Reviewing',28,'No update yet.','Ask the bank. No customer message needed until the promised date.','Automatic']],sel=0;
+['A7748','North Bank','Issued today','Reviewing',30,'No update yet.','Check again tomorrow. If the app still shows the old status, correct it.','Automatic']],sel=0;
 function queue(){$('q').innerHTML=Q.map(function(r,i){return '<tr class="'+(i===sel?'sel':'')+'"><td><button class="pick" data-q="'+i+'" aria-pressed="'+(i===sel)+'">'+r[0]+'</button></td><td>'+r[2]+'</td><td class="hid">'+r[3]+'</td><td class="n"><span class="left '+(r[4]<10?'hot':'')+'">'+r[4]+'</span></td></tr>'}).join('');
  var r=Q[sel];$('note').innerHTML='<h3>'+r[0]+', '+r[1]+'</h3><dl><dt>The app says</dt><dd>'+r[3]+'</dd><dt>Why they disagree</dt><dd>'+r[5]+'</dd><dt>Next step</dt><dd>'+r[6]+'</dd><dt>Owner</dt><dd>'+r[7]+'</dd></dl>'}
-function wait(){var h=+$('w').value,n=Math.round(96*Math.exp(-Math.pow(h/20,1.2)));$('wo').textContent=h;$('r1').textContent=(96-h)/24;$('r2').textContent=n;
- $('say').textContent=h<36?'Too eager: most of these updates would have arrived anyway.':h<=60?'A sensible place to start: few needless checks, and still before most cards are delivered.':'Too slow: little or no time left before the card arrives.'}
+function wait(){var h=+$('w').value,n=Math.round(96*Math.exp(-Math.pow(h/10,1.2)));$('wo').textContent=h;$('r1').textContent=(96-h)/24;$('r2').textContent=n;
+ $('say').textContent=h<24?'Too eager: most of these updates would have arrived anyway.':h<=24?'A sensible place to start: few needless checks, and still before most cards are delivered.':'Too slow: it misses the 24-hour target.'}
 $('w').addEventListener('input',wait);
 S.d=6;render();queue();wait();if(location.hash==='#team')tab(true);
 })();
