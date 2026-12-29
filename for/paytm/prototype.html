@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Paytm concept: the rent stops the day you ask | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Paytm: when a shop asks to return its Soundbox, the sound and the rent stop together, and a late pickup never adds to the bill.">
+<style>
+@font-face{font-family:Gab;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Ones;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Gab;src:url(fonts/rupee.woff2) format("woff2");font-weight:400 900;unicode-range:U+20B9}
+@font-face{font-family:Ones;src:url(fonts/rupee.woff2) format("woff2");font-weight:100 900;unicode-range:U+20B9}
+:root{--bg:#EEF8FC;--paper:#FDFEFF;--sky:#00B9F1;--sky2:#C9EEFA;--ink:#06214F;--soft:#43587A;--rule:#C4DCE8;--edge:#7F9DB5;--box:#0A2C66;--box2:#1C4588;--on:#FDFEFF;--scr:#D9F4FD;--off:#8296B0;--go:#0B6B48;--gobg:#D3F0E2;--ask:#7A4B00;--askbg:#FFE7B0;--per:#8A2B5B;--perbg:#FBDDEB;--slip:#FFFCF2;--d:Gab,system-ui,sans-serif;--b:Ones,system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.48 var(--b);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}button:not(:disabled):active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1,h2,h3{font-family:var(--d);margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,56px);line-height:1;letter-spacing:-.025em;font-weight:750;max-width:17ch}
+header p{margin:12px 0 0;max-width:58ch;color:var(--soft)}header a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+.tabs{display:flex;gap:8px;margin:20px 0 24px;border-bottom:2px solid var(--ink)}
+.tabs button{background:none;border:2px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;padding:8px 18px;font-weight:600;color:var(--soft);min-height:46px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--on)}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--edge);background:var(--paper);border-radius:12px;padding:6px 14px;font-size:16px;line-height:1.2;min-height:44px;text-align:left}
+.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.stage{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start}
+.phone{width:340px;max-width:100%;height:624px;border:4px solid var(--ink);border-radius:38px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.stat{height:34px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 3px;font-size:14px;font-weight:600}
+.nav{flex:none;padding:8px 20px 10px;border-bottom:1px solid var(--rule);font:650 19px/1.2 var(--d)}.nav small{display:block;font:400 14.5px/1.3 var(--b);color:var(--soft)}
+.app{flex:1;overflow:auto;padding:14px 14px 18px;scrollbar-width:none}.app::-webkit-scrollbar{display:none}
+.dt{text-align:center;font-size:14.5px;color:var(--soft);margin:4px 0 10px}
+.m{max-width:86%;border-radius:18px 18px 18px 5px;background:var(--sky2);padding:10px 14px;margin:0 0 8px;font-size:16px;line-height:1.36}
+.m.me{margin-left:auto;background:var(--ink);color:var(--on);border-radius:18px 18px 5px 18px}.m.me small{display:block;font-size:14.5px;margin-top:4px;color:var(--sky2)}
+.card{border:2px solid var(--ink);border-radius:16px;margin:0 0 10px;overflow:hidden;background:var(--paper)}
+.card h3{font-size:22px;line-height:1.12;padding:12px 14px;background:var(--gobg);color:var(--go)}.card.ask h3{background:var(--askbg);color:var(--ask)}.card.per h3{background:var(--perbg);color:var(--per)}.card.sky h3{background:var(--sky);color:var(--ink)}
+dl{margin:0}.card dl{padding:4px 14px 8px}.card dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.3}.card dl div:last-child{border:0}.card dt{color:var(--soft)}.card dd{margin:0;font-weight:600;text-align:right}
+.card p{margin:0;padding:0 14px 12px;font-size:15.5px;line-height:1.36}
+.cta{width:100%;border:2px solid var(--ink);background:var(--ink);color:var(--on);border-radius:14px;min-height:48px;font-weight:600;font-size:16.5px;margin-top:8px;padding:8px 12px;line-height:1.2}
+.cta.two{background:var(--paper);color:var(--ink)}
+.side h2{font-size:clamp(25px,2.8vw,34px);line-height:1.08;letter-spacing:-.015em;font-weight:700;margin-bottom:8px}.side .say{margin:0;color:var(--soft);max-width:54ch}
+/* the counter: the box, and the slip that says what the rent is doing */
+.counter{display:grid;grid-template-columns:190px minmax(0,1fr);margin:26px 0 0;align-items:end;border-bottom:10px solid var(--sky);max-width:560px}
+.box{background:var(--box);border-radius:44px 44px 14px 14px;padding:20px 16px 16px;color:var(--on)}
+.gr{height:62px;border-radius:28px 28px 10px 10px;background:radial-gradient(circle,var(--sky) 2.6px,transparent 3px) 0 0/13px 13px;transition:opacity .25s}
+.scr{background:var(--scr);color:var(--ink);border-radius:9px;margin-top:12px;padding:8px 10px;font:650 18px/1.15 var(--d);min-height:58px;display:flex;align-items:center}
+.box.o .gr{opacity:.25}.box.o .scr{background:var(--box2);color:var(--on)}
+.slip{background:var(--slip);border:1.5px solid var(--edge);border-bottom:0;margin:0 0 0 22px;padding:12px 16px 14px}
+.slip dt{font-size:14.5px;color:var(--soft)}.slip dd{margin:0 0 8px;font:650 20px/1.15 var(--d)}.slip dd:last-child{margin:0}
+.log{margin:28px 0 0}.log h3{font-size:20px;margin-bottom:6px}
+.log ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.log li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.36}
+.who{justify-self:start;align-self:start;border-radius:7px;padding:2px 9px;font-weight:600;font-size:15px}.who.AI{background:var(--sky2)}.who.Rule{background:var(--gobg);color:var(--go)}.who.Person{background:var(--perbg);color:var(--per)}.who.Shop{background:var(--ink);color:var(--on)}
+.steps{display:flex;gap:8px;margin:18px 0 0;align-items:center}.steps .cta{width:auto;margin:0;padding:6px 18px;min-height:44px}.steps .cta:disabled{border-color:var(--rule);color:var(--off);cursor:default}
+.v{list-style:none;margin:0;padding:0}.v li{border:1.5px solid var(--edge);border-radius:14px;padding:12px 14px;margin:0 0 8px;font-size:15.5px;line-height:1.34}.v li.f{border:2.5px solid var(--ink);background:var(--sky2)}.v b{display:block;font:650 18px/1.2 var(--d)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin-top:36px;border-top:2px solid var(--ink);padding-top:20px}.pair h2{font-size:23px;margin-bottom:8px}.pair ul{margin:0;padding-left:20px}.pair li{margin-bottom:7px}
+footer{margin-top:32px;font-size:15.5px;color:var(--soft);max-width:92ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:820px){.stage,.pair{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}}
+@media(max-width:480px){.tabs button{padding:8px 12px;font-size:16px;flex:1}.counter{grid-template-columns:148px minmax(0,1fr)}.slip{margin-left:12px;padding:10px 12px}.slip dd{font-size:18px}.scr{font-size:16px}.log li{grid-template-columns:74px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>The rent stops the day you ask</h1><p>A shop asks to return its Soundbox. The sound and the rent stop together, and a pickup we miss never adds to the bill.</p></div><a href="./">Back to the plan</a></header>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-controls="shop" aria-selected="true">The shop</button><button role="tab" id="t2" aria-controls="agent" aria-selected="false">The field agent</button></div>
+<section id="shop" role="tabpanel" aria-labelledby="t1">
+<fieldset><legend>Pick a situation. Each one is a different shop.</legend><div class="opts" id="cs"></div></fieldset>
+<div class="stage"><div class="phone"><div class="stat"><span id="ck"></span><span>76%</span></div><div class="nav">Shop support<small>Automatic replies. Type “person” any time.</small></div><div class="app" id="app" tabindex="0" aria-label="Shop’s phone" aria-live="polite"></div></div>
+<div class="side"><h2 id="h"></h2><p class="say" id="p"></p>
+<div class="counter"><div class="box" id="bx"><div class="gr"></div><div class="scr" id="sc"></div></div><dl class="slip"><dt>Rent on Mon 1 Feb</dt><dd id="rt"></dd><dt>Pickup</dt><dd id="pk"></dd></dl></div>
+<div class="steps"><button class="cta two" id="bk">Back</button><button class="cta two" id="nx">Next moment</button></div>
+<div class="log"><h3>Who decided what</h3><ol id="lg"></ol></div></div></div>
+</section>
+<section id="agent" role="tabpanel" aria-labelledby="t2" hidden>
+<fieldset><legend>What does the agent find at the shop?</legend><div class="opts" id="ag"></div></fieldset>
+<div class="stage"><div class="phone"><div class="stat"><span>11:40</span><span>58%</span></div><div class="nav">Today’s visits<small>Tue 2 Feb</small></div><div class="app" id="av" tabindex="0" aria-label="Agent’s phone" aria-live="polite"></div></div>
+<div class="side"><h2 id="ah"></h2><p class="say" id="ap"></p><div class="log"><h3>Who decides what</h3><ol id="al"></ol></div>
+<div class="pair"><div><h2>Why an agent would do it</h2><ul><li>It’s a visit already on the day’s list, and one scan.</li><li>The scan is the proof that the visit happened.</li><li>It needs to count for the agent once the box reaches the store, not at the scan. That stops made-up returns.</li><li>None of this is agreed yet. I’d settle it with field managers first.</li></ul></div><div><h2>If nobody scans</h2><ul><li>The task stays open, and the team lead sees it.</li><li>The shop’s sound and rent stay off.</li><li>If we miss it, the shop doesn’t pay. If the shop keeps missing it, a last date applies.</li></ul></div></div></div></div>
+</section>
+<footer>Concept by Sreelakshmi Prakash, not affiliated with Paytm. The shop, people, dates and box numbers are invented. The replies are written in advance to show the flow: no live AI is running here. ₹125 a month and the ₹250 closing charge come from Paytm’s published agreement, checked 29 Dec 2026. I haven’t used a Soundbox myself, and nothing here has been tested with shops.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var C={late:'Nobody comes on pickup day',ok:'Pickup is on time',fault:'The message isn’t clear',back:'The shop wants the sound back',rec:'Already returned, still charged'};
+var S={c:'late',m:0,keep:0,a:'ok'};
+function me(t,e){return '<div class="m me">'+t+(e?'<small>'+e+'</small>':'')+'</div>'}
+function it(t){return '<div class="m">'+t+'</div>'}
+function dt(t){return '<div class="dt">'+t+'</div>'}
+function card(c,h,r,p){return '<div class="card '+c+'"><h3>'+h+'</h3>'+(r?'<dl>'+r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>':'')+(p?'<p>'+p+'</p>':'')+'</div>'}
+function btn(t,go,two){return '<button class="cta'+(two?' two':'')+'" data-go="'+go+'">'+t+'</button>'}
+var ASK=me('Soundbox band karo, wapas le jao','Switch the Soundbox off and take it back');
+var L1=['AI','Read the message as “return the box”. It changed nothing.'],L2=['Shop','Said yes, from the owner’s registered number.'];
+var TERMS=function(b){return card('sky','Your final bill, if you say yes',[['Rent after today','None'],['January’s rent','Already paid'],['Closing charge, once','₹250'],['Old dues','None'],['Damage','Checked at pickup'],['Pickup','Fri 29 Jan, 11 to 2']],'Your QR still works. Only the voice stops.')+(b?btn('Switch off today','today')+btn('Keep it on until pickup','keep',1):'')};
+function step(){var k=S.keep,c=S.c;
+ var ask={t:'11:10',d:'Wed 27 Jan',a:ASK+it('You want to return your Soundbox. Is that right?')+btn('Yes, return it','n')+btn('No, please fix it','fix',1),h:'Ask once, in your own words',p:'AI works out what the shop means and says it back. Nothing changes until the shop agrees.',s:'Sound on',o:0,r:'₹125',k:'Not asked yet',l:[L1]};
+ var terms={t:'11:11',d:'Wed 27 Jan',a:TERMS(1),h:'Every cost, before the yes',p:'Only the owner’s registered number can say yes, so staff can’t switch it off by mistake. The shop can also keep the sound, and the rent, until pickup.',s:'Sound on',o:0,r:'₹125',k:'Offered for Fri 29 Jan',l:[L1,L2]};
+ var done={t:'11:12',d:'Wed 27 Jan',a:k?it('You keep the voice until pickup, and the rent carries on. Reply “off” any day to stop both.')+card('ask','Still switched on',[['Pickup','Fri 29 Jan, 11 to 2'],['Request number','R 2718']]):card('','Rent stops today',[['Sound','Off'],['Rent after today','None'],['Pickup','Fri 29 Jan, 11 to 2'],['Request number','R 2718']],'If we come late, you don’t pay rent for it.'),h:k?'The shop chose to keep using it':'The sound and the rent stop together',p:k?'It’s a fair choice: the voice stays, so the rent does too.':'The voice is what the rent pays for, so they go off together.',s:k?'On until pickup':'Off. No rent',o:!k,r:k?'₹125':'None',k:'Fri 29 Jan',l:[L1,L2,k?['Rule','Left the sound and the rent on, as the shop chose.']:['Rule','Stopped the sound and the rent. Set a pickup date.']]};
+ var R=done.l;
+ if(c==='late'){var ms=['Rule','No scan by 2 pm, so it set a new date and told the team lead.'];
+  return [ask,terms,done,{t:'2:05',d:'Fri 29 Jan',a:card('ask','We missed your pickup. Sorry.',[['New time','Tue 2 Feb, 11 to 2'],['Rent',k?'On, with the sound':'Still off']],'You don’t need to call or ask again.'),h:'We’re late, so we say it first',p:'The shop doesn’t have to chase. The team lead now sees this box on their own list.',s:k?'On until pickup':'Off. No rent',o:!k,r:k?'₹125':'None',k:'Moved to Tue 2 Feb',l:R.concat([ms])},
+  {t:'9:00',d:'Mon 1 Feb, rent day',a:k?card('ask','₹125 rent taken today',[['Why','Your sound is still on'],['Pickup','Tomorrow, 11 to 2']])+btn('Switch it off now','off',1):card('','No rent was taken today',[['Sound','Off since Wed 27 Jan'],['Pickup','Tomorrow, 11 to 2']]),h:k?'Rent follows the sound':'This is the moment that matters',p:k?'The shop is still using the box, so the rent is fair. One tap stops both.':'The pickup slipped past rent day. The shop didn’t pay for it.',s:k?'On until pickup':'Off. No rent',o:!k,r:k?'₹125 taken':'None taken',k:'Tomorrow',l:R.concat([ms,['Rule',k?'Sound on, so rent was taken.':'Sound off, so no rent was taken.']])},
+  end('Tue 2 Feb',R.concat([ms]),k?'₹125 taken':'None taken')]}
+ if(c==='ok')return [ask,terms,done,end('Fri 29 Jan',R,'None')];
+ if(c==='fault'){var q=['AI','Couldn’t tell “fix it” from “take it back”, so it asked.'];
+  return [{t:'11:10',d:'Wed 27 Jan',a:me('Awaaz nahi aa rahi, kya fayda?','There’s no sound, so what’s the use?')+it('Sorry about that. Should we fix it, or take it back?')+btn('Fix it','n')+btn('Take it back','ret',1),h:'When it isn’t sure, it asks',p:'One reviewer asked for a return and says the box was replaced four times instead. One short question avoids that.',s:'No sound',o:0,r:'₹125',k:'Not asked yet',l:[q]},
+  {t:'11:11',d:'Wed 27 Jan',a:card('sky','Repair visit booked',[['When','Fri 29 Jan, 11 to 2'],['Rent until it works','Paused']],'If it can’t be fixed, the agent takes it back on the same visit.'),h:'A repair that can end as a return',p:'No sound means no rent, whatever the reason. The shop doesn’t have to start again if the repair fails.',s:'Waiting for repair',o:1,r:'Depends on the repair',k:'Repair, Fri 29 Jan',l:[q,['Shop','Chose “fix it”.'],['Rule','Paused the rent, because the box has no sound.']]},
+  {t:'11:50',d:'Fri 29 Jan',a:card('','Your Soundbox is working',[['Fixed','Today, 11:48 am'],['Rent','Starts again today']],'Not working after all? Reply “no”.'),h:'The box says it’s fixed, and so does the shop',p:'The rent restarts only after a test sound has played.',s:'Working again',o:0,r:'₹125',k:'Not needed',l:[q,['Shop','Chose “fix it”.'],['Rule','Paused the rent, because the box has no sound.'],['Person','The agent fixed the box and played a test sound.'],['Rule','Started the rent again.']]}]}
+ if(c==='back'){var z=done.l.concat([['AI','Read the new message as “switch it on”. It changed nothing.']]);
+  return [ask,terms,done,{t:'9:20',d:'Fri 29 Jan',a:me('Phir se chalu karo, dukaan mein bheed hai','Switch it on again, the shop is crowded')+it('Switch the sound back on? The rent carries on as if it never stopped, and we’ll cancel the pickup.')+btn('Yes, switch it on','n')+btn('No, leave it off','leave',1),h:'Changing your mind is easy too',p:'A shop that leaves without a fight can also come back.',s:'Off. No rent',o:1,r:'None',k:'Today, 11 to 2',l:z},
+  {t:'9:21',d:'Fri 29 Jan',a:card('sky','Your Soundbox is back on',[['Sound','On'],['Rent on Mon 1 Feb','₹125'],['Missed rent to add','None'],['Pickup','Cancelled']],'If you’d missed a rent day, we’d add it today.'),h:'No free days for switching off and on',p:'Switching back within 30 days brings back any rent that was missed. So pausing over rent day saves nothing.',s:'Back on',o:0,r:'₹125',k:'Cancelled',l:z.concat([['Shop','Said yes.'],['Rule','Started the sound and the rent, checked for missed rent, and cancelled the pickup.']])}]}
+ var a1=['AI','Read it as “returned, still charged” and found no scan for this box.'],a2=['Rule','Stopped the rent and sent the case to a person, because money is in question.'];
+ return [{t:'11:10',d:'Wed 27 Jan',a:me('Box de diya, phir bhi paise kat rahe hain','I gave it back, and I’m still being charged')+it('We can’t find that return in our records. A person will check it. When did you give it back?')+btn('Around 12 January','n'),h:'AI doesn’t decide about money',p:'Two records disagree. So the machine stops and hands over.',s:'No record',o:1,r:'On hold',k:'Shop says done',l:[a1]},
+ {t:'11:12',d:'Wed 27 Jan',a:card('per','A person is checking this',[['Rent','None while we check'],['Money already taken','Being checked'],['We’ll answer by','Fri 29 Jan, 5 pm'],['Looking after this','Returns desk'],['Request number','R 2740']],'You won’t get payment reminders for this box while we check.'),h:'One owner, and a time',p:'If the desk misses the time, the case moves to its manager.',s:'No record',o:1,r:'On hold',k:'Being checked',l:[a1,a2]},
+ {t:'3:30',d:'Fri 29 Jan',a:card('','You were right',[['Box collected','12 Jan'],['Rent taken after that','₹125'],['Coming back to you','₹125']],'The box was collected, but the visit was never closed. It’s closed now.'),h:'A person decides, and says why',p:'The reason is written down, so the same mistake can be counted and fixed.',s:'Closed',o:1,r:'None',k:'Done on 12 Jan',l:[a1,a2,['Person','Checked the agent’s visit on 12 Jan, closed the box and approved ₹125 back.']]}]}
+function end(d,l,r){return {t:'11:40',d:d,a:card('','Collected. Nothing more to pay.',[['Box','ending 4471'],['Collected',d+', 11:40 am'],['Closing charge','₹250, paid'],['Request number','R 2718']],'Keep this receipt.'),h:'One scan closes everything',p:'The box, the rent and the task close together, so none of them can stay open by mistake.',s:'Collected',o:1,r:r,k:'Done',l:l.concat([['Person','The agent scanned the box. It matched this shop.'],['Rule','Closed the box, the rent and the task. Sent the receipt.']])}}
+function log(l){return l.map(function(x){return '<li><span class="who '+x[0]+'">'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('')}
+function opts(o,v,k){return Object.keys(o).map(function(x){return '<button type="button" data-'+k+'="'+x+'" aria-pressed="'+(x===v)+'">'+o[x]+'</button>'}).join('')}
+function draw(){var a=step();S.m=Math.max(0,Math.min(S.m,a.length-1));var x=a[S.m];$('cs').innerHTML=opts(C,S.c,'c');$('ck').textContent=x.t;$('app').innerHTML=dt(x.d)+x.a;$('app').scrollTop=0;$('h').textContent=x.h;$('p').textContent=x.p;$('sc').textContent=x.s;$('bx').classList.toggle('o',!!x.o);$('rt').textContent=x.r;$('pk').textContent=x.k;$('lg').innerHTML=log(x.l);$('bk').disabled=!S.m;$('nx').disabled=S.m===a.length-1}
+$('cs').onclick=function(e){var b=e.target.closest('button');if(b){S.c=b.dataset.c;S.m=0;S.keep=0;draw();$('cs').querySelector('[aria-pressed=true]').focus()}};
+$('bk').onclick=function(){S.m--;draw()};$('nx').onclick=function(){S.m++;draw()};
+$('app').onclick=function(e){var b=e.target.closest('[data-go]');if(!b)return;var g=b.dataset.go;
+ if(g==='n')S.m++;else if(g==='today'){S.keep=0;S.m++}else if(g==='keep'){S.keep=1;S.m++}else if(g==='off'){S.keep=0}else if(g==='fix'){S.c='fault';S.m=1}else if(g==='ret'){S.c='ok';S.m=1}else if(g==='leave'){S.c='ok';S.m=3}
+ draw();$('app').focus({preventScroll:true})};
+var A={ok:'The right box',diff:'A different box',dam:'A damaged box',shut:'The shop is shut'};
+var V={ok:[card('','Collected',[['Box','ending 4471, matches'],['Shop’s code','Matched'],['Receipt','Sent to the shop']],'Next: Lane 6, a new installation.'),'One scan, and the visit is finished','The box number has to match the account, and the shop reads out a code to agree. Its receipt arrives while the agent is still there.',[['Person','The agent scans the box at the shop.'],['Rule','The number matches, so it closes the box, the rent and the task.'],['Rule','The store checks boxes in against scans. A missing one is traced from the scan, not from the shop.']]],
+diff:[card('ask','This isn’t the box on the account',[['You scanned','ending 9032'],['On the account','ending 4471']],'Don’t take it yet. Ask if there’s another box, or call the returns desk.'),'A wrong scan can’t close the return','Nothing closes until the numbers match, so one shop’s return can’t end another shop’s rent.',[['Rule','The numbers don’t match, so nothing is closed.'],['Person','The returns desk checks which shop each box belongs to.'],['Rule','The shop’s rent stays off while they check.']]],
+dam:[card('per','Collected, damage noted',[['Box','ending 4471, matches'],['Shop can reply until','Tue 9 Feb'],['Decision by','Fri 12 Feb']],'A person looks at the photo first.'),'The agent notes it. A person decides.','The return still goes through. The shop sees the photo and has a week to reply before anything is taken from its payments.',[['Person','The agent takes a photo with the shopkeeper.'],['Rule','The box and the rent close as usual.'],['Person','The returns desk decides whether there’s a cost, and writes the reason.']]],
+shut:[card('ask','Shop shut',[['Visit saved','11:40 am, at the shop'],['Try again','Thu 4 Feb, 11 to 2'],['Tries so far','1']],'The time and place are saved as proof.'),'A shut shop isn’t a refusal','The shop gets the new time at once. After a second shut visit, a person calls to agree a day.',[['Person','The agent marks the shop as shut, from the shop’s address.'],['Rule','It sets one new date and tells the shop.'],['Person','After two shut visits, someone calls and agrees a last date. Past that date, the rent restarts. Visits we miss never count.']]]};
+function ad(){var x=V[S.a];$('ag').innerHTML=opts(A,S.a,'a');$('av').innerHTML='<ul class="v"><li class="f"><b>Collect a Soundbox</b>Meena Stores, Lane 4. First pickup was missed on Fri 29 Jan.</li></ul>'+x[0]+'<ul class="v"><li><b>Install a Soundbox</b>Lane 6, 12:30 pm</li><li><b>Check a battery</b>Station Road, 2 pm</li></ul>';$('ah').textContent=x[1];$('ap').textContent=x[2];$('al').innerHTML=log(x[3])}
+$('ag').onclick=function(e){var b=e.target.closest('button');if(b){S.a=b.dataset.a;ad();$('ag').querySelector('[aria-pressed=true]').focus()}};
+function tab(i){var o=i===1;$('t1').setAttribute('aria-selected',!o);$('t2').setAttribute('aria-selected',o);$('t1').tabIndex=o?-1:0;$('t2').tabIndex=o?0:-1;$('shop').hidden=o;$('agent').hidden=!o}
+$('t1').onclick=function(){tab(0)};$('t2').onclick=function(){tab(1)};
+document.querySelector('.tabs').onkeydown=function(e){if(e.key==='ArrowRight'){tab(1);$('t2').focus()}if(e.key==='ArrowLeft'){tab(0);$('t1').focus()}};
+tab(location.hash==='#agent'?1:0);draw();ad();
+})();
+</script>
+</body>
+</html>
