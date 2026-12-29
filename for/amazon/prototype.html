@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Amazon concept: can the item answer? | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Amazon India’s returns teams: a way forward when an ID check on a return can’t be finished.">
+<style>
+@font-face{font-family:SS;src:url(fonts/ss.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PS;src:url(fonts/ps400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PS;src:url(fonts/ps600.woff2) format("woff2");font-weight:600;font-display:swap}
+/* the side of a cardboard box: one label shows where the ID check, the item and the money are */
+:root{--bench:#E6EAEC;--box:#C79B6B;--box2:#A97C4D;--ink:#1B1D21;--soft:#50565E;--rule:#BCC4C9;--tape:#17617C;--red:#A9252F;--ok:#23653F;--note:#FBF0C9;--f:PS,system-ui,sans-serif;--d:SS,Impact,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bench);color:var(--ink);font:400 17px/1.5 var(--f);padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}button:active{transform:translateY(1px)}
+:is(button,a):focus-visible{outline:3px solid #B4470E;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font:400 clamp(35px,5vw,58px)/1 var(--d);margin:0;text-wrap:balance;max-width:20ch}
+header p{margin:12px 0 0;max-width:62ch;color:var(--soft)}header a{color:inherit}header p.cc{margin-top:4px;font-size:16px;font-weight:600;color:var(--ink)}
+.steps{list-style:none;display:flex;gap:4px;margin:26px 0;padding:0;border-bottom:2px solid var(--ink)}.steps li{flex:1;min-width:0;display:flex}
+.steps button{width:100%;border:0;background:none;padding:10px 10px 9px;text-align:left;font-weight:600;font-size:16px;line-height:1.2;min-height:52px;color:var(--soft)}
+.steps [aria-current=step]{background:var(--ink);color:#fff}.steps .past button{color:var(--ink)}
+h2{font:400 clamp(28px,3.2vw,38px)/1.08 var(--d);margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--soft);max-width:60ch}.lead b{color:var(--ink);font-weight:600}.lead+.lead,.dec+.lead{margin-top:14px}
+.stage{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+/* box and label */
+.box{position:relative;margin:0 0 32px;padding:34px 26px 26px;background:repeating-linear-gradient(90deg,rgba(90,55,20,.07) 0 2px,transparent 2px 9px),var(--box);border-bottom:10px solid var(--box2)}
+.box:before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--tape);opacity:.92}
+.lab{background:#fff;padding:14px 18px 16px;border-radius:2px}
+.lab .top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.lab .top b{font-weight:600;display:block;line-height:1.25}.lab .top span{color:var(--soft);font-size:16px}
+.bars{height:38px;width:150px;flex:none;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 17px)}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.c{padding:11px 14px 4px 0;border-right:1.5px solid var(--ink);margin-right:14px;line-height:1.3;min-width:0}.c:last-child{border:0;margin:0}
+.c span{display:block;font-size:16px;color:var(--soft)}.c b{display:block;font:400 22px/1.12 var(--d);margin:3px 0 4px}
+.c.bad b{color:var(--red)}.c.ok b{color:var(--ok)}
+/* phone */
+.phone{width:340px;max-width:100%;min-height:520px;border:3px solid var(--ink);border-radius:34px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.stat{height:34px;flex:none;display:flex;justify-content:space-between;align-items:end;padding:0 26px 3px;font-size:15px;font-weight:600}
+.app{flex:1;display:flex;flex-direction:column;padding:16px 18px 18px}
+.app h3{font:600 24px/1.18 var(--f);margin:0 0 6px;letter-spacing:-.01em}.app p{margin:0;font-size:16.5px;line-height:1.42;color:var(--soft)}
+.item{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;margin:12px 0;padding:10px 0;border-block:1px solid var(--rule)}.item svg{width:76px;height:76px;display:block}.item b{display:block;font-weight:600;line-height:1.25}.item span{color:var(--soft);font-size:16px;line-height:1.3;display:block}
+.pin{background:var(--note);padding:13px 15px;margin:12px 0;line-height:1.35}.pin b{display:block;font-weight:600;font-size:18px}.app .pin p{color:var(--ink)}
+.pin.r{background:#F7E1E2}.pin.g{background:#DDEFE3}.pin.q{background:#E3EDF1}
+.btn{min-height:52px;border:1.8px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;width:100%;margin-top:9px;padding:8px 14px;line-height:1.22;text-align:left}.btn small{display:block;font-weight:400;font-size:16px;color:var(--soft)}
+.btn.lk{border:0;background:none;text-decoration:underline;padding-left:0}
+.date{margin-top:auto;padding-top:12px;font-size:16px;line-height:1.35;color:var(--soft)}.date b{color:var(--ink)}
+.nx{border:0;border-radius:3px;font-weight:600;min-height:52px;padding:9px 22px;margin-top:26px;background:var(--tape);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}.seg button{border:1.8px solid var(--ink);background:transparent;border-radius:3px;min-height:48px;padding:7px 15px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.told{background:#fff;padding:16px 18px;margin-top:20px;max-width:62ch}.told+.lead{margin-top:18px}.told span{display:block;font-weight:600;font-size:16px;color:var(--soft);margin-bottom:3px}
+.dec{background:var(--note);padding:16px 20px;margin-top:20px;max-width:68ch}.dec b.h{display:block;font:400 25px/1.12 var(--d);margin-bottom:4px}.dec.r{background:#F7E1E2}
+.q5{list-style:none;margin:0;padding:0;background:#fff;border-top:3px solid var(--ink)}
+.q5 li{display:grid;grid-template-columns:56px minmax(0,1.15fr) minmax(0,1fr);gap:4px 18px;padding:13px 18px;border-bottom:1px solid var(--rule);line-height:1.35;align-items:center}.q5 b{font-weight:600}.q5 span{color:var(--soft)}
+.q5 i{font:400 21px/1 var(--d);color:var(--ok)}.q5 i.na{color:var(--soft)}.w5{margin-bottom:18px}.w5 li{padding:9px 16px}.cap{margin:0 0 8px;font-weight:600}.dl{list-style:none;margin:0 0 12px;padding:0}.dl li{padding:9px 0;border-bottom:1px solid var(--rule);line-height:1.35;font-size:16.5px}.dl b{display:block;font-weight:600;font-size:18px}.now{display:none}.steps .n{display:none}.q5 .no i{color:var(--red)}.q5 .no{background:#FCF1F1}
+.ev{list-style:none;margin:20px 0 0;padding:0;border-top:3px solid var(--ink)}.ev li{border-bottom:1px solid var(--rule);padding:11px 0;display:grid;grid-template-columns:minmax(0,19ch) minmax(0,1fr);gap:2px 16px;line-height:1.38}.ev b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#fff}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule);line-height:1.38;vertical-align:top}thead th{background:var(--ink);color:#fff;font-weight:600}tbody th{font-weight:600;width:32%}td{color:var(--soft)}
+footer{margin-top:38px;font-size:16px;color:var(--soft);max-width:88ch}
+@keyframes pr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:no-preference){.c.new b{animation:pr .45s steps(9) both}}
+@media(max-width:820px){.in header p:not(.cc),.in footer{display:none}.in h1{font-size:25px;max-width:none}.in header p.cc{font-weight:400}.steps{gap:6px;margin:16px 0 14px;border:0}.steps button{padding:0;text-align:center;min-height:44px;background:#fff}.steps .n{display:block}.steps .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.now{display:block;margin:0 0 6px;color:var(--soft);font-weight:600;font-size:16px;order:-3}
+#v{display:flex;flex-direction:column}.stage,.stage>div:not(.phone){display:contents}h2{order:-2}.stage .seg{order:-1;margin:8px 0 18px}.phone{align-self:center;min-height:0;margin-bottom:24px}.app{padding-bottom:22px}.date{margin-top:4px}.stage .cap{order:1}.stage .q5{order:1}.stage .lead{order:2;margin:0 0 14px}.stage .nx{order:3;align-self:flex-start;margin:6px 0 30px}.box{order:4;margin:0 -4px;padding:30px 12px 14px}
+#v>.nx{align-self:flex-start}
+.lab{padding:12px 13px}.bars{width:78px}.cells{grid-template-columns:1fr 1fr}.c:nth-child(even){border:0;margin-right:0}.c:nth-child(n+3){border-top:1.5px solid var(--ink)}.c b{font-size:20px}
+.lead,.app p,.q5 span,td{color:#3E444B}
+.q5 li{grid-template-columns:46px minmax(0,1fr);padding:12px 13px}.q5 i{grid-row:1/3}.q5 span{grid-column:2}
+.ev li{grid-template-columns:minmax(0,1fr)}.seg.w{display:grid;grid-template-columns:1fr 1fr}.seg.w button{text-align:left;line-height:1.2;padding:7px 11px}
+table.s,table.s tbody,table.s tr,table.s th,table.s td{display:block;width:auto;border:0}table.s thead{display:none}table.s tr{border-bottom:1px solid var(--rule);padding:12px 14px}table.s :is(th,td){padding:2px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Can the item answer?</h1><p>Some returns need an ID check first. That check shows who is returning something, not what’s in the box. So if it can’t be finished, this looks at the item before anyone says no.</p><p class="cc">Concept by Sreelakshmi Prakash, not affiliated with Amazon</p></div>
+  <a href="./">Back to the plan</a>
+</header>
+<ol class="steps" id="steps"></ol>
+<main id="v" tabindex="-1"></main>
+<footer>A concept by Sreelakshmi Prakash, not affiliated with Amazon. The customer, item, amounts, dates and limits shown here are made up, and it hasn’t been tested with customers, warehouse staff or a fraud team. I can’t see Amazon’s own tools, so some of this may exist already.</footer>
+</div>
+<script>
+(function(){
+var ST=['ID check asked','It can’t be finished','Can the item answer?','The item is checked','A person decides','Test it first'];
+var S={m:0,f:'photo',c:'mix',i:'wait',p:'none'};
+var MX='<svg viewBox="0 0 76 76" role="img" aria-label="Drawing of a mixer grinder"><path d="M16 74l5-28h30l5 28z" fill="#2B3A44"/><circle cx="36" cy="60" r="6" fill="#E6EAEC"/><path d="M36 60v-5" stroke="#2B3A44" stroke-width="2"/><path d="M20 46L16 12h40l-4 34z" fill="#D7E0E4" stroke="#1B1D21" stroke-width="1.500"/><path d="M14 6h44v7H14z" fill="#2B3A44"/><path d="M56 18h8v20h-10" fill="none" stroke="#2B3A44" stroke-width="4"/><path d="M36 44v-9M28 38h16" stroke="#8796A0" stroke-width="2.500"/></svg>';
+function item(){return '<div class="item">'+MX+'<div><b>Mixer grinder, 750 W</b><span>₹2,899, paid by UPI</span><span>Stops after a minute</span></div></div>'}
+function phone(t,b,d){return '<div class="phone"><div class="stat"><span>'+t+'</span></div><div class="app">'+b+(d?'<p class="date">'+d+'</p>':'')+'</div></div>'}
+function pin(c,a,b){return '<div class="pin '+c+'" role="status"><b>'+a+'</b><p>'+b+'</p></div>'}
+function nx(x,m,k){return '<button class="nx" data-m="'+(m===undefined?S.m+1:m)+'"'+(k||'')+'>'+x+'</button>'}
+function seg(k,a,l,w){return '<div class="seg'+(w?' w':'')+'" role="group" aria-label="'+l+'">'+a.map(function(x){return '<button data-'+k+'="'+x[0]+'" aria-pressed="'+(S[k]===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+/* label: ID check, item, money, return date */
+function label(a,n){var T=['ID check','The item','The money','Return date'];return '<div class="box" id="box"><div class="lab"><div class="top"><div><b>Return for Ishita, mixer grinder</b><span>Asked on Thu 14 Jan</span></div><div class="bars" aria-hidden="true"></div></div><div class="cells">'+a.map(function(x,i){return '<div class="c '+(x[2]||'')+(n&&n.indexOf(i)>=0?' new':'')+'"><span>'+T[i]+'</span><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></div></div>'}
+var HOME=['With her','Not picked up yet'],WAIT=['Not started','₹2,899'],HELD=['Held','Until Fri 22 Jan at most'];
+var HN='<b>Your return date is held</b> until Fri 22 Jan while you do this.';
+var V=[
+function(){return label([['Asked','Not done yet'],HOME,WAIT,HELD],[0,3])+'<div class="stage">'+phone('8:15','<h3>One more step for this return</h3>'+item()+'<p>We check some returns before pickup. It doesn’t mean you did anything wrong.</p><button class="btn" data-m="1" data-f="photo">Aadhaar through DigiLocker<small>Usually done straight away</small></button><button class="btn" data-m="1" data-f="photo">Another government ID and a selfie<small>Usually within a day</small></button><button class="btn" data-m="1" data-f="cant">I can’t do either of these<small>We’ll look at your return another way</small></button>',HN)
++'<div><h2>Ask fairly, and hold her return date</h2><p class="lead">Ishita’s mixer stops after a minute. Her last day to return it is Fri 15 Jan, and today is Thu 14 Jan. If the check runs late, she shouldn’t lose her chance. So the date is held for up to 7 days after that last day, until Fri 22 Jan.</p><p class="lead">In one customer thread from mid-2026, someone described the same two ways to do the check. <b>What I’d add is the held date, and the third button</b> for people who can’t do either.</p><p class="lead">The third button isn’t “return without an ID”. It only means someone, or something, else has to decide.</p>'+nx('What if the check fails?',1,' data-f="photo"')+'</div></div>'},
+function(){var f=S.f,X={
+load:['Didn’t load','Not counted','<h3>That was our page, not you</h3>'+item()+pin('q','The page stopped loading','This doesn’t count as a try.')+'<button class="btn" data-f="photo">Open it again</button>','A page problem isn’t her fault, so it doesn’t use up a try. There’s still a limit on how often it can happen, so nobody can keep testing the page.'],
+photo:['Photo not clear','Can try again','<h3>We couldn’t read one photo</h3>'+item()+pin('','The back of your ID is blurred','Take only that photo again. You can keep the others.')+'<button class="btn" data-f="end">Take the photo again</button>','Photo problems are safe to explain: blurred, cut off, too dark. Only the bad photo is taken again. It says nothing about whether the ID matched. I wrote the same rule for loan documents at work.'],
+end:['Not finished','No more tries','<h3>We couldn’t finish the ID check</h3>'+item()+pin('q','Your return is still open','You’ll see the next step here by 6 pm today, Thu 14 Jan.')+'<p>You don’t need to upload anything else.</p>','Every other reason gets this one sentence. It never says that a name or face didn’t match, because that would help someone who’s testing a stolen ID. For Ishita, the message stops being a dead end.'],
+cant:['Can’t do it','Nothing to upload','<h3>That’s OK. Your return is still open</h3>'+item()+pin('q','We’ll look at it another way','You’ll see the next step here by 6 pm today, Thu 14 Jan.')+'<button class="btn" data-f="photo">I can do the ID check after all</button>','She may not have her ID with her, or may not want to share it. She gets the same next step as someone whose check failed, so there’s nothing to gain by failing it on purpose. She can still change her mind.']}[f];
+return label([[X[0],X[1],'bad'],HOME,WAIT,HELD],[0])+'<div class="stage">'+phone('8:22',X[2],HN)+'<div><h2>'+{load:'Our problem doesn’t cost her a try',photo:'Fix only the part that failed',end:'Out of tries, but not out of options',cant:'Saying “I can’t” isn’t a dead end'}[f]+'</h2>'+seg('f',[['load','Page didn’t load'],['photo','Photo not clear'],['end','Can’t be finished'],['cant','Can’t do either']],'What went wrong',1)+'<p class="lead">'+X[3]+'</p>'+nx('What happens next?')+'</div></div>'},
+function(){var Q=['Is something coming back?','Can we tell it’s the same one?','Did we store and ship it?','Is it a low enough value?','Is this rare for the account, address and payment method?'],
+C={mix:['Mixer grinder',['The mixer, in its box','Yes, if its serial number was saved when it left us','Yes, from our own warehouse','₹2,899','6 years, 2 returns'],[]],
+ear:['Earrings',['The earrings','No serial number or code','Yes','₹899','No other returns'],[1]],
+sel:['Sent by the seller',['A table fan','Serial number on the box','No, the seller sent it','₹1,799','No other returns'],[2]],
+pho:['Expensive phone',['The phone','Yes, by its IMEI number','Yes','₹64,999 is too high','We can’t tell. The account is new.'],[3,4]],
+emp:['Box arrived empty',['Nothing to send back','There’s no item to check','Yes','₹3,200','4 years, 1 return'],[0,1]]}[S.c],n=C[2];
+return '<h2>Five questions the system asks, not the customer</h2><p class="lead">When the ID check can’t be finished, these decide who looks next. If all five are yes, the warehouse can check the item. If even one is no, a person has to decide.</p>'+seg('c',[['mix','Mixer grinder'],['ear','Earrings'],['sel','Sent by the seller'],['pho','Expensive phone'],['emp','Box arrived empty']],'Return to check')
++'<ul class="q5">'+Q.map(function(q,i){var no=n.indexOf(i)>=0;return '<li class="'+(no?'no':'')+'"><i>'+(no?'No':'Yes')+'</i><b>'+q+'</b><span>'+C[1][i]+'</span></li>'}).join('')+'</ul>'
++'<div class="dec'+(n.length?' r':'')+'" role="status"><b class="h">'+(n.length?'At least one no: a person decides':'All yes: the warehouse checks the item')+'</b>'+{mix:'If the same mixer comes back, and it’s faulty as she says, that answers most of what the ID check was for.',ear:'Another pair could look exactly the same. The warehouse can’t settle this one.',sel:'The item goes back to the seller, who has money at stake. They can’t be the only judge.',pho:'The IMEI helps, but a mistake here costs too much. And a new account hasn’t shown anything yet, so it counts as a no.',emp:'There’s nothing to look at. This needs other evidence.'}[S.c]+'</div>'
++(S.c==='mix'?'<div class="told"><span>Check this first</span>I don’t know if Amazon saves serial numbers for mixers in India. Its guide for sellers says warehouses can scan them on the way out and on the way back, if the seller has set the item up for it. If mixers aren’t, start with a category that is. If there isn’t one, this whole step goes, and a person decides every case.</div>':'')
++'<p class="lead"><b>There are no limits shown here, on purpose.</b> The fraud team would set them, and I wouldn’t publish them.</p>'+(n.length?nx('See what the person does',4,' data-p="'+(S.c==='pho'?'item':'none')+'"'):nx('Follow the mixer',3,' data-i="wait"'))},
+function(){var i=S.i,X={
+wait:['Pickup booked','Mon 18 Jan','','Not started','After the item is checked','','<h3>We’ll check the item instead</h3>'+item()+'<ul class="dl"><li><b>Mon 18 Jan</b>Pickup, 10 am to 2 pm</li><li><b>By Thu 21 Jan</b>We check the mixer and tell you</li><li><b>By Sat 23 Jan</b>If it’s fine, ₹2,899 is back in your UPI account</li></ul><p>Send the jars, lid and box too.</p>','She gets three dates before anyone comes to the door: pickup, answer and money. The wait is longer than a normal return, and the screen says so by showing the dates.'],
+ok:['Same one, faulty','Checked Thu 21 Jan','ok','Refund started','₹2,899, by Sat 23 Jan','ok','<h3>Your refund has started</h3>'+item()+pin('g','₹2,899 by Sat 23 Jan','It’s going back to the UPI account you paid with. We checked the mixer on Thu 21 Jan.'),'Everything matches, so the money goes back the way she paid. An ID wouldn’t have told us any of this.'],
+swap:['A different one','Checked Thu 21 Jan','bad','No refund','Reason and photo sent','bad','<h3>We can’t refund this return</h3>'+item()+pin('r','This isn’t the mixer we sent','The serial number is different. Here’s our photo. We’ll send the item back to you.')+'<button class="btn">Ask a person to look again</button>','The answer is about the mixer, with a photo. It doesn’t accuse her of anything, and she can ask a person to look again.'],
+used:['Same one, damaged','Checked Thu 21 Jan','bad','Waiting','A person decides','','<h3>We need a closer look</h3>'+item()+pin('','The motor looks burnt from water','A person will look at this, and tell you by Mon 25 Jan.'),'It’s the right mixer, but someone may have caused the fault. That isn’t a clear yes or no, so a person decides. An ID check wouldn’t have caught this either.']}[i];
+var W={ok:['Matches','Looks untouched','Jars, lid and box','Stops after a minute','None'],swap:['Different number','Looks untouched','Jars, lid and box','Not tested','Not checked'],used:['Matches','Looks untouched','Jars, lid and box','Won’t start','Water inside the motor']}[i],B={swap:[0],used:[4]}[i]||[];
+var wh=W?'<p class="cap">What the warehouse checks</p><ul class="q5 w5">'+['Serial number','Number label','Parts','The fault she described','Signs of misuse'].map(function(q,k){var no=B.indexOf(k)>=0,na=/^Not /.test(W[k]);return '<li class="'+(no?'no':'')+'"><i class="'+(na?'na':'')+'">'+(na?'–':no?'Stop':'OK')+'</i><b>'+q+'</b><span>'+W[k]+'</span></li>'}).join('')+'</ul>':'';
+return label([['Not finished','Not needed for this route'],[X[0],X[1],X[2]],[X[3],X[4],X[5]],i==='wait'?HELD:['Settled','Picked up Mon 18 Jan','ok']],[1,2])+'<div class="stage">'+phone(i==='wait'?'5:40':'4:40',X[6])+'<div><h2>'+{wait:'Three dates before anyone comes',ok:'Right mixer, real fault: refund',swap:'Different mixer: no refund, and she’s told why',used:'Right mixer, but something’s off'}[i]+'</h2>'+seg('i',[['wait','Before pickup'],['ok','Same mixer, faulty'],['swap','Different mixer'],['used','Same mixer, damaged']],'What happens',1)+wh+'<p class="lead">'+X[7]+'</p>'+(i==='swap'?'<p class="lead"><b>A swap can still get past this.</b> So a second person rechecks some of the accepted items, and this route closes if too many turn out wrong.</p>':'')+nx('And the ones a person decides?',4,' data-p="none"')+'</div></div>'},
+function(){var p=S.p,X={
+none:['','',[['Farah says','The box was empty. Two photos, sent the same evening.'],['Our side','Packed weight 1.4 kg. Weight at the last scan: 0.3 kg.'],['Her account','4 years, 1 return'],['The ID check','Not finished. It’s one fact, not the answer.']],'Refund ₹3,200','The weight dropped before the box reached her. Her ID wouldn’t have shown that.','We couldn’t finish the ID check, so a person is looking at your return. You’ll have an answer by Thu 21 Jan.'],
+item:['','',[['Nikita says','The phone won’t charge'],['Our side','IMEI saved when it was sent. The pickup photo shows the same one.'],['Her account','New, first return'],['The ID check','Not finished. She can still do it if she wants to.']],'Ask for one more thing','It’s ₹64,999 on a new account, so a service centre report is fair to ask for. She gets a week to send it.','We couldn’t finish the ID check, so a person is looking at your return. By Thu 21 Jan, we’ll either give you an answer or ask for one more thing, once. If we ask, you’ll have an answer 3 working days after you send it.']}[p];
+return '<h2>'+(p==='none'?'Nothing to inspect, so look at the evidence':'Too expensive for one check')+'</h2>'+seg('p',[['none','Farah: empty box'],['item','Nikita: expensive phone']],'Case')+'<ul class="ev">'+X[2].map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')+'</ul><div class="dec" role="status"><b class="h">'+X[3]+'</b>'+X[4]+'</div>'
++'<div class="told"><span>What she’s told on day one</span>'+X[5]+'</div>'
++'<p class="lead" style="margin-top:18px">I don’t know how many cases like this there are, so I wouldn’t promise 24 hours. The date comes from how many people are working that week.</p><p class="lead"><b>What I’d keep:</b> whether the check passed, and what the fraud team is allowed to keep. I’d delete the ID photo and selfie once the return and any dispute are closed. Legal decides if that works, and how long it takes.</p>'+nx('How I’d test this')},
+function(){return '<h2>Start with returns that already got stuck</h2><p class="lead">First, find a category where the serial number is saved on the way out. Then take three months of its returns that stopped at the ID check, all over India. Nothing needs to be built for this.</p><table class="s"><thead><tr><th>First, count</th><th>What it tells us</th></tr></thead><tbody><tr><th>Why each one stopped</th><td>Page problem, unclear photo, didn’t match, or the person gave up. If most are page or photo problems, fix those first. That may be all that’s needed.</td></tr><tr><th>How many pass all five questions</th><td>If it’s a handful, this isn’t worth building.</td></tr><tr><th>What happened to them in the end</th><td>How many came back by another route, and how many of those items were fine.</td></tr></tbody></table>'
++'<div class="dec"><b class="h">Agree when to stop, before opening the data</b>How few cases is too few, and how many bad items is too many.</div>'
++'<p class="lead">If it passes both, run it by hand and quietly in that one category.</p><table class="s"><thead><tr><th>What I’d watch</th><th>How it’s counted</th></tr></thead><tbody><tr><th>Returns with nothing wrong that get finished</th><td>Out of everyone who was asked for an ID: the item passed the check, and the money went back.</td></tr><tr><th>Days from asking to money back</th><td>All waiting time is included.</td></tr><tr><th>Must not get worse</th><td>Wrong or swapped items refunded, cost of each check, and messages to support per return.</td></tr><tr><th>Signs of cheating</th><td>I’d agree these with the fraud team, and keep the list inside.</td></tr></tbody></table><p class="lead" style="margin-top:16px">There are no results here, because nothing has been tested.</p>'}];
+var $v;
+function render(){document.querySelector('.wrap').classList.toggle('in',S.m>0);$v=document.getElementById('v');document.getElementById('steps').innerHTML=ST.map(function(x,i){return '<li class="'+(i<S.m?'past':'')+'"><button data-m="'+i+'"'+(i===S.m?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span><span class="t">'+x+'</span></button></li>'}).join('');$v.innerHTML='<p class="now">Step '+(S.m+1)+' of 6: '+ST[S.m]+'</p>'+V[S.m]()}
+document.querySelector('.wrap').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,keep=1,q='';
+ ['f','c','i','p'].forEach(function(n){if(d[n]!==undefined){S[n]=d[n];q='[data-'+n+'="'+d[n]+'"]'}});
+ if(d.m!==undefined){if(+d.m===2&&S.m<2)S.c='mix';S.m=+d.m;keep=0}else if(!q)return;
+ render();if(!keep&&!b.closest('.steps')){document.getElementById('steps').scrollIntoView({block:'start'});$v.focus({preventScroll:true})}else if(!keep){document.querySelector('.steps [aria-current]').focus({preventScroll:true})}else{var f=document.querySelector('.seg '+q)||document.querySelector(q);if(f)f.focus({preventScroll:true})}});
+render();window.go=function(o){for(var k in o)S[k]=o[k];render()};
+})();
+</script>
+</body>
+</html>
