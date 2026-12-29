@@ -4,229 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Amazon: my first 6 months · Sreelakshmi Prakash</title>
+<title>My first 6 months at Amazon · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at Amazon, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../../case/case.css">
+
 <style>
 @font-face{font-family:SS;src:url(fonts/ss.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:PS;src:url(fonts/ps400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:PS;src:url(fonts/ps600.woff2) format("woff2");font-weight:600 700;font-display:swap}
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
-.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
-.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
-.plan ul{margin:12px 0 0;font-size:16px}
-.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
-.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.probs div.top{border-top:3px solid var(--c)}
-.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
-.probs dl{margin:0;font-size:15px}
-.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
-.probs dd{margin:2px 0 0}
-.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.measure div{padding:20px 24px 24px 0;min-width:0}
-.measure div+div{border-left:1px solid var(--line);padding-left:24px}
-.measure .lbl{margin-bottom:8px}
-.measure p{margin:0;font-size:17px;line-height:1.45}
-.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
-.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
-.proto img{border:0!important;border-radius:33px!important}
-.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
-.fine{font-size:14px;color:var(--muted);max-width:44em}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
-.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
-.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
-.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
-.move b{color:var(--ink);font-weight:600}
-.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
-.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
-.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
-.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
-.collage .slip strong{font-size:clamp(19px,2vw,24px)}
-.slip{margin:0;padding:0}
-.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
-.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
-.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
-.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
-@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
-@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){
-  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
-  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
-  .note-fix span{animation:fade .5s ease 1s both}
-}
-.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
-.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
-.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
-.stats .kpi b{color:var(--c)}
-.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
-.pshot a{display:block;border-radius:28px}
-.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
-.pshot p:last-child{margin-bottom:0}
-.air .teamshot{margin-top:40px}
-.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
-@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
-@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
-  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
-@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
-.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
-.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
-.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
-.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
-@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
-/* BRAND START */
-body.az{--bg:#EAEDED;--paper:#FFFFFF;--ink:#0F1111;--muted:#565959;--line:#D5D9D9;--shadow:rgba(15,17,17,.18);--p:#232F3E;--c:#C45500;--cs:#FFF4E5;--on-proj:#FFFFFF;--on-accent:#0F1111;--display:SS,Impact,sans-serif;--body:PS,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.az{--bg:#131921;--paper:#232F3E;--ink:#FFFFFF;--muted:#CCCCCC;--line:#3A4553;--shadow:rgba(0,0,0,.6);--p:#37475A;--c:#FF9900;--cs:#2C3846;--on-proj:#FFFFFF;--on-accent:#0F1111;color-scheme:dark}}
-:root[data-theme="dark"] body.az{--bg:#131921;--paper:#232F3E;--ink:#FFFFFF;--muted:#CCCCCC;--line:#3A4553;--shadow:rgba(0,0,0,.6);--p:#37475A;--c:#FF9900;--cs:#2C3846;--on-proj:#FFFFFF;--on-accent:#0F1111;color-scheme:dark}
-/* Amazon squid ink and orange; the opening is a cardboard box with its return label, sealed with dark tape */
-body.az{font-size:17.5px}
-body.az :is(h1,h2,.lbl){font-weight:400;letter-spacing:0}
-body.az .tab{background:#232F3E;color:#fff;border-radius:0;box-shadow:inset 0 -4px 0 #FF9900}
-body.az .links a.main{background:#FF9900;border-color:#FF9900;color:#0F1111}body.az .links a.main:hover{background:#FFA41C;border-color:#FFA41C}
-body.az .bn{color:var(--ink);text-decoration:underline;text-decoration-color:#FF9900;text-decoration-thickness:.12em;text-underline-offset:.14em}
-body.az .head{border-radius:0;border:0;position:relative}
-body.az .links a{border-radius:3px}
-body.az .head h1{line-height:1.03}
-body.az :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.az :is(.probs dl,.plan ul){font-size:16.5px}
-.carton{justify-self:end;width:100%;max-width:400px;margin:0;display:block}
-.carton svg{width:100%;height:auto;display:block}
-body.az .teamshot img{border-radius:0;box-shadow:none}
-body.az .tablewrap td{color:var(--ink)}
-.two-p{display:grid;grid-template-columns:repeat(2,minmax(0,240px)) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;margin-top:44px}
-.two-p img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}.two-p a{display:block}
-@keyframes stamp{0%{opacity:0;transform:scale(1.5)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){.stp{transform-origin:270px 300px;animation:stamp .35s ease-in .5s both}}
-@media (max-width:900px){.two-p{grid-template-columns:1fr 1fr}.two-p>div{grid-column:1/-1}}
-@media (max-width:760px){.carton{order:1;justify-self:center;max-width:340px;margin:6px 0 12px}}
-/* BRAND END */
-/* first screen: the idea, then the three questions a busy reader asks */
-.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
-.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
-.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
-.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
-.lede+.move{margin-bottom:0}
-@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
+:root{color-scheme:light;--bg:#EAEDED;--paper:#FCFDFD;--ink:#0F1111;--mut:#4B5152;--line:#C9CFCF;--sh:rgba(15,17,17,.26);--band:#FCFDFD;--hot:#A34700;--act:#FF9900;--act2:#FFB03A;--on-act:#0F1111;--top:#131921;--top2:#232F3E;--on-top:#FCFDFD;--ring:#A34700;--ring-top:#FF9900;--why:#232F3E;--on-why:#FCFDFD;--me:#131921;--on-me:#FCFDFD;--rule-me:#66748A;--shd:rgba(0,0,0,.6);--card:#D0A677;--card2:#B4875A;--ok:#1D5E39;--bad:#A9252F;--r:4px;--dw:400;--d:SS,Impact,sans-serif;--b:PS,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:var(--act) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--b);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--act);color:var(--on-act)}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:var(--dw);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(36px,4.8vw,62px);line-height:1.06}h3{font-size:clamp(23px,2.2vw,29px);line-height:1.18}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}ul{padding-left:20px;margin:0}li{margin:0 0 8px}dl,dd,figure{margin:0}
+.top{background:var(--top);color:var(--on-top);--ring:var(--ring-top)}
+.fold{display:flex;flex-direction:column;min-height:clamp(600px,calc(100svh - 56px),880px)}
+nav{display:flex;align-items:baseline;gap:8px 28px;padding:20px 0;font-size:16px;font-weight:600}nav a,nav span{white-space:nowrap;text-decoration:none}nav span{font-weight:400;margin-right:auto}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding:0 0 32px}
+.lede{font-size:clamp(18px,1.55vw,20px);line-height:1.5;margin:20px 0 8px;max-width:52ch}
+.own{font-size:16px;font-weight:600;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;text-decoration:none;font:700 17px/1.2 var(--b);padding:0 24px;border-radius:var(--r);background:var(--act);color:var(--on-act);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--act2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:none;color:var(--on-top);box-shadow:inset 0 0 0 2px var(--on-top)}.btn.o:hover{background:var(--top2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:600 16px/1.2 var(--b);min-height:44px;padding:0 16px;border-radius:var(--r);border:2px solid var(--act);background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),transform .1s var(--ease)}.seg button:hover{background:var(--bg)}.seg button:active{transform:translateY(1px)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--why);color:var(--on-why);padding:24px max(24px,calc(50% - 590px));gap:0 clamp(32px,6vw,84px)}
+.why dt{font:var(--dw) 21px/1.25 var(--d)}.why dd{font-size:17px;line-height:1.42;margin-top:4px}
+.by{padding:20px 0 0}.by p{font-size:16px;color:var(--mut);margin:0}
+section{padding:clamp(72px,9vw,128px) 0 0}
+.note{font-size:16px;color:var(--mut);margin:20px 0 0}
+h2+p{margin-top:20px}
+.figs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);align-items:end;margin:40px 0 0}
+.figs p{margin:0;max-width:32ch;line-height:1.42}.figs b{display:block;font:var(--dw) 72px/1 var(--d);font-variant-numeric:tabular-nums;margin:0 0 8px}.figs p:first-child b{font-size:clamp(116px,14vw,190px);line-height:.92;color:var(--hot)}
+table{border-collapse:collapse;width:100%;margin-top:36px}th{text-align:left;font-size:16px;color:var(--mut);font-weight:600;padding:0 24px 12px 0}td{padding:16px 24px 16px 0;vertical-align:top;border-top:1px solid var(--line);font-size:17px;line-height:1.42}td:first-child{font-weight:600;width:25%}td:last-child{width:30%}
+td a,.note a{text-underline-offset:3px;text-decoration-thickness:1px}
+.band{background:var(--band);margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) 0}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,300px);gap:40px clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.prog img{width:100%;filter:drop-shadow(0 20px 28px var(--sh))}.prog a.im{display:block}.prog p{font-size:18px}.prog .btn{margin-top:8px}
+.what{margin-top:clamp(48px,6vw,72px)}.what .cap,.fine{font-size:16px;color:var(--mut);margin:16px 0 0}
+.pl{margin-top:40px}.pl .m{color:var(--hot)}.pl h3{margin:0 0 16px}.pl ul{font-size:17px}.pl .dn{font-size:17px;font-weight:600;margin:16px 0 0}
+.pl.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(32px,6vw,84px)}
+.pl.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.pl.rows h3,.pl.rows .dn{margin:0}
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);margin-top:36px}.ms b{display:block;font-size:17px;color:var(--hot)}.ms .big{font:var(--dw) clamp(25px,2.8vw,37px)/1.22 var(--d);max-width:none;margin:0}.ms .big b{font:700 17px/1.4 var(--b);margin-bottom:4px}.ms .sm p{margin:0 0 20px}.ms span{display:block}.ms span::first-letter{text-transform:uppercase}
+.qa{margin-top:40px}.qa div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.qa dt{font:var(--dw) clamp(22px,2.1vw,27px)/1.2 var(--d)}.qa dd{font-size:18px}
+.me{background:var(--me);color:var(--on-me);--ring:var(--on-me);margin-top:clamp(72px,9vw,128px);padding:clamp(60px,8vw,112px) 0}
+.me .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,84px)}.me p{font-size:20px}.me h2+div p:first-child{margin-top:0}.me .btns{margin-top:28px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}.nx a{text-decoration:none;border-top:1px solid var(--rule-me);padding-top:16px}.nx b{font:var(--dw) 21px/1.25 var(--d);display:block}.nx span{font-size:16px;display:block;margin-top:4px}.nx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{font-size:16px;color:var(--mut);padding:28px 0 48px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1040px){.prog{grid-template-columns:minmax(0,300px) minmax(0,300px);justify-content:center}.prog .tx{grid-column:1/-1}}
+@media (max-width:820px){.w{width:calc(100% - 36px)}body{font-size:17px}.fold{min-height:0}
+.hero,.figs,.ms,.me .w,.nx,.pl.cols,.pl.rows>div,.qa div{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding-bottom:32px}
+.why{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline:18px}
+table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td{border:0;padding:4px 0}td[data-l]:before{content:attr(data-l) ": ";color:var(--mut)}}
+@media (max-width:640px){nav{padding:12px 0;gap:0 12px;font-size:14.5px;display:grid;grid-template-columns:1fr auto auto}nav span{grid-column:1/-1;grid-row:2}.hero{padding-top:8px;gap:20px}.lede{font-size:17px;line-height:1.42;margin:12px 0 8px}.own{font-size:15px;margin-bottom:16px}.btn{padding:0 20px;font-size:16px;min-height:44px}.prog{grid-template-columns:minmax(0,1fr)}.prog a.im{max-width:300px;margin-inline:auto}}
+@media (max-width:359px){nav{grid-template-columns:auto 1fr;gap:4px 16px}nav a:first-child,nav span{grid-column:1/-1;grid-row:auto}}
+h1{font-size:clamp(42px,5.9vw,78px);line-height:1.02}
+/* a return parcel: the label says why it stopped, and what stays safe */
+.box{background:var(--card);color:var(--ink);--ring:var(--ink);padding:0 28px 28px;max-width:500px;width:100%;justify-self:end;position:relative;box-shadow:0 28px 44px -12px var(--shd)}
+.box:before{content:"";display:block;width:72px;height:44px;margin:0 auto 20px;background:var(--top2)}
+.box .ask{margin:0 0 12px;font:400 25px/1.15 var(--d)}
+.box .seg button{padding:0 11px;border-color:var(--ink);background:var(--card)}.box .seg button:hover{background:var(--card2)}.box .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lab{background:var(--paper);margin-top:20px;padding:20px 24px}
+.lab p.hd{font:400 28px/1.12 var(--d);min-height:2.24em;margin:0;text-wrap:balance}.lab p:not(.hd){margin:8px 0 0;font-size:17px;line-height:1.42;min-height:2.84em}
+.lab dl{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);margin-top:16px;padding-top:12px;gap:0 20px}.lab dt{font-size:16px;color:var(--mut)}.lab dd{font:400 24px/1.15 var(--d);margin-top:4px}.lab dd small{font:400 16px/1.3 var(--b);display:block;margin-top:4px}
+.lab .st{color:var(--bad)}.lab .ok{color:var(--ok)}
+.five td{padding:12px 24px 12px 0}.five td:first-child{width:12%;color:var(--ok);font-weight:700}.five td:nth-child(2){font-weight:600}.five td:last-child{width:42%}.five{margin-top:20px}
+.all{font:400 25px/1.2 var(--d);margin:20px 0 4px}
+.band .btn,.me .btn{background:var(--act)}
+@media (max-width:820px){.box{justify-self:stretch;max-width:none}.five tr{display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 0}.five td{padding:0}.five td:last-child{grid-column:2;color:var(--mut)}}
+@media (max-width:640px){h1{font-size:39px}.box{padding:0 14px 16px}.box:before{height:18px;margin-bottom:10px;width:56px}.box .ask{font-size:21px;margin-bottom:8px}.box .seg button{padding:0 11px;font-size:15px}.lab{margin-top:12px;padding:14px 16px}.lab p:not(.hd){font-size:16px;margin-top:4px}.lab p.hd{font-size:22px}.lab dl{margin-top:8px;padding-top:8px}.lab dt,.lab dd small{font-size:15px}.lab dd{font-size:21px;margin-top:0}}
+
 </style>
 </head>
-<body class="air az">
-<div class="wrap">
-<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
-<main>
-<header class="hero">
-  <span class="tab"><span>My first 6 months at Amazon</span><span>Concept</span></span>
-  <div class="head">
-    <div class="hgrid">
-      <div>
-        <h1>If the ID check fails, don’t let the return run out</h1>
-        <p class="lede">At least 12 low-star reviews say people were asked for an ID to return something or get a refund. Here, if that check can’t be finished, the return stays open, the reason is clear, and there’s an answer by a set time.</p>
-        <p class="move"><b>My own concept, not affiliated with Amazon.</b></p>
-        <div class="links"><a class="main" href="prototype.html">Try the prototype</a><a href="../../">My portfolio</a></div>
-      </div>
-      <a class="carton" href="prototype.html" aria-label="Open the prototype"><svg viewBox="0 0 400 420" role="img" aria-label="Drawing of a cardboard box with a return label. The label says the ID check is not finished and her return date is held. A stamp says return still open.">
-<path d="M0 62L52 6h296l52 56z" fill="#D9B283"/><path d="M0 62h400v358H0z" fill="#C79B6B"/><path d="M0 62h400" stroke="#A97C4D" stroke-width="3"/><path d="M168 6h64l10 56h-84z" fill="#232F3E"/><path d="M158 62h84v40l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5z" fill="#232F3E"/>
-<path d="M56 122h288v232H56z" fill="#fff"/><path d="M84 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M90 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M96 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M102 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M108 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M114 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M120 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M126 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M132 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M138 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M144 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M150 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M156 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M162 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M168 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M174 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M180 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M186 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M192 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M198 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M204 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M210 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M216 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M222 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M228 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M234 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M240 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M246 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M252 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M258 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M264 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M270 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M276 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M282 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M288 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M294 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M300 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M306 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M312 150v44" stroke="#1B1D21" stroke-width="1"/>
-<path d="M72 210h256M72 274h256" stroke="#1B1D21" stroke-width="2.500"/>
-<text x="74" y="234" font-family="PS,sans-serif" font-size="16" fill="#50565E">ID check</text><text x="74" y="262" font-family="SS,Impact,sans-serif" font-size="25" fill="#A9252F">Not finished</text>
-<text x="74" y="299" font-family="PS,sans-serif" font-size="16" fill="#50565E">Her return date</text><text x="74" y="330" font-family="SS,Impact,sans-serif" font-size="25" fill="#1B1D21">Held</text>
-<g class="stp"><g transform="rotate(-9 270 372)"><path d="M150 344h232v52H150z" fill="#fff" stroke="#23653F" stroke-width="4"/><text x="266" y="380" text-anchor="middle" font-family="SS,Impact,sans-serif" font-size="27" fill="#23653F">Return still open</text></g></g></svg></a>
-    </div>
-    <dl class="why3">
-      <div><dt>What it asks of people</dt><dd>Nothing extra from the customer. Her return date is held automatically.</dd></div>
-      <div><dt>If they ignore it</dt><dd>The hold ends after 7 days, so a return can’t stay open forever.</dd></div>
-      <div><dt>Why it’s worth it</dt><dd>An honest customer isn’t lost over a blurred photo, and the ID check still does its job.</dd></div>
-    </dl>
-    <p class="by">By Sreelakshmi Prakash. Based on app reviews and public pages, checked 29 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
-  </div>
-</header>
-
-<section>
-  <h2>What people say happens</h2>
-  <p>I searched 7,547 low-star Play Store reviews from 1 Oct to 27 Dec 2026 for words about ID and verification, and 48 came up. All 48 were read.</p>
-  <div class="measure">
-    <div><span class="lbl">At least 12</span><p>say they were asked for an ID to return something or get a refund.</p></div>
-    <div><span class="lbl">At least 3</span><p>of those 12 say they sent their documents and still had no refund.</p></div>
-    <div><span class="lbl">2 of 13</span><p>people in one online poll said they’d been asked. The other 11 hadn’t, so it isn’t everyone.</p></div>
-  </div>
-  <p class="note">These are small numbers, and only the customers’ side. They show that it happens, not how often. The other 36 reviews were about something else, such as delivery codes, wallet KYC or checks on the product itself, or weren’t clear enough to count.</p>
-  <div class="tablewrap wide"><table><thead><tr><th>Public page</th><th>What it says, checked on 29 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
-  <tr><td><a href="https://www.desidime.com/discussions/amazon-asking-govt-id-for-2122565">A shoppers’ forum</a>, mid-2026</td><td data-l="Says">One customer lists two ways to do the check: Aadhaar through DigiLocker, or a selfie with another government ID. Another person says they’ve returned more than 100 items and were never asked.</td><td data-l="Can’t tell">Who gets asked, and why</td></tr>
-  <tr><td>A complaint site, Nov 2025</td><td data-l="Says">One customer says the page never loaded, and then the app allowed no more attempts</td><td data-l="Can’t tell">Whether there’s another way that this person didn’t find</td></tr>
-  <tr><td><a href="https://www.uidai.gov.in/ovse-faq">UIDAI’s questions page</a>, updated Dec 2026</td><td data-l="Says">Before an offline Aadhaar check, a business has to tell people about any other option they have</td><td data-l="Can’t tell">How it applies to a return. That’s a question for legal</td></tr>
-  <tr><td><a href="https://developer-docs.amazon/sp-api/docs/track-order-item-serial-number">Amazon’s developer guide</a> for sellers</td><td data-l="Says">Warehouses can scan a serial number when an item goes out and when it comes back, if the seller has set the item up for it</td><td data-l="Can’t tell">Whether this is used in India, and for which products. My idea depends on it</td></tr>
-  <tr><td><a href="https://trustworthyshopping.aboutamazon.com/exposing-the-criminal-networks-behind-refund-fraud">Amazon’s own site</a>, Apr 2026</td><td data-l="Says">Amazon took an organised refund fraud group to court</td><td data-l="Can’t tell">How much of this happens in India</td></tr>
-  </tbody></table></div>
-  <p class="note">So the check has a real purpose. What I’d work on is what happens when an honest customer can’t finish it.</p>
-</section>
-
-<section>
-  <h2>The prototype</h2>
-  <div class="two-p">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Phone screen: that’s OK, your return is still open. You’ll see the next step here by 6 pm today."></a>
-    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: we’ll check the item instead. Three dates: pickup, answer and money."></a>
-    <div>
-      <p><b>First, and for everyone:</b> her return stays open, her return date is held for up to 7 days, and photo or page problems get a clear reason. This needs no new checks.</p>
-      <p><b>Then, only where serial numbers are saved:</b> if five answers are all yes, the item is picked up and checked before any money moves. She gets three dates: pickup, answer and money.</p>
-      <p><b>For everything else,</b> a person decides, and gives her a date for the answer.</p>
-      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
-    </div>
-  </div>
-  <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png"><img src="team.png" alt="Five questions with yes or no answers: is something coming back, can we tell it’s the same one, did we store and ship it, is it a low enough value, is this rare for the account, address and payment method. All five are yes, so the item is checked first."></picture></a><figcaption>The second step: five questions decide whether the warehouse can check the item instead. The customer never sees them. This is a made-up return of a mixer grinder.</figcaption></figure>
-  <p class="fine" style="margin-top:24px"><b>What it doesn’t fix:</b> someone breaking the item and sending it back, which an ID check doesn’t catch either. And clothes, jewellery and other things without a serial number, items shipped by sellers, boxes that arrive empty, and parcels that never came. At least 2 of the 12 reviews are about a parcel that never came. Those still need a person.</p>
-</section>
-
-<section>
-  <h2>My first 6 months</h2>
-  <div class="plan">
-  <div><span class="when">Months 1–2</span><b>Find out why returns get stuck</b><ul><li>Sit with returns support, the fraud team and people who check items in a warehouse</li><li>Find a category where the serial number is saved when the item goes out</li><li>Take three months of its returns that stopped at the ID check</li><li>Count the reasons, and how many would pass all five questions</li></ul><p class="done">Done when: we know if this is big enough. If most are page or photo problems, we fix those and stop there</p></div>
-  <div><span class="when">Months 3–4</span><b>Fix the simple part first</b><ul><li>Agree the limits with the fraud, finance and legal teams</li><li>Hold the return date while the check is open, and give clear reasons for photo and page problems</li><li>In one category with saved serial numbers, check the item first, by hand</li></ul><p class="done">Done when: we can say how many good returns got through, and how many bad ones did</p></div>
-  <div><span class="when">Months 5–6</span><b>Build the small part, or drop it</b><ul><li>Keep the held date and clear reasons if they work</li><li>Let the five questions run by themselves in that one category</li><li>A second person rechecks a sample of what was accepted</li></ul><p class="done">Done when: one category runs without me, or we’ve written down why it didn’t work</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>How I’d know it worked</h2>
-  <p><b>Two numbers:</b> returns with nothing wrong that get finished, out of everyone asked for an ID. And days from asking to money back.</p>
-  <p><b>What must not get worse:</b> wrong or swapped items refunded, the cost of checking each item, and messages to support.</p>
-  <p><b>How it could be abused:</b> someone could fail the check on purpose to get here. So failing gives nothing extra: the refund waits, and the item still has to pass. If too many accepted items turn out to be wrong, I’d close this route.</p>
-</section>
-
-<section>
-  <h2>What people at Amazon might ask me</h2>
-  <dl class="asks">
-    <dt>What if we don’t save serial numbers for these products?</dt>
-    <dd>Then the item can’t answer, and I’d say so in the first month. I’d look for one category where the number is saved. If there isn’t one, I’d drop the warehouse step and keep the rest: clear reasons, a held return date, and a person with a date for the answer.</dd>
-    <dt>Isn’t this a way around the ID check?</dt>
-    <dd>It would be, if everyone could pick it. So the app never promises it, and all five answers have to be yes. New accounts always go to a person, and blocked accounts stay blocked. The fraud team sets the limits. I’ve left them out here, because I wouldn’t publish them.</dd>
-    <dt>Who pays for all this checking?</dt>
-    <dd>Each one costs a pickup and a warehouse check, and I don’t know Amazon’s cost for that. I’d ask in the first week. If it costs more than it saves in support time and lost customers, I’d keep only the clear reasons and the held date.</dd>
-    <dt>What if the warehouse gets it wrong?</dt>
-    <dd>It will sometimes, because a good swap can look right. So it checks more than the number: the label, the parts, the fault she described and signs of misuse. If something doesn’t fit, the warehouse doesn’t have to decide. It goes to a person.</dd>
-    <dt>What about her ID and selfie?</dt>
-    <dd>I’d want to keep whether the check passed, and only what the fraud team is allowed to keep. The photos would be deleted once the return and any dispute are closed. Support would see “passed” or “not finished”, never the ID. All of that needs a yes from legal, and from the company that runs the check.</dd>
-  </dl>
-</section>
-
-<section>
-  <h2>Why me</h2>
-  <p>I work on this exact moment in another industry. At Mercedes-Benz India, when an ID check fails in our new loan system, a person has to take over. I wrote down who picks it up, the time limit, who takes over if it’s late, and what the waiting customer or dealer is told. If one document can’t be read, only that one is sent again. It’s been tested with business users and isn’t live yet.</p>
-  <p>I also tested how AI reads identity documents, and it could be just as sure when it was wrong. In another project, I studied borrowers who couldn’t finish KYC because their PAN was linked to an old phone number. I haven’t worked in returns, fraud or a warehouse, so my plan starts with the people who have.</p>
-  <div class="next">
-    <a href="../../case/kyc-recovery-study.html"><span class="mono">Closest project</span><b>Why borrowers who changed their phone number can’t finish KYC</b></a>
-    <a href="../../"><span class="mono">Everything else</span><b>My portfolio</b></a>
-  </div>
-</section>
-
-</main>
-<footer>Concept by Sreelakshmi Prakash, not affiliated with Amazon. Based on public information as of 29 Dec 2026.</footer>
+<body>
+<div class="top"><div class="w fold">
+<nav aria-label="Site"><a href="../../">Sreelakshmi Prakash</a><span>My first 6 months at Amazon</span><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<header class="hero"><div><h1>If the ID check fails, don’t let the return run out</h1><p class="lede">At least 12 low-star reviews say people were asked for an ID to return something or get a refund. Here, if that check can’t be finished, the return stays open, the reason is clear, and there’s an answer by a set time.</p><p class="own">My own concept, not affiliated with Amazon.</p><div class="btns"><a class="btn" href="prototype.html">Try the prototype</a><a class="btn o" href="../../">My portfolio</a></div></div><div class="box" id="box"><p class="ask">What went wrong with her ID check?</p><div class="seg" role="group" aria-label="What went wrong with her ID check?"><button type="button" data-k="page" aria-pressed="false">Page didn’t load</button><button type="button" data-k="photo" aria-pressed="true">Photo not clear</button><button type="button" data-k="cant" aria-pressed="false">Can’t do either</button></div>
+<div class="lab" aria-live="polite"><p class="hd" id="t">The back of your ID is blurred</p><p id="p">Take only that photo again. You can keep the others.</p><dl><div><dt>ID check</dt><dd class="st" id="s">Photo not clear</dd></div><div><dt>Her return date</dt><dd class="ok">Held<small>Until Fri 22 Jan at most</small></dd></div></dl></div></div></header>
 </div>
+<dl class="why"><div><dt>What it asks of people</dt><dd>Nothing extra from the customer. Her return date is held automatically.</dd></div><div><dt>If they ignore it</dt><dd>The hold ends after 7 days, so a return can’t stay open forever.</dd></div><div><dt>Why it’s worth it</dt><dd>An honest customer isn’t lost over a blurred photo, and the ID check still does its job.</dd></div></dl>
+</div>
+<div class="w by"><p>By Sreelakshmi Prakash. Based on app reviews and public pages, checked 29 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p></div>
+<main>
+<section><div class="w"><h2>What people say happens</h2><p>I searched 7,547 low-star Play Store reviews from 1 Oct to 27 Dec 2026 for words about ID and verification, and 48 came up. All 48 were read.</p><div class="figs"><p>At least <b>12</b> say they were asked for an ID to return something or get a refund.</p><p>At least <b>3</b> of those 12 say they sent their documents and still had no refund.</p><p><b>2</b> of 13 people in one online poll said they’d been asked. The other 11 hadn’t, so it isn’t everyone.</p></div><p class="note">These are small numbers, and only the customers’ side. They show that it happens, not how often. The other 36 reviews were about something else, such as delivery codes, wallet KYC or checks on the product itself, or weren’t clear enough to count.</p><table><thead><tr><th>Public page</th><th>What it says, checked on 29 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+<tr><td><a href="https://www.desidime.com/discussions/amazon-asking-govt-id-for-2122565">A shoppers’ forum</a>, mid-2026</td><td data-l="Says">One customer lists two ways to do the check: Aadhaar through DigiLocker, or a selfie with another government ID. Another person says they’ve returned more than 100 items and were never asked.</td><td data-l="Can’t tell">Who gets asked, and why</td></tr>
+<tr><td>A complaint site, Nov 2025</td><td data-l="Says">One customer says the page never loaded, and then the app allowed no more attempts</td><td data-l="Can’t tell">Whether there’s another way that this person didn’t find</td></tr>
+<tr><td><a href="https://www.uidai.gov.in/ovse-faq">UIDAI’s questions page</a>, updated Dec 2026</td><td data-l="Says">Before an offline Aadhaar check, a business has to tell people about any other option they have</td><td data-l="Can’t tell">How it applies to a return. That’s a question for legal</td></tr>
+<tr><td><a href="https://developer-docs.amazon/sp-api/docs/track-order-item-serial-number">Amazon’s developer guide</a> for sellers</td><td data-l="Says">Warehouses can scan a serial number when an item goes out and when it comes back, if the seller has set the item up for it</td><td data-l="Can’t tell">Whether this is used in India, and for which products. My idea depends on it</td></tr>
+<tr><td><a href="https://trustworthyshopping.aboutamazon.com/exposing-the-criminal-networks-behind-refund-fraud">Amazon’s own site</a>, Apr 2026</td><td data-l="Says">Amazon took an organised refund fraud group to court</td><td data-l="Can’t tell">How much of this happens in India</td></tr>
+</tbody></table><p class="note">So the check has a real purpose. What I’d work on is what happens when an honest customer can’t finish it.</p></div></section>
+<div class="band"><div class="w"><h2>The prototype</h2><div class="prog"><div class="tx"><p><b>First, and for everyone:</b> her return stays open, her return date is held for up to 7 days, and photo or page problems get a clear reason. This needs no new checks.</p><p><b>Then, only where serial numbers are saved:</b> if five answers are all yes, the item is picked up and checked before any money moves. She gets three dates: pickup, answer and money.</p><p><b>For everything else,</b> a person decides, and gives her a date for the answer.</p><a class="btn" href="prototype.html">Click through it</a></div><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="order.png" width="680" height="1042" alt="Phone screen: that’s OK, your return is still open. You’ll see the next step here by 6 pm today."></a><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" width="680" height="1042" alt="Phone screen: we’ll check the item instead. Three dates: pickup, answer and money."></a></div>
+<div class="what"><h3>Five questions the system asks, not the customer</h3><table class="five"><tbody><tr><td>Yes</td><td>Is something coming back?</td><td>The mixer, in its box</td></tr><tr><td>Yes</td><td>Can we tell it’s the same one?</td><td>Yes, if its serial number was saved when it left us</td></tr><tr><td>Yes</td><td>Did we store and ship it?</td><td>Yes, from our own warehouse</td></tr><tr><td>Yes</td><td>Is it a low enough value?</td><td>₹2,899</td></tr><tr><td>Yes</td><td>Is this rare for the account, address and payment method?</td><td>6 years, 2 returns</td></tr></tbody></table><p class="all">All yes: the warehouse checks the item</p><p>If the same mixer comes back, and it’s faulty as she says, that answers most of what the ID check was for.</p><p class="cap">The second step: five questions decide whether the warehouse can check the item instead. The customer never sees them. This is a made-up return of a mixer grinder.</p></div><p class="fine"><b>What it doesn’t fix:</b> someone breaking the item and sending it back, which an ID check doesn’t catch either. And clothes, jewellery and other things without a serial number, items shipped by sellers, boxes that arrive empty, and parcels that never came. At least 2 of the 12 reviews are about a parcel that never came. Those still need a person.</p></div></div>
+<section><div class="w"><h2>My first 6 months</h2><div class="pl rows"><div><h3><span class="m">Months 1–2</span><br>Find out why returns get stuck</h3><ul><li>Sit with returns support, the fraud team and people who check items in a warehouse</li><li>Find a category where the serial number is saved when the item goes out</li><li>Take three months of its returns that stopped at the ID check</li><li>Count the reasons, and how many would pass all five questions</li></ul><p class="dn">Done when: we know if this is big enough. If most are page or photo problems, we fix those and stop there</p></div><div><h3><span class="m">Months 3–4</span><br>Fix the simple part first</h3><ul><li>Agree the limits with the fraud, finance and legal teams</li><li>Hold the return date while the check is open, and give clear reasons for photo and page problems</li><li>In one category with saved serial numbers, check the item first, by hand</li></ul><p class="dn">Done when: we can say how many good returns got through, and how many bad ones did</p></div><div><h3><span class="m">Months 5–6</span><br>Build the small part, or drop it</h3><ul><li>Keep the held date and clear reasons if they work</li><li>Let the five questions run by themselves in that one category</li><li>A second person rechecks a sample of what was accepted</li></ul><p class="dn">Done when: one category runs without me, or we’ve written down why it didn’t work</p></div></div></div></section><section><div class="w"><h2>How I’d know it worked</h2><div class="ms"><p class="big"><b>Two numbers:</b><span>returns with nothing wrong that get finished, out of everyone asked for an ID. And days from asking to money back.</span></p><div class="sm"><p><b>What must not get worse:</b><span>wrong or swapped items refunded, the cost of checking each item, and messages to support.</span></p><p><b>How it could be abused:</b><span>someone could fail the check on purpose to get here. So failing gives nothing extra: the refund waits, and the item still has to pass. If too many accepted items turn out to be wrong, I’d close this route.</span></p></div></div></div></section><section><div class="w"><h2>What people at Amazon might ask me</h2><dl class="qa"><div><dt>What if we don’t save serial numbers for these products?</dt><dd>Then the item can’t answer, and I’d say so in the first month. I’d look for one category where the number is saved. If there isn’t one, I’d drop the warehouse step and keep the rest: clear reasons, a held return date, and a person with a date for the answer.</dd></div><div><dt>Isn’t this a way around the ID check?</dt><dd>It would be, if everyone could pick it. So the app never promises it, and all five answers have to be yes. New accounts always go to a person, and blocked accounts stay blocked. The fraud team sets the limits. I’ve left them out here, because I wouldn’t publish them.</dd></div><div><dt>Who pays for all this checking?</dt><dd>Each one costs a pickup and a warehouse check, and I don’t know Amazon’s cost for that. I’d ask in the first week. If it costs more than it saves in support time and lost customers, I’d keep only the clear reasons and the held date.</dd></div><div><dt>What if the warehouse gets it wrong?</dt><dd>It will sometimes, because a good swap can look right. So it checks more than the number: the label, the parts, the fault she described and signs of misuse. If something doesn’t fit, the warehouse doesn’t have to decide. It goes to a person.</dd></div><div><dt>What about her ID and selfie?</dt><dd>I’d want to keep whether the check passed, and only what the fraud team is allowed to keep. The photos would be deleted once the return and any dispute are closed. Support would see “passed” or “not finished”, never the ID. All of that needs a yes from legal, and from the company that runs the check.</dd></div></dl></div></section>
+<section class="me"><div class="w"><h2>Why me</h2><div><p>I work on this exact moment in another industry. At Mercedes-Benz India, when an ID check fails in our new loan system, a person has to take over. I wrote down who picks it up, the time limit, who takes over if it’s late, and what the waiting customer or dealer is told. If one document can’t be read, only that one is sent again. It’s been tested with business users and isn’t live yet.</p><p>I also tested how AI reads identity documents, and it could be just as sure when it was wrong. In another project, I studied borrowers who couldn’t finish KYC because their PAN was linked to an old phone number. I haven’t worked in returns, fraud or a warehouse, so my plan starts with the people who have.</p><div class="btns"><a class="btn" href="../../#contact">Get in touch</a></div><div class="nx"><a href="../../case/kyc-recovery-study.html"><b>Why borrowers who changed their phone number can’t finish KYC</b><span>Closest project</span></a><a href="../../"><b>My portfolio</b><span>Everything else</span></a></div></div></div></section>
+</main>
+<footer class="w">Concept by Sreelakshmi Prakash, not affiliated with Amazon. Based on public information as of 29 Dec 2026.</footer>
+<script>
+(function(){var b=document.getElementById('box'),T={page:['The page stopped loading','This doesn’t count as a try.','Didn’t load'],photo:['The back of your ID is blurred','Take only that photo again. You can keep the others.','Photo not clear'],cant:['We’ll look at it another way','You’ll see the next step here by 6 pm today, Thu 14 Jan.','Can’t do it']};
+b.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;var t=T[x.dataset.k];b.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});document.getElementById('t').textContent=t[0];document.getElementById('p').textContent=t[1];document.getElementById('s').textContent=t[2]})})();
+</script>
 </body>
 </html>

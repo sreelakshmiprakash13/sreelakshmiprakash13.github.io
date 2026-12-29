@@ -4,226 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Flipkart: my first 6 months · Sreelakshmi Prakash</title>
+<title>My first 6 months at Flipkart · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at Flipkart, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../../case/case.css">
+
 <style>
 @font-face{font-family:In;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:In;src:url(fonts/rupee.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
-.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
-.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
-.plan ul{margin:12px 0 0;font-size:16px}
-.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
-.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.probs div.top{border-top:3px solid var(--c)}
-.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
-.probs dl{margin:0;font-size:15px}
-.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
-.probs dd{margin:2px 0 0}
-.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.measure div{padding:20px 24px 24px 0;min-width:0}
-.measure div+div{border-left:1px solid var(--line);padding-left:24px}
-.measure .lbl{margin-bottom:8px}
-.measure p{margin:0;font-size:17px;line-height:1.45}
-.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
-.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
-.proto img{border:0!important;border-radius:33px!important}
-.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
-.fine{font-size:14px;color:var(--muted);max-width:44em}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
-.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
-.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
-.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
-.move b{color:var(--ink);font-weight:600}
-.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
-.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
-.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
-.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
-.collage .slip strong{font-size:clamp(19px,2vw,24px)}
-.slip{margin:0;padding:0}
-.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
-.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
-.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
-.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
-@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
-@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){
-  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
-  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
-  .note-fix span{animation:fade .5s ease 1s both}
-}
-.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
-.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
-.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
-.stats .kpi b{color:var(--c)}
-.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
-.pshot a{display:block;border-radius:28px}
-.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
-.pshot p:last-child{margin-bottom:0}
-.air .teamshot{margin-top:40px}
-.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
-@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
-@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
-  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
-@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
-.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
-.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
-.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
-.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
-@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
-/* BRAND START */
-body.fk{--bg:#F1F3F6;--paper:#FFFFFF;--ink:#172337;--muted:#4A5568;--line:#D0D7E2;--shadow:rgba(23,35,55,.2);--p:#1F5FD0;--c:#1F5FD0;--cs:#E6EEFC;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:In,system-ui,sans-serif;--body:In,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.fk{--bg:#101A2B;--paper:#1B2940;--ink:#F3F6FB;--muted:#BCC7D8;--line:#3B4B66;--shadow:rgba(0,0,0,.6);--p:#1F5FD0;--c:#8DB4FF;--cs:#243550;--on-proj:#FFFFFF;--on-accent:#101A2B;color-scheme:dark}}
-:root[data-theme="dark"] body.fk{--bg:#101A2B;--paper:#1B2940;--ink:#F3F6FB;--muted:#BCC7D8;--line:#3B4B66;--shadow:rgba(0,0,0,.6);--p:#1F5FD0;--c:#8DB4FF;--cs:#243550;--on-proj:#FFFFFF;--on-accent:#101A2B;color-scheme:dark}
-/* Flipkart yellow first, blue for actions; the opening is the photo of the crack with its price scale */
-body.fk{font-size:17.5px}
-body.fk :is(h1,h2){font-weight:800;letter-spacing:-.035em}
-body.fk .tab{background:#1F5FD0;color:#fff;border-radius:0}
-body.fk .head{border-radius:0;border:0;position:relative;background:#FFE11B;color:#172337;--paper:#FFE11B;--ink:#172337;--muted:#3A4355;--line:#CDB000;--c:#174DAE}
-body.fk .links a{border-radius:4px}body.fk .links a.main{background:#1F5FD0;border-color:#1F5FD0;color:#fff}body.fk .links a.main:hover{background:#174DAE}
-body.fk .head .links a:not(.main){background:transparent;border-color:#172337;color:#172337}
-body.fk .bn{color:#174DAE}
-body.fk .head h1{line-height:1.02}
-body.fk :is(.fine,.note,.probs dt,.plan .done,.move,.plan .when){font-size:16px}body.fk :is(.probs dl,.plan ul){font-size:16.5px}
-.proof{justify-self:end;width:100%;max-width:400px;margin:0;display:block}
-.proof{color:#172337;text-decoration:none}.proof img{width:100%;height:auto;display:block}.sc{display:block;padding-top:14px;font-size:16px;line-height:1.3}.sc .mk{display:block;width:200px;margin-left:calc(48.7% - 100px);text-align:center;font-weight:800;font-size:20px;letter-spacing:-.02em}.sc .mk:after{content:"";display:block;width:0;margin:5px auto 0;border:10px solid transparent;border-top:14px solid #1F5FD0;border-bottom:0}.sc i{display:block;height:11px;border:solid #172337;border-width:0 3px 3px}.sc>span{display:flex;justify-content:space-between;margin-top:6px}
-body.fk .teamshot img{border-radius:0;box-shadow:none}
-body.fk .tablewrap td{color:var(--ink)}
-.two-p{display:grid;grid-template-columns:repeat(2,minmax(0,240px)) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;margin-top:44px}
-.two-p img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}.two-p a{display:block}
-@keyframes slide{from{transform:translateX(90px)}to{transform:none}}
-@media (prefers-reduced-motion:no-preference){.mk{animation:slide .7s cubic-bezier(.3,.8,.3,1) .5s both}}
-@media (max-width:900px){.two-p{grid-template-columns:1fr 1fr}.two-p>div{grid-column:1/-1}}
-@media (max-width:760px){.proof{order:1;justify-self:center;max-width:340px;margin:6px 0 12px}}
-/* BRAND END */
-/* first screen: the idea, then the three questions a busy reader asks */
-.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
-.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
-.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
-.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
-.lede+.move{margin-bottom:0}
-@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
+:root{color-scheme:light;--bg:#F1F3F6;--paper:#FDFDFE;--ink:#172337;--mut:#4A5568;--line:#D0D7E2;--sh:rgba(23,35,55,.24);--band:#E4EAF4;--hot:#174DAE;--act:#1F5FD0;--act2:#174DAE;--on-act:#FDFDFE;--top:#FFE11B;--top2:#FFEC6B;--on-top:#172337;--ring:#174DAE;--ring-top:#172337;--why:#172337;--on-why:#FDFDFE;--me:#172337;--on-me:#FDFDFE;--rule-me:#5E6E89;--ok:#0B6B3A;--cut:#B3202C;--r:4px;--dw:800;--d:In,system-ui,sans-serif;--b:In,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:var(--act) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--b);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--act);color:var(--on-act)}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:var(--dw);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(36px,4.8vw,62px);line-height:1.06}h3{font-size:clamp(23px,2.2vw,29px);line-height:1.18}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}ul{padding-left:20px;margin:0}li{margin:0 0 8px}dl,dd,figure{margin:0}
+.top{background:var(--top);color:var(--on-top);--ring:var(--ring-top)}
+.fold{display:flex;flex-direction:column;min-height:clamp(600px,calc(100svh - 56px),880px)}
+nav{display:flex;align-items:baseline;gap:8px 28px;padding:20px 0;font-size:16px;font-weight:600}nav a,nav span{white-space:nowrap;text-decoration:none}nav span{font-weight:400;margin-right:auto}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding:0 0 32px}
+.lede{font-size:clamp(18px,1.55vw,20px);line-height:1.5;margin:20px 0 8px;max-width:52ch}
+.own{font-size:16px;font-weight:600;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;text-decoration:none;font:700 17px/1.2 var(--b);padding:0 24px;border-radius:var(--r);background:var(--act);color:var(--on-act);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--act2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:none;color:var(--on-top);box-shadow:inset 0 0 0 2px var(--on-top)}.btn.o:hover{background:var(--top2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:600 16px/1.2 var(--b);min-height:44px;padding:0 16px;border-radius:var(--r);border:2px solid var(--act);background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),transform .1s var(--ease)}.seg button:hover{background:var(--bg)}.seg button:active{transform:translateY(1px)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--why);color:var(--on-why);padding:24px max(24px,calc(50% - 590px));gap:0 clamp(32px,6vw,84px)}
+.why dt{font:var(--dw) 21px/1.25 var(--d)}.why dd{font-size:17px;line-height:1.42;margin-top:4px}
+.by{padding:20px 0 0}.by p{font-size:16px;color:var(--mut);margin:0}
+section{padding:clamp(72px,9vw,128px) 0 0}
+.note{font-size:16px;color:var(--mut);margin:20px 0 0}
+h2+p{margin-top:20px}
+.figs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);align-items:end;margin:40px 0 0}
+.figs p{margin:0;max-width:32ch;line-height:1.42}.figs b{display:block;font:var(--dw) 72px/1 var(--d);font-variant-numeric:tabular-nums;margin:0 0 8px}.figs p:first-child b{font-size:clamp(116px,14vw,190px);line-height:.92;color:var(--hot)}
+table{border-collapse:collapse;width:100%;margin-top:36px}th{text-align:left;font-size:16px;color:var(--mut);font-weight:600;padding:0 24px 12px 0}td{padding:16px 24px 16px 0;vertical-align:top;border-top:1px solid var(--line);font-size:17px;line-height:1.42}td:first-child{font-weight:600;width:25%}td:last-child{width:30%}
+td a,.note a{text-underline-offset:3px;text-decoration-thickness:1px}
+.band{background:var(--band);margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) 0}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,300px);gap:40px clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.prog img{width:100%;filter:drop-shadow(0 20px 28px var(--sh))}.prog a.im{display:block}.prog p{font-size:18px}.prog .btn{margin-top:8px}
+.what{margin-top:clamp(48px,6vw,72px)}.what .cap,.fine{font-size:16px;color:var(--mut);margin:16px 0 0}
+.pl{margin-top:40px}.pl .m{color:var(--hot)}.pl h3{margin:0 0 16px}.pl ul{font-size:17px}.pl .dn{font-size:17px;font-weight:600;margin:16px 0 0}
+.pl.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(32px,6vw,84px)}
+.pl.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.pl.rows h3,.pl.rows .dn{margin:0}
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);margin-top:36px}.ms b{display:block;font-size:17px;color:var(--hot)}.ms .big{font:var(--dw) clamp(25px,2.8vw,37px)/1.22 var(--d);max-width:none;margin:0}.ms .big b{font:700 17px/1.4 var(--b);margin-bottom:4px}.ms .sm p{margin:0 0 20px}.ms span{display:block}.ms span::first-letter{text-transform:uppercase}
+.qa{margin-top:40px}.qa div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.qa dt{font:var(--dw) clamp(22px,2.1vw,27px)/1.2 var(--d)}.qa dd{font-size:18px}
+.me{background:var(--me);color:var(--on-me);--ring:var(--on-me);margin-top:clamp(72px,9vw,128px);padding:clamp(60px,8vw,112px) 0}
+.me .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,84px)}.me p{font-size:20px}.me h2+div p:first-child{margin-top:0}.me .btns{margin-top:28px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}.nx a{text-decoration:none;border-top:1px solid var(--rule-me);padding-top:16px}.nx b{font:var(--dw) 21px/1.25 var(--d);display:block}.nx span{font-size:16px;display:block;margin-top:4px}.nx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{font-size:16px;color:var(--mut);padding:28px 0 48px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1040px){.prog{grid-template-columns:minmax(0,300px) minmax(0,300px);justify-content:center}.prog .tx{grid-column:1/-1}}
+@media (max-width:820px){.w{width:calc(100% - 36px)}body{font-size:17px}.fold{min-height:0}
+.hero,.figs,.ms,.me .w,.nx,.pl.cols,.pl.rows>div,.qa div{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding-bottom:32px}
+.why{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline:18px}
+table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td{border:0;padding:4px 0}td[data-l]:before{content:attr(data-l) ": ";color:var(--mut)}}
+@media (max-width:640px){nav{padding:12px 0;gap:0 12px;font-size:14.5px;display:grid;grid-template-columns:1fr auto auto}nav span{grid-column:1/-1;grid-row:2}.hero{padding-top:8px;gap:20px}.lede{font-size:17px;line-height:1.42;margin:12px 0 8px}.own{font-size:15px;margin-bottom:16px}.btn{padding:0 20px;font-size:16px;min-height:44px}.prog{grid-template-columns:minmax(0,1fr)}.prog a.im{max-width:300px;margin-inline:auto}}
+@media (max-width:359px){nav{grid-template-columns:auto 1fr;gap:4px 16px}nav a:first-child,nav span{grid-column:1/-1;grid-row:auto}}
+body{font-size:17.5px}h1{font-size:clamp(50px,7.4vw,100px);line-height:.98;letter-spacing:-.045em}h2{letter-spacing:-.035em}h3,.why dt,.qa dt,.nx b,.ms .big{letter-spacing:-.02em}
+/* the visit: a price can only fall while its proof holds */
+.door{background:var(--paper);color:var(--ink);--ring:var(--act);border-radius:8px;overflow:hidden;box-shadow:0 24px 40px -12px var(--sh);max-width:500px;width:100%;justify-self:end}
+.pic{position:relative;aspect-ratio:16/8;overflow:hidden}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.pic img+img,.door[data-crack=off] .pic img:first-child{visibility:hidden}.door[data-crack=off] .pic img+img{visibility:visible}
+.pr{padding:16px 24px 0}.pr p{margin:0;font-weight:800;font-size:34px;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}.pr p small{font-weight:400;font-size:16px;letter-spacing:0;color:var(--mut);display:block;margin-bottom:4px}
+.scale{position:relative;height:28px;margin-top:8px}.scale:before{content:"";position:absolute;inset:16px 0 0;border:solid var(--ink);border-width:0 3px 3px}.scale i{position:absolute;left:0;right:0;top:0;height:14px;transform:translateX(48.7%);transition:transform .45s var(--ease)}.scale i:before{content:"";position:absolute;left:-9px;border:9px solid transparent;border-top:14px solid var(--act);border-bottom:0}
+.ends{display:flex;justify-content:space-between;font-size:16px;margin-top:4px}
+.cuts{list-style:none;padding:8px 24px 16px;margin:0}.cuts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:0;padding:12px 0;border-top:1px solid var(--line)}.cuts li:first-child{border:0}
+.cuts b{display:block;font-size:17px;line-height:1.35}.cuts b s{text-decoration:none;color:var(--cut);white-space:nowrap}.cuts span{font-size:16px;color:var(--mut);line-height:1.35;display:block}.cuts .off b s{color:var(--ok)}
+.cuts button{font:600 16px/1.2 var(--b);min-height:44px;padding:0 12px;border:2px solid var(--act);border-radius:4px;background:var(--paper);color:var(--act2);cursor:pointer;white-space:nowrap}.cuts button:hover{background:var(--band)}.cuts button:active{transform:translateY(1px)}
+.ck{margin-top:20px}.ck td{padding:12px 24px 12px 0}.ck td:first-child{width:22%}.ck td:last-child{width:18%;font-weight:700;color:var(--ok);font-variant-numeric:tabular-nums}.ck .bad td:last-child{color:var(--cut)}
+.me .btn{background:var(--top);color:var(--ink)}.me .btn:hover{background:var(--top2)}
+@media (max-width:820px){.door{justify-self:stretch;max-width:none}.ck tr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;padding:12px 0}.ck td{width:auto!important;padding:0 8px 0 0}}
+@media (max-width:640px){h1{font-size:50px}.pic{aspect-ratio:16/6.4}.pic img{object-position:50% 34%}.pr{padding:12px 16px 0}.pr p{font-size:27px;display:flex;justify-content:space-between;align-items:baseline}.pr p small{margin:0;order:1}.cuts{padding:4px 16px 8px}.cuts li{padding:8px 0}.cuts button{font-size:15px;padding:0 8px}.cuts b{font-size:16px}.cuts span{font-size:15px}.ends{font-size:15px}}
+
 </style>
 </head>
-<body class="air fk">
-<div class="wrap">
-<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
-<main>
-<header class="hero">
-  <span class="tab"><span>My first 6 months at Flipkart</span><span>Concept</span></span>
-  <div class="head">
-    <div class="hgrid">
-      <div>
-        <h1>No proof, no price cut</h1>
-        <p class="lede">You swap an old phone, and at the door it’s suddenly worth less. Here, she sees the lowest possible price before the visit, and every cut comes with a photo or a test. It’s for exchanges without a guaranteed price.</p>
-        <p class="move"><b>My own concept, not affiliated with Flipkart.</b></p>
-        <div class="links"><a class="main" href="prototype.html">Try the prototype</a><a href="../../">My portfolio</a></div>
-      </div>
-      <a class="proof" href="prototype.html" aria-label="Open the prototype"><img src="crack.jpg" width="900" height="675" alt="Close photo of a thin crack on the back of a phone, next to a centimetre card"><span class="sc" role="img" aria-label="Price scale from 3,500 to 7,400 rupees. The price at the door is 5,400."><b class="mk">₹5,400 at the door</b><i></i><span><span>Lowest ₹3,500</span><span>Expected ₹7,400</span></span></span></a>
-    </div>
-    <dl class="why3">
-      <div><dt>What it asks of people</dt><dd>Nothing if the price holds. A photo or a test only when it drops.</dd></div>
-      <div><dt>If they ignore it</dt><dd>The lowest price still holds, if it’s the right phone and it switches on.</dd></div>
-      <div><dt>Why it’s worth it</dt><dd>Fewer exchanges that fall apart at the door, with the new phone in the expert’s hands.</dd></div>
-    </dl>
-    <p class="by">By Sreelakshmi Prakash. Based on app reviews and public pages, checked 29 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
-  </div>
-</header>
-
-<section>
-  <h2>What people say happens</h2>
-  <p>I searched 24,735 low-star Play Store reviews from 1 Sep to 28 Dec 2026 for exchanges of old phones, laptops and appliances. That left 69, and all of them were read.</p>
-  <div class="measure">
-    <div><span class="lbl">At least 13</span><p>say that at the door the price was cut, more money was asked for, or the old item was refused.</p></div>
-    <div><span class="lbl">7 of those 13</span><p>are clearly about phones. 2 are about laptops, and 4 don’t say.</p></div>
-    <div><span class="lbl">At least 3</span><p>others say the new item got stuck, because nobody could do the exchange step that day.</p></div>
-  </div>
-  <p class="note">These are small numbers, and only the customers’ side. The rest were about something else, such as late deliveries, or weren’t clear enough to count. Some of the cuts were probably fair, because some people describe their phones as better than they are.</p>
-  <p class="note">A few people also say they paid the expert directly. I can’t check that, so I’m not counting it as a finding. It’s only a reason to keep all payments in the app.</p>
-  <div class="tablewrap wide"><table><thead><tr><th>Public page</th><th>What it says, checked on 29 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
-  <tr><td><a href="https://stories.flipkart.com/announcement/exchange-program-on-flipkart-unlock-value-for-customers-across-mobiles-electronics-and-large-appliances">Flipkart’s announcement</a>, Sep 2025</td><td data-l="Says">An expert checks the old item in 10 steps, and the customer approves the final price with a code. It also mentions checking with photos</td><td data-l="Can’t tell">Whether the customer sees those photos</td></tr>
-  <tr><td><a href="https://www.flipkart.com/pages/sell-back-faq">Flipkart’s questions page</a> for selling a phone, which is a separate service</td><td data-l="Says">A chart inside the order shows how each problem lowers the price. The customer can say no</td><td data-l="Can’t tell">Whether exchange works the same way, and whether the app shows which line was used. It may already</td></tr>
-  <tr><td><a href="https://www.gizbot.com/deal-of-the-day/samsung-galaxy-s26-series-exchange-offers-are-live-on-flipkart-ahead-of-unpacked-123677.html">Gizbot</a>, Feb 2026</td><td data-l="Says">For one phone launch, Flipkart fixed the exchange price if the model matched. Nothing more was taken off at the door</td><td data-l="Can’t tell">How many exchanges get this. My idea is for the rest</td></tr>
-  </tbody></table></div>
-  <p class="note"><b>Elsewhere in India,</b> <a href="https://www.apple.com/in/shop/trade-in/how-to">Apple</a> lets people pay the difference, or keep the old device and pay back the credit. On the <a href="https://store.google.com/in/terms/device-trade-in?hl=en-IN">Google Store</a>, cancelling the trade-in doesn’t cancel the new phone. So letting her keep the new phone isn’t unusual.</p>
-</section>
-
-<section>
-  <h2>The prototype</h2>
-  <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png"><img src="team.png" alt="Price scale from 3,500 to 7,400 rupees with the marker at 5,400. Below it, four checks: screen and camera are OK, the back is cracked, minus 1,200 rupees, and the mic test heard nothing, minus 800 rupees."></picture></a><figcaption>The price can only move between two numbers she already knows. This is a made-up exchange, and the photos are mock-ups.</figcaption></figure>
-  <div class="two-p">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Phone screen: two things changed your price. A photo of the cracked back beside a size card, and a mic test that failed. Buttons: I agree, and I don’t agree."></a>
-    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: you can still get your new phone. Take it and have the crack checked, keep the old phone, or send the new phone back."></a>
-    <div>
-      <p><b>Before the visit,</b> she sees the lowest price and everything that could change it.</p>
-      <p><b>If a test failed,</b> it runs once more. When the two results don’t match, the cut comes off.</p>
-      <p><b>If the photo doesn’t show the problem,</b> the cut comes off.</p>
-      <p><b>Later, only if many cuts are disputed,</b> she could take the new phone while someone new checks the old one. That step costs money, so it has to earn its place.</p>
-      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
-    </div>
-  </div>
-  <p class="fine" style="margin-top:24px"><b>What it doesn’t fix:</b> a first price that was too high to begin with, late deliveries, and exchanges that show as cancelled after the old phone is gone. At least 2 of the 69 reviews describe that last one. And I drew this for phones, not laptops or washing machines.</p>
-</section>
-
-<section>
-  <h2>My first 6 months</h2>
-  <div class="plan">
-  <div><span class="when">Months 1–2</span><b>Find out if the cuts are fair</b><ul><li>Go on visits with exchange experts, and sit with support</li><li>Take three months of exchanges without a guaranteed price, and count the drops for each check</li><li>Compare the price at the door with any later grade</li><li>Learn how experts are paid, and who loses money when a cut is wrong</li></ul><p class="done">Done when: we know which checks people disagree on. If two people nearly always give the same answer, we only build the photo and the reason</p></div>
-  <div><span class="when">Months 3–4</span><b>Try it by hand in one city</b><ul><li>Show the lowest price before the visit</li><li>When the price drops, send the photo or test result, the reason and the amount by message</li><li>Run a failed test once more before cutting the price</li></ul><p class="done">Done when: we can say how many cuts are still disputed once people see the proof</p></div>
-  <div><span class="when">Months 5–6</span><b>Build the small part, or drop it</b><ul><li>Put the lowest price and the proof in the customer’s app and the expert’s app</li><li>Pause any cut that keeps getting reversed</li><li>Try the second look only if many cuts are still disputed</li></ul><p class="done">Done when: one city runs without me, or we’ve written down why it didn’t work</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>How I’d know it worked</h2>
-  <p><b>The main number:</b> out of all visits where the price dropped, how many finished the exchange with no complaint in the next 14 days.</p>
-  <p><b>What must not get worse:</b> exchanges finished, minutes at the door, and money lost on phones worth less than Flipkart paid.</p>
-  <p><b>How it could be abused:</b> a customer could say “I don’t agree” to everything. So a second look is only for bigger cuts on the outside. If it keeps finding the same damage for one account, the fraud team can turn it off there. That account still gets the photo and the reason. And an expert could photograph dust, so someone new checks without seeing the first answer.</p>
-</section>
-
-<section>
-  <h2>What people at Flipkart might ask me</h2>
-  <dl class="asks">
-    <dt>We already have 10 checks, a chart and a guaranteed price. What’s new?</dt>
-    <dd>Maybe less than I think, and I’d find out in the first week. I’d keep the checks and the chart. What I’d add is showing her which line was used, the proof for it, and what happens if she disagrees.</dd>
-    <dt>Who pays when a cut is reversed?</dt>
-    <dd>I don’t know yet, and it’s the first thing I’d ask finance. It should be whoever gains from the cut. If the person making a cut never loses when it’s wrong, better photos won’t change much.</dd>
-    <dt>Won’t a “lowest price” scare people off?</dt>
-    <dd>It could. So it doesn’t go in the advert. She sees it after choosing her old phone, and before she pays. I’d test whether fewer people pick exchange, and compare that with how many orders go wrong at the door.</dd>
-    <dt>Doesn’t a second look cost more than the scratch?</dt>
-    <dd>For small cuts, yes. In the prototype it starts at ₹1,000, which is my example. The real line is where a second look costs less than the cut it’s checking. Below that, she sees the photo and can still keep her old phone.</dd>
-    <dt>Who pays for the expert’s extra time?</dt>
-    <dd>Photos and repeat tests make a visit longer, so I’d time them in the first month. Waiting is capped at 10 minutes, whatever it’s for. And I’d want to be sure that an expert who does it properly doesn’t earn less for it.</dd>
-    <dt>What if two people grade the same scratch differently?</dt>
-    <dd>Then the customer gets the money. If it happens a lot with one check, that check isn’t ready to change anyone’s price, and we pause it.</dd>
-    <dt>What about the photos and her data?</dt>
-    <dd>The photo shows only the damaged spot, never what’s on the screen, and it’s deleted once the exchange and any dispute are closed. She erases the phone after agreeing the price and before it’s sealed. Legal would need to check how long we keep things.</dd>
-  </dl>
-</section>
-
-<section>
-  <h2>Why me</h2>
-  <p>A lot of my work is about what happens after a check fails. At Mercedes-Benz India, when an ID check fails in our new loan system, a person has to take over. I wrote down who picks it up, the time limit, and what the waiting customer or dealer is told. If one document can’t be read, only that one is sent again. It’s been tested with business users and isn’t live yet.</p>
-  <p>I also tested how AI reads identity documents, and it could be just as sure when it was wrong. That’s why a failed test here isn’t the last word. I haven’t worked in exchange, resale or with a field team, so my plan starts at the door, with the people who do these visits.</p>
-  <div class="next">
-    <a href="../../case/ai-kyc-eval.html"><span class="mono">Closest project</span><b>When should a lender trust AI to read KYC documents?</b></a>
-    <a href="../../"><span class="mono">Everything else</span><b>My portfolio</b></a>
-  </div>
-</section>
-
-</main>
-<footer>Concept by Sreelakshmi Prakash, not affiliated with Flipkart. Based on public information as of 29 Dec 2026.</footer>
+<body>
+<div class="top"><div class="w fold">
+<nav aria-label="Site"><a href="../../">Sreelakshmi Prakash</a><span>My first 6 months at Flipkart</span><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<header class="hero"><div><h1>No proof, no price cut</h1><p class="lede">You swap an old phone, and at the door it’s suddenly worth less. Here, she sees the lowest possible price before the visit, and every cut comes with a photo or a test. It’s for exchanges without a guaranteed price.</p><p class="own">My own concept, not affiliated with Flipkart.</p><div class="btns"><a class="btn" href="prototype.html">Try the prototype</a><a class="btn o" href="../../">My portfolio</a></div></div><div class="door" id="door" data-crack="on" data-mic="on">
+<div class="pic"><img src="crack.jpg" width="900" height="675" alt="Close photo of a thin crack on the back of a phone, next to a centimetre card"><img src="unclear.jpg" width="900" height="675" alt="A blurred photo of the same phone. The mark could be a crack or a reflection"></div>
+<div class="pr"><p aria-live="polite"><small>Price at the door</small><span id="price">₹5,400</span></p><div class="scale" aria-hidden="true"><i id="mk"></i></div><div class="ends"><span>Lowest ₹3,500</span><span>Expected ₹7,400</span></div></div>
+<ul class="cuts"><li id="crack"><div><b>Cracked back <s>− ₹1,200</s></b><span>The photo shows it</span></div><button type="button" data-k="crack">Blur the photo</button></li><li id="mic"><div><b>Mic not working <s>− ₹800</s></b><span>The test heard nothing</span></div><button type="button" data-k="mic">Test it again</button></li></ul></div></header>
 </div>
+<dl class="why"><div><dt>What it asks of people</dt><dd>Nothing if the price holds. A photo or a test only when it drops.</dd></div><div><dt>If they ignore it</dt><dd>The lowest price still holds, if it’s the right phone and it switches on.</dd></div><div><dt>Why it’s worth it</dt><dd>Fewer exchanges that fall apart at the door, with the new phone in the expert’s hands.</dd></div></dl>
+</div>
+<div class="w by"><p>By Sreelakshmi Prakash. Based on app reviews and public pages, checked 29 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p></div>
+<main>
+<section><div class="w"><h2>What people say happens</h2><p>I searched 24,735 low-star Play Store reviews from 1 Sep to 28 Dec 2026 for exchanges of old phones, laptops and appliances. That left 69, and all of them were read.</p><div class="figs"><p>At least <b>13</b> say that at the door the price was cut, more money was asked for, or the old item was refused.</p><p><b>7</b> of those 13 are clearly about phones. 2 are about laptops, and 4 don’t say.</p><p>At least <b>3</b> others say the new item got stuck, because nobody could do the exchange step that day.</p></div><p class="note">These are small numbers, and only the customers’ side. The rest were about something else, such as late deliveries, or weren’t clear enough to count. Some of the cuts were probably fair, because some people describe their phones as better than they are.</p><table><thead><tr><th>Public page</th><th>What it says, checked on 29 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+<tr><td><a href="https://stories.flipkart.com/announcement/exchange-program-on-flipkart-unlock-value-for-customers-across-mobiles-electronics-and-large-appliances">Flipkart’s announcement</a>, Sep 2025</td><td data-l="Says">An expert checks the old item in 10 steps, and the customer approves the final price with a code. It also mentions checking with photos</td><td data-l="Can’t tell">Whether the customer sees those photos</td></tr>
+<tr><td><a href="https://www.flipkart.com/pages/sell-back-faq">Flipkart’s questions page</a> for selling a phone, which is a separate service</td><td data-l="Says">A chart inside the order shows how each problem lowers the price. The customer can say no</td><td data-l="Can’t tell">Whether exchange works the same way, and whether the app shows which line was used. It may already</td></tr>
+<tr><td><a href="https://www.gizbot.com/deal-of-the-day/samsung-galaxy-s26-series-exchange-offers-are-live-on-flipkart-ahead-of-unpacked-123677.html">Gizbot</a>, Feb 2026</td><td data-l="Says">For one phone launch, Flipkart fixed the exchange price if the model matched. Nothing more was taken off at the door</td><td data-l="Can’t tell">How many exchanges get this. My idea is for the rest</td></tr>
+</tbody></table><p class="note">A few people also say they paid the expert directly. I can’t check that, so I’m not counting it as a finding. It’s only a reason to keep all payments in the app.</p><p class="note"><b>Elsewhere in India,</b> <a href="https://www.apple.com/in/shop/trade-in/how-to">Apple</a> lets people pay the difference, or keep the old device and pay back the credit. On the <a href="https://store.google.com/in/terms/device-trade-in?hl=en-IN">Google Store</a>, cancelling the trade-in doesn’t cancel the new phone. So letting her keep the new phone isn’t unusual.</p></div></section>
+<div class="band"><div class="w"><h2>The prototype</h2><div class="prog"><div class="tx"><p><b>Before the visit,</b> she sees the lowest price and everything that could change it.</p><p><b>If a test failed,</b> it runs once more. When the two results don’t match, the cut comes off.</p><p><b>If the photo doesn’t show the problem,</b> the cut comes off.</p><p><b>Later, only if many cuts are disputed,</b> she could take the new phone while someone new checks the old one. That step costs money, so it has to earn its place.</p><a class="btn" href="prototype.html">Click through it</a></div><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="order.png" width="680" height="1424" alt="Phone screen: two things changed your price. A photo of the cracked back beside a size card, and a mic test that failed. Buttons: I agree, and I don’t agree."></a><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" width="680" height="1000" alt="Phone screen: you can still get your new phone. Take it and have the crack checked, keep the old phone, or send the new phone back."></a></div>
+<div class="what"><h3>What was checked</h3><table class="ck"><tbody><tr><td>Screen</td><td>No deep scratches</td><td>OK</td></tr><tr><td>Camera</td><td>Took a clear photo</td><td>OK</td></tr><tr class="bad"><td>Back</td><td>Cracked. Photo taken</td><td>− ₹1,200</td></tr><tr class="bad"><td>Mic</td><td>The test heard nothing</td><td>− ₹800</td></tr></tbody></table><p class="cap">The price can only move between two numbers she already knows. This is a made-up exchange, and the photos are mock-ups.</p></div><p class="fine"><b>What it doesn’t fix:</b> a first price that was too high to begin with, late deliveries, and exchanges that show as cancelled after the old phone is gone. At least 2 of the 69 reviews describe that last one. And I drew this for phones, not laptops or washing machines.</p></div></div>
+<section><div class="w"><h2>My first 6 months</h2><div class="pl cols"><div><h3><span class="m">Months 1–2</span><br>Find out if the cuts are fair</h3><ul><li>Go on visits with exchange experts, and sit with support</li><li>Take three months of exchanges without a guaranteed price, and count the drops for each check</li><li>Compare the price at the door with any later grade</li><li>Learn how experts are paid, and who loses money when a cut is wrong</li></ul><p class="dn">Done when: we know which checks people disagree on. If two people nearly always give the same answer, we only build the photo and the reason</p></div><div><h3><span class="m">Months 3–4</span><br>Try it by hand in one city</h3><ul><li>Show the lowest price before the visit</li><li>When the price drops, send the photo or test result, the reason and the amount by message</li><li>Run a failed test once more before cutting the price</li></ul><p class="dn">Done when: we can say how many cuts are still disputed once people see the proof</p></div><div><h3><span class="m">Months 5–6</span><br>Build the small part, or drop it</h3><ul><li>Put the lowest price and the proof in the customer’s app and the expert’s app</li><li>Pause any cut that keeps getting reversed</li><li>Try the second look only if many cuts are still disputed</li></ul><p class="dn">Done when: one city runs without me, or we’ve written down why it didn’t work</p></div></div></div></section><section><div class="w"><h2>How I’d know it worked</h2><div class="ms"><p class="big"><b>The main number:</b><span>out of all visits where the price dropped, how many finished the exchange with no complaint in the next 14 days.</span></p><div class="sm"><p><b>What must not get worse:</b><span>exchanges finished, minutes at the door, and money lost on phones worth less than Flipkart paid.</span></p><p><b>How it could be abused:</b><span>a customer could say “I don’t agree” to everything. So a second look is only for bigger cuts on the outside. If it keeps finding the same damage for one account, the fraud team can turn it off there. That account still gets the photo and the reason. And an expert could photograph dust, so someone new checks without seeing the first answer.</span></p></div></div></div></section><section><div class="w"><h2>What people at Flipkart might ask me</h2><dl class="qa"><div><dt>We already have 10 checks, a chart and a guaranteed price. What’s new?</dt><dd>Maybe less than I think, and I’d find out in the first week. I’d keep the checks and the chart. What I’d add is showing her which line was used, the proof for it, and what happens if she disagrees.</dd></div><div><dt>Who pays when a cut is reversed?</dt><dd>I don’t know yet, and it’s the first thing I’d ask finance. It should be whoever gains from the cut. If the person making a cut never loses when it’s wrong, better photos won’t change much.</dd></div><div><dt>Won’t a “lowest price” scare people off?</dt><dd>It could. So it doesn’t go in the advert. She sees it after choosing her old phone, and before she pays. I’d test whether fewer people pick exchange, and compare that with how many orders go wrong at the door.</dd></div><div><dt>Doesn’t a second look cost more than the scratch?</dt><dd>For small cuts, yes. In the prototype it starts at ₹1,000, which is my example. The real line is where a second look costs less than the cut it’s checking. Below that, she sees the photo and can still keep her old phone.</dd></div><div><dt>Who pays for the expert’s extra time?</dt><dd>Photos and repeat tests make a visit longer, so I’d time them in the first month. Waiting is capped at 10 minutes, whatever it’s for. And I’d want to be sure that an expert who does it properly doesn’t earn less for it.</dd></div><div><dt>What if two people grade the same scratch differently?</dt><dd>Then the customer gets the money. If it happens a lot with one check, that check isn’t ready to change anyone’s price, and we pause it.</dd></div><div><dt>What about the photos and her data?</dt><dd>The photo shows only the damaged spot, never what’s on the screen, and it’s deleted once the exchange and any dispute are closed. She erases the phone after agreeing the price and before it’s sealed. Legal would need to check how long we keep things.</dd></div></dl></div></section>
+<section class="me"><div class="w"><h2>Why me</h2><div><p>A lot of my work is about what happens after a check fails. At Mercedes-Benz India, when an ID check fails in our new loan system, a person has to take over. I wrote down who picks it up, the time limit, and what the waiting customer or dealer is told. If one document can’t be read, only that one is sent again. It’s been tested with business users and isn’t live yet.</p><p>I also tested how AI reads identity documents, and it could be just as sure when it was wrong. That’s why a failed test here isn’t the last word. I haven’t worked in exchange, resale or with a field team, so my plan starts at the door, with the people who do these visits.</p><div class="btns"><a class="btn" href="../../#contact">Get in touch</a></div><div class="nx"><a href="../../case/ai-kyc-eval.html"><b>When should a lender trust AI to read KYC documents?</b><span>Closest project</span></a><a href="../../"><b>My portfolio</b><span>Everything else</span></a></div></div></div></section>
+</main>
+<footer class="w">Concept by Sreelakshmi Prakash, not affiliated with Flipkart. Based on public information as of 29 Dec 2026.</footer>
+<script>
+(function(){var d=document.getElementById('door'),T={crack:[1200,'The photo shows it','Blur the photo','No clear photo, so this cut comes off','Use the clear photo'],mic:[800,'The test heard nothing','Test it again','The second test heard you, so this cut comes off','Back to the first test']};
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k,t=T[k],on=d.dataset[k]==='off';d.dataset[k]=on?'on':'off';var l=document.getElementById(k);l.className=on?'':'off';l.querySelector('s').textContent=on?'− ₹'+t[0].toLocaleString('en-IN'):'₹0';l.querySelector('span').textContent=on?t[1]:t[3];b.textContent=on?t[2]:t[4];
+var p=7400-(d.dataset.crack==='on'?1200:0)-(d.dataset.mic==='on'?800:0);document.getElementById('price').textContent='₹'+p.toLocaleString('en-IN');document.getElementById('mk').style.transform='translateX('+(p-3500)/39+'%)'})})();
+</script>
 </body>
 </html>
