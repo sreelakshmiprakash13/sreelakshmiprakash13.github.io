@@ -4,255 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Scapia: my first 6 months · Sreelakshmi Prakash</title>
+<title>My first 6 months at Scapia · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at Scapia, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Outfit:wght@500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../../case/case.css">
+
 <style>
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
-.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
-.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
-.plan ul{margin:12px 0 0;font-size:16px}
-.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
-.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.probs div.top{border-top:3px solid var(--c)}
-.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
-.probs dl{margin:0;font-size:15px}
-.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
-.probs dd{margin:2px 0 0}
-.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.measure div{padding:20px 24px 24px 0;min-width:0}
-.measure div+div{border-left:1px solid var(--line);padding-left:24px}
-.measure .lbl{margin-bottom:8px}
-.measure p{margin:0;font-size:17px;line-height:1.45}
-.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
-.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
-.proto img{border:0!important;border-radius:33px!important}
-.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
-.fine{font-size:14px;color:var(--muted);max-width:44em}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
-.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
-.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
-.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
-.move b{color:var(--ink);font-weight:600}
-.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
-.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
-.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
-.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
-.collage .slip strong{font-size:clamp(19px,2vw,24px)}
-.slip{margin:0;padding:0}
-.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
-.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
-.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
-.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
-@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
-@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){
-  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
-  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
-  .note-fix span{animation:fade .5s ease 1s both}
-}
-.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
-.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
-.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
-.stats .kpi b{color:var(--c)}
-.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
-.pshot a{display:block;border-radius:28px}
-.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
-.pshot p:last-child{margin-bottom:0}
-.air .teamshot{margin-top:40px}
-.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
-@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
-@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
-  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
-@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
-.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#14283A;border-color:#14283A}
-.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
-.says.bk{background:#CFE6E8}.says.ap{background:#FFC94D;border-top:2px dashed #14283A}
-.slip-foot{color:#4B6070;padding:12px 18px 14px;margin:0}
-@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
-/* BRAND START */
-body.sc{--bg:#0E0D0C;--paper:#181716;--ink:#F7F3EE;--muted:#ADA59D;--line:#2E2B28;--shadow:rgba(0,0,0,.6);--p:#E8452C;--c:#FF7559;--cs:#2A1813;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--lime:#8BE37F;--display:"Outfit",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.sc{--bg:#0E0D0C;--paper:#181716;--ink:#F7F3EE;--muted:#ADA59D;--line:#2E2B28;--shadow:rgba(0,0,0,.6);--p:#E8452C;--c:#FF7559;--cs:#2A1813;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--lime:#8BE37F;--display:"Outfit",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark}}
-:root[data-theme="dark"] body.sc{--bg:#0E0D0C;--paper:#181716;--ink:#F7F3EE;--muted:#ADA59D;--line:#2E2B28;--shadow:rgba(0,0,0,.6);--p:#E8452C;--c:#FF7559;--cs:#2A1813;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--lime:#8BE37F;--display:"Outfit",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark}
-/* Scapia: travel at night. Near-black, signal orange, a lime sparkle. One look in light and dark */
-html:has(body.sc){background:#0E0D0C;color-scheme:dark}
-body.sc :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b,.tbar b,.try h3){font-weight:700;letter-spacing:-.03em}
-body.sc .bn{color:var(--c)}
-body.sc .tab{background:#252220;color:var(--ink);border-radius:999px;margin-bottom:12px;padding:8px 16px}
-body.sc .tab:before{content:"\2726";color:var(--lime);margin-right:2px}
-body.sc .head{border-top:0;border-radius:28px;box-shadow:inset 0 0 0 1px var(--line)}
-body.sc .links a.main{background:#D63E25;border-color:#D63E25;color:#fff}
-body.sc .kpi:nth-child(2) b{color:var(--lime)}
-body.sc .plan div,body.sc .probs div,body.sc.air .kpis,body.sc.air .later,body.sc.air .card,body.sc.air .next a,body.sc.air .tablewrap,body.sc .measure{border-top-color:#4A4541}
-body.sc .probs div.top{border-top-color:var(--p)}
-body.sc .collage .slip-card{background:#1A1918;border-color:#3A3633;color:var(--ink)}
-body.sc .says.bk{background:#1E2B1C}body.sc .says.bk b{color:var(--lime)}
-body.sc .says.ap{background:#33170F;border-top:2px dashed #FF7559}body.sc .says.ap b{color:#FF8A70}
-body.sc .says span,body.sc .slip-foot{color:#BDB5AD}
-body.sc .teamshot img{box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(0,0,0,.6)}
-/* BRAND END */
-/* first screen: the idea, then the three questions a busy reader asks */
-.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
-.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
-.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
-.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
-.lede+.move{margin-bottom:0}
-@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
+@font-face{font-family:Fam;src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Man;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--bg:#F6F4F3;--paper:#FEFDFC;--ink:#171413;--mut:#5A524E;--line:#DAD3CF;--sh:rgba(40,8,0,.36);--band:#EAE5E2;--hot:#C4321C;--act:#C4321C;--act2:#9E2614;--on-act:#FEFDFC;--top:#CC3720;--top2:#A92B17;--on-top:#FEFDFC;--ring:#C4321C;--ring-top:#FEFDFC;--why:#171413;--on-why:#FEFDFC;--me:#171413;--on-me:#FEFDFC;--rule-me:#6E6862;--pick:#171413;--on-pick:#FEFDFC;--tag:#8BE37F;--gap:#F5C542;--r:999px;--rp:16px;--dw:700;--d:Fam,system-ui,sans-serif;--b:Man,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:var(--act) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--b);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--act);color:var(--on-act)}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:var(--dw);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(36px,4.8vw,62px);line-height:1.06}h3{font-size:clamp(23px,2.2vw,29px);line-height:1.18}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}ul{padding-left:20px;margin:0}li{margin:0 0 8px}dl,dd,figure{margin:0}
+.top{background:var(--top);color:var(--on-top);--ring:var(--ring-top)}
+.fold{display:flex;flex-direction:column;min-height:clamp(600px,calc(100svh - 56px),880px)}
+nav{display:flex;align-items:baseline;gap:8px 28px;padding:20px 0;font-size:16px;font-weight:600}nav a,nav span{white-space:nowrap;text-decoration:none}nav span{font-weight:400;margin-right:auto}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding:0 0 32px}
+.lede{font-size:clamp(18px,1.55vw,20px);line-height:1.5;margin:20px 0 8px;max-width:52ch}
+.own{font-size:16px;font-weight:600;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;text-decoration:none;font:700 17px/1.2 var(--b);padding:0 24px;border-radius:var(--r);background:var(--act);color:var(--on-act);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--act2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:none;color:var(--on-top);box-shadow:inset 0 0 0 2px var(--on-top)}.btn.o:hover{background:var(--top2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:600 16px/1.2 var(--b);min-height:44px;padding:0 16px;border-radius:var(--r);border:2px solid var(--act);background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),transform .1s var(--ease)}.seg button:hover{background:var(--bg)}.seg button:active{transform:translateY(1px)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--why);color:var(--on-why);padding:24px max(24px,calc(50% - 590px));gap:0 clamp(32px,6vw,84px)}
+.why dt{font:var(--dw) 21px/1.25 var(--d)}.why dd{font-size:17px;line-height:1.42;margin-top:4px}
+.by{padding:20px 0 0}.by p{font-size:16px;color:var(--mut);margin:0}
+section{padding:clamp(72px,9vw,128px) 0 0}
+.note{font-size:16px;color:var(--mut);margin:20px 0 0}
+h2+p{margin-top:20px}
+.figs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);align-items:end;margin:40px 0 0}
+.figs p{margin:0;max-width:32ch;line-height:1.42}.figs b{display:block;font:var(--dw) 72px/1 var(--d);font-variant-numeric:tabular-nums;margin:0 0 8px}.figs p:first-child b{font-size:clamp(116px,14vw,190px);line-height:.92;color:var(--hot)}
+table{border-collapse:collapse;width:100%;margin-top:36px}th{text-align:left;font-size:16px;color:var(--mut);font-weight:600;padding:0 24px 12px 0}td{padding:16px 24px 16px 0;vertical-align:top;border-top:1px solid var(--line);font-size:17px;line-height:1.42}td:first-child{font-weight:600;width:25%}td:last-child{width:30%}
+td a,.note a{text-underline-offset:3px;text-decoration-thickness:1px}
+.band{background:var(--band);margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) 0}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,300px);gap:40px clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.prog img{width:100%;filter:drop-shadow(0 20px 28px var(--sh))}.prog a.im{display:block}.prog p{font-size:18px}.prog .btn{margin-top:8px}
+.prog figcaption{font-size:16px;line-height:1.4;color:var(--mut);margin-top:20px}
+.pb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(32px,6vw,84px);margin-top:40px}.pb article{align-self:start;background:var(--pick);color:var(--on-pick);padding:clamp(24px,3.2vw,40px);border-radius:var(--rp)}.pb article h3{font-size:clamp(27px,3vw,40px);line-height:1.1;margin-bottom:20px}.pb dt{font-weight:700;font-size:16px}.pb dd{font-size:18px;line-height:1.48;margin-bottom:12px}.pb aside>div{padding:0 0 20px}.pb aside>div+div{border-top:1px solid var(--line);padding-top:24px}.pb aside h3{margin-bottom:12px}.pb aside dt{color:var(--mut)}.pb aside dd{font-size:17px;margin-bottom:8px}
+.lead{margin:44px 0 0}.fx td:first-child{width:34%}.fx td:last-child{width:26%}.fx .pick td{font-weight:600;border-top:3px solid var(--hot)}.fx .pick td:first-child{font:var(--dw) 22px/1.25 var(--d);color:var(--hot)}
+.tm{margin-top:64px}.tm .sc{background:var(--paper);color:var(--ink);border-radius:var(--rp);padding:clamp(20px,3vw,36px)}.tm table{margin:0}.tm td{font-variant-numeric:tabular-nums}.tm figcaption{font-size:16px;color:var(--mut);margin-top:16px}
+.dk{margin-top:40px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px)}.so>div{max-width:840px}.so ul{margin-top:8px}
+.what{margin-top:clamp(48px,6vw,72px)}.what .cap,.fine{font-size:16px;color:var(--mut);margin:16px 0 0}
+.pl{margin-top:40px}.pl .m{color:var(--hot)}.pl h3{margin:0 0 16px}.pl ul{font-size:17px}.pl .dn{font-size:17px;font-weight:600;margin:16px 0 0}
+.pl.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(32px,6vw,84px)}
+.pl.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.pl.rows h3,.pl.rows .dn{margin:0}
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);margin-top:36px}.ms b{display:block;font-size:17px;color:var(--hot)}.ms .big{font:var(--dw) clamp(25px,2.8vw,37px)/1.22 var(--d);max-width:none;margin:0}.ms .big b{font:700 17px/1.4 var(--b);margin-bottom:4px}.ms .sm p{margin:0 0 20px}.ms span{display:block}.ms span::first-letter{text-transform:uppercase}
+.qa{margin-top:40px}.qa div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.qa dt{font:var(--dw) clamp(22px,2.1vw,27px)/1.2 var(--d)}.qa dd{font-size:18px}
+.me{background:var(--me);color:var(--on-me);--ring:var(--on-me);margin-top:clamp(72px,9vw,128px);padding:clamp(60px,8vw,112px) 0}
+.me .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,84px)}.me p{font-size:20px}.me h2+div p:first-child{margin-top:0}.me .btns{margin-top:28px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}.nx a{text-decoration:none;border-top:1px solid var(--rule-me);padding-top:16px}.nx b{font:var(--dw) 21px/1.25 var(--d);display:block}.nx span{font-size:16px;display:block;margin-top:4px}.nx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{font-size:16px;color:var(--mut);padding:28px 0 48px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1040px){.prog{grid-template-columns:minmax(0,300px) minmax(0,300px);justify-content:center}.prog .tx{grid-column:1/-1}}
+@media (max-width:820px){.w{width:calc(100% - 36px)}body{font-size:17px}.fold{min-height:0}
+.hero,.figs,.dk,.pb,.ms,.me .w,.nx,.pl.cols,.pl.rows>div,.qa div{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding-bottom:32px}
+.why{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline:18px}
+table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td{border:0;padding:4px 0}td[data-l]:before{content:attr(data-l) ": ";color:var(--mut)}}
+@media (max-width:640px){nav{padding:12px 0;gap:0 12px;font-size:14.5px;display:grid;grid-template-columns:1fr auto auto}nav span{grid-column:1/-1;grid-row:2}.hero{padding-top:8px;gap:20px}.lede{font-size:17px;line-height:1.42;margin:12px 0 8px}.own{font-size:15px;margin-bottom:16px}.btn{padding:0 20px;font-size:16px;min-height:44px}.prog{grid-template-columns:minmax(0,1fr)}.prog a.im,.prog figure{max-width:300px;margin-inline:auto}}
+@media (max-width:359px){nav{grid-template-columns:auto 1fr;gap:4px 16px}nav a:first-child,nav span{grid-column:1/-1;grid-row:auto}}
+body{font-size:17px}h1{font-size:clamp(46px,6.2vw,82px);line-height:.98;letter-spacing:-.045em}h2{letter-spacing:-.035em}h3,.why dt,.qa dt,.nx b,.ms .big{letter-spacing:-.02em}
+.top .btn:not(.o){background:var(--ink);color:var(--paper)}.top .btn:not(.o):hover{background:var(--paper);color:var(--ink)}
+/* a boarding pass: the stub always says whose step it is */
+.trip{width:100%;max-width:500px;justify-self:end}
+.trip>p{font:700 23px/1.2 var(--d);margin:0 0 12px;letter-spacing:-.015em}.trip .seg{margin-bottom:16px}.trip .seg button{background:var(--top);color:var(--on-top);border-color:var(--on-top);--ring:var(--on-top)}.trip .seg button:hover{background:var(--top2)}.trip .seg button[aria-pressed=true]{background:var(--on-top);color:var(--act2)}
+.bp{color:var(--ink);filter:drop-shadow(0 24px 28px var(--sh))}
+.sy{background:var(--ink);color:var(--paper);border-radius:16px 16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px;font-size:15px}.sy b{display:block;font-size:17px}
+.hd{background:var(--tag);padding:20px 24px 24px;overflow:clip;transition:background-color .25s var(--ease);-webkit-mask:radial-gradient(circle 12px at 0 100%,transparent 98%,var(--ink)) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 100%,transparent 98%,var(--ink)) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 100%,transparent 98%,var(--ink)) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 100%,transparent 98%,var(--ink)) 100% 0/51% 100% no-repeat}
+.trip[data-v=no] .hd,.trip[data-v=no] .st{background:var(--gap)}
+.hd strong{display:block;font:700 36px/1.06 var(--d);letter-spacing:-.035em;white-space:nowrap}
+.fly{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:15px;font-weight:600;margin-top:20px}.fly .l{position:relative;height:24px}.fly .l:before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--ink)}.fly .pl2{position:absolute;inset:0;transition:transform .45s var(--ease)}.fly svg{display:block;width:26px;height:26px;margin:-1px 0 0 -13px;transform:rotate(0)}
+.st{background:var(--tag);border-top:2px dashed var(--ink);padding:16px 24px 20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:15px;transition:background-color .25s var(--ease)}.st b{display:block;font:700 21px/1.2 var(--d);letter-spacing:-.01em}
+.nt{background:var(--paper);border-radius:0 0 16px 16px;padding:16px 24px 20px;font-size:16.5px;line-height:1.42}.nt p{margin:0;min-height:2.84em}
+@media (max-width:820px){.trip{justify-self:stretch;max-width:none}}
+@media (max-width:640px){h1{font-size:45px}.trip>p{font-size:20px;margin-bottom:8px}.trip .seg{gap:6px;margin-bottom:12px}.trip .seg button{padding:0 12px;font-size:14.5px}.sy{padding:10px 16px;font-size:14px}.sy b{font-size:15.5px}.hd{padding:12px 16px 16px}.hd strong{font-size:clamp(22px,7vw,28px)}.fly{font-size:14px;margin-top:12px}.st{padding:10px 16px 12px;font-size:14px}.st b{font-size:18px}.nt{padding:12px 16px 14px;font-size:15.5px}}
+
 </style>
 </head>
-<body class="air sc">
-<div class="wrap">
-<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<body>
+<div class="top"><div class="w fold">
+<nav aria-label="Site"><a href="../../">Sreelakshmi Prakash</a><span>My first 6 months at Scapia</span><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<header class="hero"><div><h1>The card has arrived. The app should know</h1><p class="lede">At least 14 of 334 recent low-star reviews say the bank had approved or issued the card, but the app didn’t show it. A daily check compares the two, and the app corrects itself.</p><p class="own">My own concept, not affiliated with Scapia.</p><div class="btns"><a class="btn" href="prototype.html">Try the prototype</a><a class="btn o" href="../../">My portfolio</a></div></div><div class="trip" id="trip" data-v="yes"><p>The app asks the bank. What happens?</p><div class="seg" role="group" aria-label="What happens?"><button type="button" data-k="yes" aria-pressed="true">It confirms</button><button type="button" data-k="no" aria-pressed="false">No answer</button><button type="button" data-k="have" aria-pressed="false">I have my card</button></div>
+<div class="bp" aria-live="polite"><div class="sy"><div>The bank’s record<b>Card issued</b></div><div>The app said<b><s>Still reviewing</s></b></div></div><div class="hd"><strong id="t">Approved. On its way</strong><div class="fly"><span>Applied</span><div class="l"><div class="pl2" id="f" style="transform:translateX(64%)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.7-1.5H15L10.5 3H8.7l2 7.5H6.2L4.5 8.3H3l1 3.7-1 3.7h1.5l1.7-2.2h4.5l-2 7.5h1.8L15 13.5h4.3c.9 0 1.7-.6 1.7-1.5z"/></svg></div></div><span>Ready to use</span></div></div><div class="st"><div>Whose step<b id="w">Courier</b></div><div><span id="l">Arrives by</span><b id="u">Fri 15 Jan</b></div></div><div class="nt"><p id="p">North Bank approved you on 11 Jan, but we didn’t show it. You haven’t missed anything.</p></div></div></div></header>
+</div>
+<dl class="why"><div><dt>What it asks of people</dt><dd>Nothing from the customer. One bank shares a daily status, and the team looks at the gaps.</dd></div><div><dt>If they ignore it</dt><dd>The app gets corrected anyway.</dd></div><div><dt>Why it’s worth it</dt><dd>An approved card earns nothing until it’s switched on, and one partner bank closes it after 30 days.</dd></div></dl>
+</div>
+<div class="w by"><p>By Sreelakshmi Prakash. Based on public reviews, help pages and one bank’s card terms, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p></div>
 <main>
-<header class="hero">
-  <span class="tab"><span>My first 6 months at Scapia</span><span>Concept</span></span>
-  <div class="head">
-    <div class="hgrid">
-      <div>
-        <h1>The card has arrived. The app should know</h1>
-        <p class="lede">At least 14 of 334 recent low-star reviews say the bank had approved or issued the card, but the app didn’t show it. A daily check compares the two, and the app corrects itself.</p>
-        <p class="move"><b>My own concept, not affiliated with Scapia.</b></p>
-        <div class="links">
-          <a class="main" href="prototype.html">Try the prototype</a>
-          <a href="../../">My portfolio</a>
-        </div>
-      </div>
-      <div class="collage">
-        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 178, 168 200 M151 189 L170 202 L148 206"/></svg></div>
-        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype card screen: approved and on its way, with a note that the app was behind and is now fixed" width="664" height="1414"></a>
-        <figure class="slip"><div class="slip-card">
-          <div class="says bk"><span>The bank says</span><b>Card issued</b></div>
-          <div class="says ap"><span>The app says</span><b>Still reviewing</b></div>
-          <p class="slip-foot">Same card, same day. The customer is left to work out who’s right.</p>
-        </div></figure>
-      </div>
-    </div>
-    <dl class="why3">
-      <div><dt>What it asks of people</dt><dd>Nothing from the customer. One bank shares a daily status, and the team looks at the gaps.</dd></div>
-      <div><dt>If they ignore it</dt><dd>The app gets corrected anyway.</dd></div>
-      <div><dt>Why it’s worth it</dt><dd>An approved card earns nothing until it’s switched on, and one partner bank closes it after 30 days.</dd></div>
-    </dl>
-    <p class="by">By Sreelakshmi Prakash. Based on public reviews, help pages and one bank’s card terms, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
-  </div>
-</header>
-
-<div class="kpis stats">
-  <div class="kpi"><b>14+</b><span>of 334 recent low-star Play Store reviews say the bank had approved or issued the card, but the app didn’t show it</span></div>
-  <div class="kpi"><b>9</b><span>of those describe a waiting or KYC screen that didn’t move</span></div>
-  <div class="kpi"><b>30 days</b><span>is how long one partner bank gives customers to switch the card on before it’s closed</span></div>
-</div>
-<p class="note">Reviews with one to three stars and some detail, 1 Oct to 27 Dec 2026. They show a pattern, not how often it happens.</p>
-
-<section>
-  <h2>What I looked at</h2>
-  <p>Everything here is public. I don’t hold the card, and I haven’t seen your data, your internal tools or these screens myself. I checked all of it on 28 Dec 2026.</p>
-  <div class="tablewrap wide"><table><thead><tr><th>Source</th><th>What I checked</th></tr></thead><tbody>
-  <tr><td>Play Store reviews</td><td>334 reviews with one to three stars (1 Oct to 27 Dec), sorted by problem in a single pass. Each count is “at least”.</td></tr>
-  <tr><td>Scapia’s blog and complaints page</td><td>What customers are told about tracking an application, and who handles what</td></tr>
-  <tr><td>Axis Bank’s terms for the Scapia card</td><td>How a card is switched on, and what happens after 30 days</td></tr>
-  <tr><td>A public reply from Scapia Support, 26 Aug 2026</td><td>A customer had the card while the app showed KYC under review. This was before the third bank joined.</td></tr>
-  <tr><td>RBI’s card rules, updated 1 Oct 2026</td><td>What a card partner may do, and what stays with the bank</td></tr>
-  </tbody></table></div>
-</section>
-
-<section>
-  <h2>What already works</h2>
-  <p>Most people are happy: 634 of the newest 923 reviews (5 Nov to 27 Dec) gave five stars, and the app is rated 4.75.</p>
-  <ul><li>Customers can apply for cards from three banks in one app.</li><li>Once a card is approved, delivery can be followed in the app.</li><li>All 14 of these reviews have a reply from Scapia.</li></ul>
-</section>
-
-<section>
-  <h2>Where people get stuck</h2>
-  <p>I’d look at three problems from those 334 reviews. People who write low-star reviews aren’t typical customers, so treat these counts as a pattern, not a rate.</p>
-  <div class="probs">
-  <div class="top"><b>The bank has said yes, but the app hasn’t caught up</b><dl><dt>Evidence</dt><dd>At least 14 reviews. In 9, a waiting or KYC screen didn’t move. In 2, the app showed a rejection. In 2, it showed another bank’s step.</dd><dt>Who it hurts</dt><dd>New customers who are ready to use the card</dd><dt>Likely cost</dt><dd>Repeat support contacts, and cards that aren’t switched on in time</dd></dl></div>
-  <div><b>The application or video KYC gets stuck</b><dl><dt>Evidence</dt><dd>At least 44 reviews describe errors, long waits or an agent who didn’t join.</dd><dt>Who it hurts</dt><dd>People who want the card and can’t finish applying</dd><dt>Likely cost</dt><dd>Good customers who give up</dd></dl></div>
-  <div><b>A bill is paid, but the app still shows it as due</b><dl><dt>Evidence</dt><dd>At least 10 reviews describe a payment that failed or didn’t show after money left the account.</dd><dt>Who it hurts</dt><dd>Customers who paid on time and worry about charges</dd><dt>Likely cost</dt><dd>Support contacts, and less trust in the balance shown</dd></dl></div>
-  </div>
-</section>
-
-<section>
-  <h2>What I’d fix first, and why</h2>
-  <div class="tablewrap wide"><table><thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead><tbody>
-  <tr class="pick"><td>Catch cards where the bank and the app disagree, and correct the app</td><td data-l="Impact">High for the people it affects</td><td data-l="Effort">Medium: needs one bank to share status and answer questions</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
-  <tr><td>Let people leave video KYC and come back to a booked time</td><td data-l="Impact">Could be higher: more reviews mention it</td><td data-l="Effort">High: depends on the banks’ agents and systems</td><td data-l="How sure I am">Low: I can’t see where people drop off</td></tr>
-  <tr><td>Say “payment received, being updated” while a bill payment settles</td><td data-l="Impact">Medium</td><td data-l="Effort">Low to medium</td><td data-l="How sure I am">Low</td></tr>
-  </tbody></table></div>
-  <p class="note">More reviews mention KYC than a wrong status. I’d still start with the status, because these customers are already approved, and it can be tested with one bank without changing how KYC works. I’d measure the KYC drop-off in the same two months.</p>
-</section>
-
-<section>
-  <h2>The prototype</h2>
-  <div class="pshot">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: we’re checking your card, a named person has asked the bank, and a button says I already have my card" width="664" height="1414"></a>
-    <div>
-      <p>Drag a marker through one application and compare what the bank’s record says with what the app says. Every status shows whose step it is and when the app will write again.</p>
-      <p>If that date passes, the app asks the bank. If the bank doesn’t answer, a named person takes over. A customer who already has the card can say so and name the bank, and the app checks.</p>
-      <p>Only the bank’s answer changes the status, and the card is switched on with the bank. The app never asks for a card number, code or PIN.</p>
-      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
-    </div>
-  </div>
-  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The team’s daily check: applications where one bank and the app disagree, sorted by days left to switch the card on" width="2240" height="1954"></a><figcaption>The second tab: the team’s daily check with one bank. Every name and number in it is made up.</figcaption></figure>
-  <p class="fine" style="margin-top:16px">A concept I built to show the idea, not Scapia’s real product or data. It hasn’t been tested with customers.</p>
-</section>
-
-<section>
-  <h2>My first 6 months</h2>
-  <div class="plan">
-  <div><span class="when">Months 1–2</span><b>Find out how big it is</b><ul><li>Sit with the card and support teams, and follow cards from approval to first use</li><li>With one bank, compare issued cards with what the app shows, and fix the gaps by hand</li><li>Count the gaps by cause and age, and measure where video KYC loses people</li></ul><p class="done">Done when: we know the size and the main causes, and have decided to go on or stop</p></div>
-  <div><span class="when">Months 3–4</span><b>Test it with one bank</b><ul><li>Run the check every day, and ask the bank when a promised date passes</li><li>Show half of new applicants the clearer status, chosen at random</li><li>Add “I already have my card” for customers the check misses</li></ul><p class="done">Done when: the test has a clear result, good or bad</p></div>
-  <div><span class="when">Months 5–6</span><b>Widen what worked</b><ul><li>Add a second bank if the main metric improved</li><li>Try the same check on bills that are paid but still show as due</li><li>Start on the biggest KYC drop-off found in months 1–2</li></ul><p class="done">Done when: the team reviews wrong statuses by bank every week and acts on them</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>How I’d know it worked</h2>
-  <div class="measure">
-    <div><span class="lbl">Main metric</span><p>Of the cards a bank has issued, the share the app shows correctly within 24 hours. Measured for each bank, and the clock never restarts.</p></div>
-    <div><span class="lbl">Must not get worse</span><p>Cards shown as approved when the bank hasn’t confirmed them. This should stay at zero.</p></div>
-    <div><span class="lbl">Does it matter?</span><p>Whether more cards are switched on within 30 days, and whether support contacts per 100 new cards fall.</p></div>
-  </div>
-  <div class="later"><span class="lbl">What I don’t know yet</span>
-  <ul><li>How many cards are affected, and for how long</li><li>How each bank sends updates today, and what is already being fixed</li><li>How many gaps come from a second phone number or email, not a lost update</li></ul>
-  </div>
-</section>
-
-<section>
-  <h2>Four fair questions</h2>
-  <dl class="asks">
-    <dt>Isn’t this the bank’s job?</dt>
-    <dd>The decision and the card are. But the customer is looking at your app when the two disagree. The app can notice, ask and explain, while the bank keeps control of the card.</dd>
-    <dt>What about personal data?</dt>
-    <dd>The daily check needs an application number and a status, never card details, and the app says what it shares before it asks a bank. India’s main data protection duties start on 13 May 2027, and they include keeping data accurate when it’s passed between companies. Legal and compliance would need to confirm the details, so I’d involve them from the first week.</dd>
-    <dt>What if you’re already fixing the sync?</dt>
-    <dd>Good, then I’d start with your numbers. Updates can still fail, so customers need a clear next step for the days when one does.</dd>
-    <dt>What would make you stop?</dt>
-    <dd>If few cards disagree for more than a day, if most gaps are mixed-up accounts, or if the bank can’t send clean updates or answer in the agreed time.</dd>
-  </dl>
-</section>
-
-<section>
-  <h2>Why me</h2>
-  <p>I work on the lender’s side of this problem. At Mercedes-Benz India I specified what happens when an automatic PAN, Aadhaar or company check fails in a new loan system: a person takes over, so the application doesn’t get stuck. It has been tested in user acceptance testing and isn’t live yet.</p>
-  <p>I also proposed how the system captures ID documents, which the team adopted, and while working with Risk and Compliance on KYC, consent and audit-trail requirements, recommended deferring AI-based anti-money-laundering checks on regulatory grounds, which was accepted. For a pre-approved loan link, I tracked the funnel from 810 visits to 207 eligible customers. I haven’t worked on credit cards or travel before, which is why my plan starts with your card and support teams.</p>
-  <div class="next">
-    <a href="../../case/kyc-recovery-study.html"><span class="mono">Closest project</span><b>The KYC recovery gap: helping blocked customers get unstuck</b></a>
-    <a href="../../case/ai-kyc-eval.html"><span class="mono">Also relevant</span><b>When should a lender trust AI to read KYC documents?</b></a>
-  </div>
-</section>
-
+<section><div class="w"><h2>Where people get stuck</h2><div class="figs"><p><b>14+</b> of 334 recent low-star Play Store reviews say the bank had approved or issued the card, but the app didn’t show it</p><p><b>9</b> of those describe a waiting or KYC screen that didn’t move</p><p><b>30 days</b> is how long one partner bank gives customers to switch the card on before it’s closed</p></div><p class="note">Reviews with one to three stars and some detail, 1 Oct to 27 Dec 2026. They show a pattern, not how often it happens.</p><p class="lead">I’d look at three problems from those 334 reviews. People who write low-star reviews aren’t typical customers, so treat these counts as a pattern, not a rate.</p><div class="pb"><article><h3>The bank has said yes, but the app hasn’t caught up</h3><dl><div><dt>Evidence</dt><dd>At least 14 reviews. In 9, a waiting or KYC screen didn’t move. In 2, the app showed a rejection. In 2, it showed another bank’s step.</dd></div><div><dt>Who it hurts</dt><dd>New customers who are ready to use the card</dd></div><div><dt>Likely cost</dt><dd>Repeat support contacts, and cards that aren’t switched on in time</dd></div></dl></article><aside><div><h3>The application or video KYC gets stuck</h3><dl><div><dt>Evidence</dt><dd>At least 44 reviews describe errors, long waits or an agent who didn’t join.</dd></div><div><dt>Who it hurts</dt><dd>People who want the card and can’t finish applying</dd></div><div><dt>Likely cost</dt><dd>Good customers who give up</dd></div></dl></div><div><h3>A bill is paid, but the app still shows it as due</h3><dl><div><dt>Evidence</dt><dd>At least 10 reviews describe a payment that failed or didn’t show after money left the account.</dd></div><div><dt>Who it hurts</dt><dd>Customers who paid on time and worry about charges</dd></div><div><dt>Likely cost</dt><dd>Support contacts, and less trust in the balance shown</dd></div></dl></div></aside></div></div></section><section class="fx"><div class="w"><h2>What I’d fix first, and why</h2><table><thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead><tbody>
+<tr class="pick"><td>Catch cards where the bank and the app disagree, and correct the app</td><td data-l="Impact">High for the people it affects</td><td data-l="Effort">Medium: needs one bank to share status and answer questions</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
+<tr><td>Let people leave video KYC and come back to a booked time</td><td data-l="Impact">Could be higher: more reviews mention it</td><td data-l="Effort">High: depends on the banks’ agents and systems</td><td data-l="How sure I am">Low: I can’t see where people drop off</td></tr>
+<tr><td>Say “payment received, being updated” while a bill payment settles</td><td data-l="Impact">Medium</td><td data-l="Effort">Low to medium</td><td data-l="How sure I am">Low</td></tr>
+</tbody></table><p class="note">More reviews mention KYC than a wrong status. I’d still start with the status, because these customers are already approved, and it can be tested with one bank without changing how KYC works. I’d measure the KYC drop-off in the same two months.</p></div></section><div class="band"><div class="w"><h2>The prototype</h2><div class="prog"><div class="tx"><p>Drag a marker through one application and compare what the bank’s record says with what the app says. Every status shows whose step it is and when the app will write again.</p><p>If that date passes, the app asks the bank. If the bank doesn’t answer, a named person takes over. A customer who already has the card can say so and name the bank, and the app checks.</p><p>Only the bank’s answer changes the status, and the card is switched on with the bank. The app never asks for a card number, code or PIN.</p><a class="btn" href="prototype.html">Click through it</a><p class="fine">A concept I built to show the idea, not Scapia’s real product or data. It hasn’t been tested with customers.</p></div><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="order.png" width="664" height="1414" alt="Prototype card screen: approved and on its way, with a note that the app was behind and is now fixed"></a><figcaption>The app found the gap itself, before the card arrived.</figcaption></figure><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" width="664" height="1414" alt="Phone screen: we’re checking your card, a named person has asked the bank, and a button says I already have my card"></a><figcaption>No answer from the bank, so a person takes over.</figcaption></figure></div><figure class="tm"><div class="sc"><table><thead><tr><th>Application</th><th>Bank says</th><th>App says</th><th>Days left</th></tr></thead><tbody><tr><td>A4471</td><td data-l="Bank says">Issued 24 days ago</td><td data-l="App says">KYC pending</td><td data-l="Days left">6</td></tr><tr><td>A2086</td><td data-l="Bank says">Issued 17 days ago</td><td data-l="App says">Not eligible</td><td data-l="Days left">13</td></tr><tr><td>A9312</td><td data-l="Bank says">Issued 9 days ago</td><td data-l="App says">Reviewing</td><td data-l="Days left">21</td></tr><tr><td>A5520</td><td data-l="Bank says">Issued 4 days ago</td><td data-l="App says">KYC with Harbour Bank</td><td data-l="Days left">26</td></tr></tbody></table></div><figcaption>The second tab: the team’s daily check with one bank. Every name and number in it is made up.</figcaption></figure></div></div><section><div class="w"><h2>My first 6 months</h2><div class="pl rows"><div><h3><span class="m">Months 1–2</span><br>Find out how big it is</h3><ul><li>Sit with the card and support teams, and follow cards from approval to first use</li><li>With one bank, compare issued cards with what the app shows, and fix the gaps by hand</li><li>Count the gaps by cause and age, and measure where video KYC loses people</li></ul><p class="dn">Done when: we know the size and the main causes, and have decided to go on or stop</p></div><div><h3><span class="m">Months 3–4</span><br>Test it with one bank</h3><ul><li>Run the check every day, and ask the bank when a promised date passes</li><li>Show half of new applicants the clearer status, chosen at random</li><li>Add “I already have my card” for customers the check misses</li></ul><p class="dn">Done when: the test has a clear result, good or bad</p></div><div><h3><span class="m">Months 5–6</span><br>Widen what worked</h3><ul><li>Add a second bank if the main metric improved</li><li>Try the same check on bills that are paid but still show as due</li><li>Start on the biggest KYC drop-off found in months 1–2</li></ul><p class="dn">Done when: the team reviews wrong statuses by bank every week and acts on them</p></div></div></div></section><section><div class="w"><h2>How I’d know it worked</h2><div class="ms"><p class="big"><b>Main metric</b><span>Of the cards a bank has issued, the share the app shows correctly within 24 hours. Measured for each bank, and the clock never restarts.</span></p><div class="sm"><p><b>Must not get worse</b><span>Cards shown as approved when the bank hasn’t confirmed them. This should stay at zero.</span></p><p><b>Does it matter?</b><span>Whether more cards are switched on within 30 days, and whether support contacts per 100 new cards fall.</span></p></div></div><div class="dk"><h3>What I don’t know yet</h3><ul><li>How many cards are affected, and for how long</li><li>How each bank sends updates today, and what is already being fixed</li><li>How many gaps come from a second phone number or email, not a lost update</li></ul></div></div></section><section><div class="w"><h2>Four fair questions</h2><dl class="qa"><div><dt>Isn’t this the bank’s job?</dt><dd>The decision and the card are. But the customer is looking at your app when the two disagree. The app can notice, ask and explain, while the bank keeps control of the card.</dd></div><div><dt>What about personal data?</dt><dd>The daily check needs an application number and a status, never card details, and the app says what it shares before it asks a bank. India’s main data protection duties start on 13 May 2027, and they include keeping data accurate when it’s passed between companies. Legal and compliance would need to confirm the details, so I’d involve them from the first week.</dd></div><div><dt>What if you’re already fixing the sync?</dt><dd>Good, then I’d start with your numbers. Updates can still fail, so customers need a clear next step for the days when one does.</dd></div><div><dt>What would make you stop?</dt><dd>If few cards disagree for more than a day, if most gaps are mixed-up accounts, or if the bank can’t send clean updates or answer in the agreed time.</dd></div></dl></div></section><section><div class="w so"><div><h2>What already works</h2><p>Most people are happy: 634 of the newest 923 reviews (5 Nov to 27 Dec) gave five stars, and the app is rated 4.75.</p><ul><li>Customers can apply for cards from three banks in one app.</li><li>Once a card is approved, delivery can be followed in the app.</li><li>All 14 of these reviews have a reply from Scapia.</li></ul></div></div></section><section><div class="w"><h2>What I looked at</h2><p>Everything here is public. I don’t hold the card, and I haven’t seen your data, your internal tools or these screens myself. I checked all of it on 28 Dec 2026.</p><table><thead><tr><th>Source</th><th>What I checked</th></tr></thead><tbody>
+<tr><td>Play Store reviews</td><td data-l="What I checked">334 reviews with one to three stars (1 Oct to 27 Dec), sorted by problem in a single pass. Each count is “at least”.</td></tr>
+<tr><td>Scapia’s blog and complaints page</td><td data-l="What I checked">What customers are told about tracking an application, and who handles what</td></tr>
+<tr><td>Axis Bank’s terms for the Scapia card</td><td data-l="What I checked">How a card is switched on, and what happens after 30 days</td></tr>
+<tr><td>A public reply from Scapia Support, 26 Aug 2026</td><td data-l="What I checked">A customer had the card while the app showed KYC under review. This was before the third bank joined.</td></tr>
+<tr><td>RBI’s card rules, updated 1 Oct 2026</td><td data-l="What I checked">What a card partner may do, and what stays with the bank</td></tr>
+</tbody></table></div></section>
+<section class="me"><div class="w"><h2>Why me</h2><div><p>I work on the lender’s side of this problem. At Mercedes-Benz India I specified what happens when an automatic PAN, Aadhaar or company check fails in a new loan system: a person takes over, so the application doesn’t get stuck. It has been tested in user acceptance testing and isn’t live yet.</p><p>I also proposed how the system captures ID documents, which the team adopted, and while working with Risk and Compliance on KYC, consent and audit-trail requirements, recommended deferring AI-based anti-money-laundering checks on regulatory grounds, which was accepted. For a pre-approved loan link, I tracked the funnel from 810 visits to 207 eligible customers. I haven’t worked on credit cards or travel before, which is why my plan starts with your card and support teams.</p><div class="btns"><a class="btn" href="../../#contact">Get in touch</a></div><div class="nx"><a href="../../case/kyc-recovery-study.html"><b>The KYC recovery gap: helping blocked customers get unstuck</b><span>Closest project</span></a><a href="../../case/ai-kyc-eval.html"><b>When should a lender trust AI to read KYC documents?</b><span>Also relevant</span></a></div></div></div></section>
 </main>
-<footer>Concept by Sreelakshmi Prakash, not affiliated with Scapia or any bank. Based on public information as of 28 Dec 2026.</footer>
-</div>
+<footer class="w">Concept by Sreelakshmi Prakash, not affiliated with Scapia or any bank. Based on public information as of 28 Dec 2026.</footer>
+<script>
+(function(){var s=document.getElementById('trip'),g=function(i){return document.getElementById(i)},T={yes:['Approved. On its way','Courier','Arrives by','Fri 15 Jan','North Bank approved you on 11 Jan, but we didn’t show it. You haven’t missed anything.',64],no:['Taking longer than we said','North Bank','Next update by','Thu 14 Jan','Meera is on this. We’ve asked North Bank. You don’t need to apply again.',50],have:['With Meera now','Meera, card team','Answer by','6 pm today','Set your PIN or turn on payments in the North Bank app. That switches the card on.',72]};
+s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=T[b.dataset.k];s.dataset.v=b.dataset.k;s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});['t','w','l','u','p'].forEach(function(i,k){g(i).textContent=t[k]});g('f').style.transform='translateX('+t[5]+'%)'})})();
+</script>
 </body>
 </html>

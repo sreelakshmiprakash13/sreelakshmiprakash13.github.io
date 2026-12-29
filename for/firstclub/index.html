@@ -4,309 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>FirstClub: my first 6 months · Sreelakshmi Prakash</title>
+<title>My first 6 months at FirstClub · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at FirstClub, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../../case/case.css">
+
 <style>
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
-.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
-.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
-.plan ul{margin:12px 0 0;font-size:16px}
-.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
-.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.probs div.top{border-top:3px solid var(--c)}
-.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
-.probs dl{margin:0;font-size:15px}
-.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
-.probs dd{margin:2px 0 0}
-.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.measure div{padding:20px 24px 24px 0;min-width:0}
-.measure div+div{border-left:1px solid var(--line);padding-left:24px}
-.measure .lbl{margin-bottom:8px}
-.measure p{margin:0;font-size:17px;line-height:1.45}
-.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
-.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
-.proto img{border:0!important;border-radius:33px!important}
-.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
-.fine{font-size:14px;color:var(--muted);max-width:44em}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
-.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
-.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
-.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
-.move b{color:var(--ink);font-weight:600}
-.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
-.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
-.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
-.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
-.collage .slip strong{font-size:clamp(19px,2vw,24px)}
-.slip{margin:0;padding:0}
-.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
-.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
-.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
-.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
-@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
-@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){
-  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
-  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
-  .note-fix span{animation:fade .5s ease 1s both}
-}
-.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
-.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
-.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
-.stats .kpi b{color:var(--c)}
-.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
-.pshot a{display:block;border-radius:28px}
-.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
-.pshot p:last-child{margin-bottom:0}
-.air .teamshot{margin-top:40px}
-.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
-@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
-@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
-  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
-.tbar{height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 0 18px;font-weight:600;font-size:15px;border-right:5px solid #15241A;white-space:nowrap}
-.tbar b{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
-.tbar.old{width:62%;color:#506055;border-right-color:#8D9B8F;background:repeating-linear-gradient(135deg,#E9EEE8 0 5px,#D6DED5 5px 10px)}
-.tbar.old b{text-decoration:line-through;text-decoration-thickness:2px}
-.tbar.new{margin:8px 0 0 22%;width:70%;background:#F4C33B;color:#15241A}
-@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
-@media (max-width:420px){.collage .slip-card{padding:14px 0 12px}.tbar{height:38px;font-size:14px;padding:0 8px 0 12px}.tbar b{font-size:19px}.slip-foot{font-size:13px;padding:0 12px}}
-/* BRAND START */
-body.fc{--bg:#F3EBDC;--paper:#FBF7EE;--ink:#1C2A1F;--muted:#5A6555;--line:#DCD0BA;--shadow:rgba(38,71,45,.18);--p:#265B31;--c:#265B31;--cs:#E2EBD5;--on-proj:#FBF7EE;--on-accent:#FBF7EE;--coral:#D85F6A;--display:"Fraunces",Georgia,serif;--body:"Figtree",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.fc{--bg:#0F1812;--paper:#16231A;--ink:#F1EADB;--muted:#B2B7A5;--line:#2A3A2E;--shadow:rgba(0,0,0,.55);--p:#2F6E3C;--c:#9ED3A9;--cs:#1F3326;--on-proj:#F1EADB;--on-accent:#0F1812;--coral:#F08C94}}
-:root[data-theme="dark"] body.fc{--bg:#0F1812;--paper:#16231A;--ink:#F1EADB;--muted:#B2B7A5;--line:#2A3A2E;--shadow:rgba(0,0,0,.55);--p:#2F6E3C;--c:#9ED3A9;--cs:#1F3326;--on-proj:#F1EADB;--on-accent:#0F1812;--coral:#F08C94}
-/* FirstClub: the members' grocer. Forest green and cream, a soft serif, a coral diamond */
-body.fc :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b,.tbar b,.try h3){font-weight:600;letter-spacing:-.022em}
-body.fc .head h1{line-height:1.02}
-body.fc .bn{color:var(--c)}
-body.fc .tab:before{content:"";width:8px;height:8px;background:var(--coral);transform:rotate(45deg);align-self:center;margin-right:2px}
-body.fc .head{border-top-width:7px;border-radius:4px 28px 28px 28px}
-body.fc section>h2:first-child:before,body.fc section>h2:first-of-type:before{content:"";display:block;width:11px;height:11px;background:var(--coral);transform:rotate(45deg);margin:0 0 20px 2px}
-body.fc .plan div,body.fc .probs div,body.fc.air .kpis,body.fc.air .later,body.fc.air .card,body.fc.air .next a,body.fc.air .tablewrap,body.fc .measure{border-top-color:var(--c)}
-body.fc .collage .slip-card{background:#FBF7EE;border-color:#1C2A1F}
-body.fc .tbar.new{background:#E9B949}
-/* BRAND END */
-/* first screen: the idea, then the three questions a busy reader asks */
-.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
-.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
-.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
-.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
-.lede+.move{margin-bottom:0}
-@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
+@font-face{font-family:Schib;src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Fig;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--bg:#F4F7EE;--paper:#FDFEFA;--ink:#15241A;--mut:#4C5B50;--line:#CFDAC6;--sh:rgba(10,35,18,.34);--band:#E2ECD6;--hot:#265B31;--act:#265B31;--act2:#1B4524;--on-act:#FDFEFA;--top:#1F5A2D;--top2:#184723;--on-top:#FDFEFA;--ring:#265B31;--ring-top:#E9B949;--why:#E9B949;--on-why:#15241A;--me:#15241A;--on-me:#FDFEFA;--rule-me:#5C7363;--pick:#1F5A2D;--on-pick:#FDFEFA;--sun:#E9B949;--sun2:#C8932A;--r:999px;--rp:20px;--dw:800;--d:Schib,system-ui,sans-serif;--b:Fig,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:var(--act) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--b);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--act);color:var(--on-act)}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:var(--dw);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(36px,4.8vw,62px);line-height:1.06}h3{font-size:clamp(23px,2.2vw,29px);line-height:1.18}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}ul{padding-left:20px;margin:0}li{margin:0 0 8px}dl,dd,figure{margin:0}
+.top{background:var(--top);color:var(--on-top);--ring:var(--ring-top)}
+.fold{display:flex;flex-direction:column;min-height:clamp(600px,calc(100svh - 56px),880px)}
+nav{display:flex;align-items:baseline;gap:8px 28px;padding:20px 0;font-size:16px;font-weight:600}nav a,nav span{white-space:nowrap;text-decoration:none}nav span{font-weight:400;margin-right:auto}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding:0 0 32px}
+.lede{font-size:clamp(18px,1.55vw,20px);line-height:1.5;margin:20px 0 8px;max-width:52ch}
+.own{font-size:16px;font-weight:600;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;text-decoration:none;font:700 17px/1.2 var(--b);padding:0 24px;border-radius:var(--r);background:var(--act);color:var(--on-act);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--act2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:none;color:var(--on-top);box-shadow:inset 0 0 0 2px var(--on-top)}.btn.o:hover{background:var(--top2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:600 16px/1.2 var(--b);min-height:44px;padding:0 16px;border-radius:var(--r);border:2px solid var(--act);background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),transform .1s var(--ease)}.seg button:hover{background:var(--bg)}.seg button:active{transform:translateY(1px)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--why);color:var(--on-why);padding:24px max(24px,calc(50% - 590px));gap:0 clamp(32px,6vw,84px)}
+.why dt{font:var(--dw) 21px/1.25 var(--d)}.why dd{font-size:17px;line-height:1.42;margin-top:4px}
+.by{padding:20px 0 0}.by p{font-size:16px;color:var(--mut);margin:0}
+section{padding:clamp(72px,9vw,128px) 0 0}
+.note{font-size:16px;color:var(--mut);margin:20px 0 0}
+h2+p{margin-top:20px}
+.figs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);align-items:end;margin:40px 0 0}
+.figs p{margin:0;max-width:32ch;line-height:1.42}.figs b{display:block;font:var(--dw) 72px/1 var(--d);font-variant-numeric:tabular-nums;margin:0 0 8px}.figs p:first-child b{font-size:clamp(116px,14vw,190px);line-height:.92;color:var(--hot)}
+table{border-collapse:collapse;width:100%;margin-top:36px}th{text-align:left;font-size:16px;color:var(--mut);font-weight:600;padding:0 24px 12px 0}td{padding:16px 24px 16px 0;vertical-align:top;border-top:1px solid var(--line);font-size:17px;line-height:1.42}td:first-child{font-weight:600;width:25%}td:last-child{width:30%}
+td a,.note a{text-underline-offset:3px;text-decoration-thickness:1px}
+.band{background:var(--band);margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) 0}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,300px);gap:40px clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.prog img{width:100%;filter:drop-shadow(0 20px 28px var(--sh))}.prog a.im{display:block}.prog p{font-size:18px}.prog .btn{margin-top:8px}
+.prog figcaption{font-size:16px;line-height:1.4;color:var(--mut);margin-top:20px}
+.pb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(32px,6vw,84px);margin-top:40px}.pb article{align-self:start;background:var(--pick);color:var(--on-pick);padding:clamp(24px,3.2vw,40px);border-radius:var(--rp)}.pb article h3{font-size:clamp(27px,3vw,40px);line-height:1.1;margin-bottom:20px}.pb dt{font-weight:700;font-size:16px}.pb dd{font-size:18px;line-height:1.48;margin-bottom:12px}.pb aside>div{padding:0 0 20px}.pb aside>div+div{border-top:1px solid var(--line);padding-top:24px}.pb aside h3{margin-bottom:12px}.pb aside dt{color:var(--mut)}.pb aside dd{font-size:17px;margin-bottom:8px}
+.lead{margin:44px 0 0}.fx td:first-child{width:34%}.fx td:last-child{width:26%}.fx .pick td{font-weight:600;border-top:3px solid var(--hot)}.fx .pick td:first-child{font:var(--dw) 22px/1.25 var(--d);color:var(--hot)}
+.tm{margin-top:64px}.tm .sc{background:var(--paper);color:var(--ink);border-radius:var(--rp);padding:clamp(20px,3vw,36px)}.tm table{margin:0}.tm td{font-variant-numeric:tabular-nums}.tm figcaption{font-size:16px;color:var(--mut);margin-top:16px}
+.dk{margin-top:40px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px)}.so>div{max-width:840px}.so ul{margin-top:8px}
+.what{margin-top:clamp(48px,6vw,72px)}.what .cap,.fine{font-size:16px;color:var(--mut);margin:16px 0 0}
+.pl{margin-top:40px}.pl .m{color:var(--hot)}.pl h3{margin:0 0 16px}.pl ul{font-size:17px}.pl .dn{font-size:17px;font-weight:600;margin:16px 0 0}
+.pl.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(32px,6vw,84px)}
+.pl.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.pl.rows h3,.pl.rows .dn{margin:0}
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);margin-top:36px}.ms b{display:block;font-size:17px;color:var(--hot)}.ms .big{font:var(--dw) clamp(25px,2.8vw,37px)/1.22 var(--d);max-width:none;margin:0}.ms .big b{font:700 17px/1.4 var(--b);margin-bottom:4px}.ms .sm p{margin:0 0 20px}.ms span{display:block}.ms span::first-letter{text-transform:uppercase}
+.qa{margin-top:40px}.qa div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.qa dt{font:var(--dw) clamp(22px,2.1vw,27px)/1.2 var(--d)}.qa dd{font-size:18px}
+.me{background:var(--me);color:var(--on-me);--ring:var(--on-me);margin-top:clamp(72px,9vw,128px);padding:clamp(60px,8vw,112px) 0}
+.me .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,84px)}.me p{font-size:20px}.me h2+div p:first-child{margin-top:0}.me .btns{margin-top:28px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}.nx a{text-decoration:none;border-top:1px solid var(--rule-me);padding-top:16px}.nx b{font:var(--dw) 21px/1.25 var(--d);display:block}.nx span{font-size:16px;display:block;margin-top:4px}.nx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{font-size:16px;color:var(--mut);padding:28px 0 48px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1040px){.prog{grid-template-columns:minmax(0,300px) minmax(0,300px);justify-content:center}.prog .tx{grid-column:1/-1}}
+@media (max-width:820px){.w{width:calc(100% - 36px)}body{font-size:17px}.fold{min-height:0}
+.hero,.figs,.dk,.pb,.ms,.me .w,.nx,.pl.cols,.pl.rows>div,.qa div{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding-bottom:32px}
+.why{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline:18px}
+table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td{border:0;padding:4px 0}td[data-l]:before{content:attr(data-l) ": ";color:var(--mut)}}
+@media (max-width:640px){nav{padding:12px 0;gap:0 12px;font-size:14.5px;display:grid;grid-template-columns:1fr auto auto}nav span{grid-column:1/-1;grid-row:2}.hero{padding-top:8px;gap:20px}.lede{font-size:17px;line-height:1.42;margin:12px 0 8px}.own{font-size:15px;margin-bottom:16px}.btn{padding:0 20px;font-size:16px;min-height:44px}.prog{grid-template-columns:minmax(0,1fr)}.prog a.im,.prog figure{max-width:300px;margin-inline:auto}}
+@media (max-width:359px){nav{grid-template-columns:auto 1fr;gap:4px 16px}nav a:first-child,nav span{grid-column:1/-1;grid-row:auto}}
+body{font-size:18px}h1{font-size:clamp(44px,5.3vw,70px);line-height:1.02;letter-spacing:-.04em}h2{letter-spacing:-.035em}h3,.why dt,.qa dt,.nx b,.ms .big{letter-spacing:-.02em}
+.top .btn:not(.o){background:var(--sun);color:var(--ink)}.top .btn:not(.o):hover{background:var(--paper)}
+/* the order's clock: the old time stays, crossed out, beside the one that holds */
+.ord{width:100%;max-width:500px;justify-self:end}
+.ord>p{font:800 22px/1.2 var(--d);margin:0 0 12px;letter-spacing:-.015em}.ord .seg{margin-bottom:16px;--ring:var(--ring-top)}.ord .seg button{background:var(--top);color:var(--on-top);border-color:var(--on-top)}.ord .seg button:hover{background:var(--top2)}.ord .seg button[aria-pressed=true]{background:var(--on-top);color:var(--hot)}
+.clk{background:var(--sun);color:var(--ink);border-radius:20px 20px 0 0;padding:20px 24px 24px;overflow:clip}.clk .a{font-size:17px;margin:0}.clk .t{font:900 clamp(84px,8.6vw,116px)/.92 var(--d);letter-spacing:-.045em;margin:4px 0 8px}.clk .t small{font:800 30px/1 var(--d);letter-spacing:-.02em;margin-left:6px}.clk .f{font-size:18px;margin:0}
+.ln{position:relative;height:52px;margin-top:20px}.ln i{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--sun2)}.ln span{position:absolute;left:0;top:0;transition:transform .45s var(--ease);width:100%;pointer-events:none}.ln b{display:block;width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--sun)}.ln em{font:600 15px/1.2 var(--b);position:absolute;top:28px;left:0;white-space:nowrap}.ln .o1 b{background:var(--sun);border-color:var(--ink)}.ln .en em{transform:translateX(calc(-100% + 22px))}.ln .o1 em{transform:translateX(calc(-50% + 11px))}
+.msg{background:var(--paper);color:var(--ink);border-radius:0 0 20px 20px;padding:20px 24px}.msg strong{display:block;font:800 22px/1.2 var(--d);letter-spacing:-.02em;margin-bottom:4px}.msg p{margin:0;font-size:17px;line-height:1.42;min-height:2.84em}
+.me .btn{background:var(--sun);color:var(--ink)}.me .btn:hover{background:var(--paper)}
+@media (max-width:820px){.ord{justify-self:stretch;max-width:none}}
+@media (max-width:640px){h1{font-size:39px}.ord>p{font-size:19px;margin-bottom:8px}.ord .seg{gap:6px;margin-bottom:12px}.ord .seg button{padding:0 12px;font-size:15px}.clk{padding:12px 16px}.clk .t{font-size:72px;margin:0 0 4px}.clk .t small{font-size:23px}.clk .a,.clk .f{font-size:16px}.ln{margin-top:12px;height:46px}.msg{padding:12px 16px 14px}.msg strong{font-size:20px}.msg p{font-size:16px}}
+
 </style>
 </head>
-<body class="air fc">
-<div class="wrap">
-<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<body>
+<div class="top"><div class="w fold">
+<nav aria-label="Site"><a href="../../">Sreelakshmi Prakash</a><span>My first 6 months at FirstClub</span><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<header class="hero"><div><h1>Running late? Say it once, early, and keep to it</h1><p class="lede">At least 29 of 298 recent low-star reviews are about a late order, and some describe a time that kept moving. Here, one message goes out before the first time passes, with the reason and a time that should hold.</p><p class="own">My own concept, not affiliated with FirstClub.</p><div class="btns"><a class="btn" href="prototype.html">Try the prototype</a><a class="btn o" href="../../">My portfolio</a></div></div><div class="ord" id="ord"><p>What goes wrong?</p><div class="seg" role="group" aria-label="What goes wrong?"><button type="button" data-k="rider" aria-pressed="true">No rider</button><button type="button" data-k="stop" aria-pressed="false">Added stop</button><button type="button" data-k="slow" aria-pressed="false">Slow ride</button></div>
+<div aria-live="polite"><div class="clk"><p class="a">Arriving by</p><p class="t"><span id="t">7:58</span><small>pm</small></p><p class="f">First shown: <s>7:42 pm</s></p>
+<div class="ln"><i></i><span id="s1" style="transform:translateX(0)"><b></b><em id="e1">Told at 7:27</em></span><span class="o1" id="s2"><b></b><em>7:42</em></span><span class="en" id="s3"><b></b><em id="e3">7:58</em></span></div></div>
+<div class="msg"><strong>It’ll be later than we said</strong><p id="p">We’re still finding a rider. Your order is packed and waiting at the store.</p></div></div></div></header>
+</div>
+<dl class="why"><div><dt>What it asks of people</dt><dd>Nothing from the customer. A person at the store steps in only if the new time won’t hold.</dd></div><div><dt>If they ignore it</dt><dd>It still works. The order page shows the new time too.</dd></div><div><dt>Why it’s worth it</dt><dd>People who can plan around a delay have less reason to call support, or to leave.</dd></div></dl>
+</div>
+<div class="w by"><p>By Sreelakshmi Prakash. Based on public reviews, terms, job posts and interviews, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p></div>
 <main>
-
-<header class="hero">
-  <span class="tab"><span>My first 6 months at FirstClub</span><span>Concept</span></span>
-  <div class="head">
-    <div class="hgrid">
-      <div>
-        <h1>Running late? Say it once, early, and keep to it</h1>
-        <p class="lede">At least 29 of 298 recent low-star reviews are about a late order, and some describe a time that kept moving. Here, one message goes out before the first time passes, with the reason and a time that should hold.</p>
-        <p class="move"><b>My own concept, not affiliated with FirstClub.</b></p>
-        <div class="links">
-          <a class="main" href="prototype.html">Try the prototype</a>
-          <a href="../../">My portfolio</a>
-        </div>
-      </div>
-      <div class="collage">
-        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 178, 168 200 M151 189 L170 202 L148 206"/></svg></div>
-        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype order screen: arriving by 7:58 pm, first shown 7:42 pm crossed out, with the reason for the change" width="652" height="1382"></a>
-        <figure class="slip">
-          <div class="slip-card">
-            <div class="tbar old"><span>First time</span><b>7:42</b></div>
-            <div class="tbar new"><span>New time</span><b>7:58</b></div>
-            <p class="slip-foot">Sent at 7:27, with the reason. That’s 15 minutes before the first time passes.</p>
-          </div>
-        </figure>
-      </div>
-    </div>
-    <dl class="why3">
-      <div><dt>What it asks of people</dt><dd>Nothing from the customer. A person at the store steps in only if the new time won’t hold.</dd></div>
-      <div><dt>If they ignore it</dt><dd>It still works. The order page shows the new time too.</dd></div>
-      <div><dt>Why it’s worth it</dt><dd>People who can plan around a delay have less reason to call support, or to leave.</dd></div>
-    </dl>
-    <p class="by">By Sreelakshmi Prakash. Based on public reviews, terms, job posts and interviews, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
-  </div>
-</header>
-
-<div class="kpis stats">
-  <div class="kpi"><b>29+</b><span>of 298 recent low-star Play Store reviews are about a late order</span></div>
-  <div class="kpi"><b>16</b><span>of those describe a time that kept moving or stayed wrong, or no useful answer while waiting</span></div>
-  <div class="kpi"><b>30 min</b><span>is what the app listing promises, with live tracking</span></div>
-</div>
-<p class="note">Reviews with one to three stars, 1 Oct to 26 Dec 2026. They show a pattern, not how often it happens.</p>
-
-<section>
-  <h2>What I looked at</h2>
-  <p>Everything here is public. FirstClub doesn’t deliver where I live yet, so I haven’t placed an order, and I haven’t seen your data or internal tools. I checked all of it on 28 Dec 2026.</p>
-  <div class="tablewrap wide"><table>
-    <thead><tr><th>Source</th><th>What I checked</th></tr></thead>
-    <tbody>
-      <tr><td>Play Store reviews</td><td>298 reviews with one to three stars (1 Oct to 26 Dec), sorted by problem in a single pass. Each count is “at least”.</td></tr>
-      <tr><td>Play Store listing</td><td>What the app promises about delivery time, tracking and support</td></tr>
-      <tr><td>FirstClub’s terms</td><td>What customers are told about delivery times, cancelling and refunds</td></tr>
-      <tr><td>Supply Chain product job post</td><td>What the team owns, including the Promise Engine: availability and delivery time</td></tr>
-      <tr><td>Co-founder interview, BestMediaInfo, 16 Apr 2026</td><td>Why speed isn’t central to how FirstClub wants to be seen</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section>
-  <h2>What already works</h2>
-  <p>Most people are happy: 324 of the newest 500 reviews (6 Nov to 27 Dec) gave five stars.</p>
-  <ul>
-    <li>Quality comes through. About 4 in 10 of the 670 four- and five-star reviews since October mention “fresh” or “quality”.</li>
-    <li>You don’t race on speed. That leaves room to give a time that’s honest, not just short.</li>
-    <li>Every one of the 29 late-order reviews has a reply from FirstClub.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Where people get stuck</h2>
-  <p>Three problems stood out in those 298 reviews. People who write low-star reviews aren’t typical customers, so treat these counts as a pattern, not a rate.</p>
-  <div class="probs">
-    <div class="top">
-      <b>The delivery time slips without a clear update</b>
-      <dl><dt>Evidence</dt><dd>At least 29 reviews are about a late order. In 6, the time shown kept moving or stayed wrong. In 13, the customer couldn’t get a useful answer while waiting. Three describe both.</dd>
-      <dt>Who it hurts</dt><dd>Anyone planning a meal, a school run or a trip to work around the delivery</dd>
-      <dt>Likely cost</dt><dd>Repeat support chats, and customers who don’t trust the next time they see</dd></dl>
-    </div>
-    <div>
-      <b>An item arrives spoiled or below par</b>
-      <dl><dt>Evidence</dt><dd>At least 34 reviews describe stale, spoiled or poor items.</dd>
-      <dt>Who it hurts</dt><dd>Customers who pay more because they expect better</dd>
-      <dt>Likely cost</dt><dd>Refunds, waste, and doubt about the main promise</dd></dl>
-    </div>
-    <div>
-      <b>Getting a problem fixed takes too long</b>
-      <dl><dt>Evidence</dt><dd>At least 18 reviews. Some say the time to report had closed, or that they could report only one item at a time.</dd>
-      <dt>Who it hurts</dt><dd>Customers with a fair complaint, and the support team</dd>
-      <dt>Likely cost</dt><dd>Repeat contacts, and a small mistake turning into a lost customer</dd></dl>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>What I’d fix first, and why</h2>
-  <div class="tablewrap wide"><table>
-    <thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead>
-    <tbody>
-      <tr class="pick"><td>Tell late customers once, early, with a time that holds</td><td data-l="Impact">High for people whose order is late</td><td data-l="Effort">Medium: needs an estimate that can spot trouble early</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
-      <tr><td>Report every wrong item in one go, with one answer</td><td data-l="Impact">Medium</td><td data-l="Effort">Low to medium</td><td data-l="How sure I am">Low: only a few reviews mention it</td></tr>
-      <tr><td>Show Club House teams item complaints by batch, the same day</td><td data-l="Impact">Could be high</td><td data-l="Effort">Medium: depends on stock systems I can’t see</td><td data-l="How sure I am">Low</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">More reviews mention poor items than late ones. I’d still start with the time, because it can be tested in one area without changing suppliers, stock or staffing, and it fits what your Promise Engine is for.</p>
-</section>
-
-<section>
-  <h2>The prototype</h2>
-  <div class="pshot">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: the new time won’t hold, so a named person at the store has checked with the rider and given a last time" width="652" height="1382"></a>
-    <div>
-      <p>Drag a marker through one evening. When there’s no rider, a stop is added or the ride is slow, the app sends one new time with the reason, before the first one passes.</p>
-      <p>If that time won’t hold either, the app stops guessing. A named person checks with the rider and gives the last time.</p>
-      <p>It doesn’t make deliveries faster. It makes the wait something people can plan around. Cancelling for a refund is a later test, because your terms don’t allow it once an order is accepted and fresh food can go to waste.</p>
-      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
-    </div>
-  </div>
-  <figure class="teamshot"><a href="prototype.html#team"><img src="team.png" alt="The team’s check: how early each kind of delay could be spotted, and how much room to add to the new time" width="2240" height="1768"></a><figcaption>The second tab: run it silently first, then choose how much room to add. Every number in it is made up.</figcaption></figure>
-  <p class="fine" style="margin-top:16px">A concept I built to show the idea, not FirstClub’s real product or data. It hasn’t been tested with customers.</p>
-</section>
-
-<section>
-  <h2>My first 6 months</h2>
-  <div class="plan">
-    <div>
-      <span class="when">Months 1–2</span>
-      <b>Find out how big it is</b>
-      <ul>
-        <li>Work shifts with Club House teams, riders and support, and follow late orders from start to finish</li>
-        <li>Count orders that miss the first time shown, and check if those customers come back less often</li>
-        <li>Work out new times silently and see how many would have held</li>
-      </ul>
-      <p class="done">Done when: we know the size, know how early trouble can be spotted, and have decided to go on or stop</p>
-    </div>
-    <div>
-      <span class="when">Months 3–4</span>
-      <b>Test it in one area</b>
-      <ul>
-        <li>Send one new time for late orders around one Club House</li>
-        <li>Split late orders at random and compare all of them</li>
-        <li>Give Club House teams a simple way to take over when a time won’t hold</li>
-      </ul>
-      <p class="done">Done when: the test has a clear result, good or bad</p>
-    </div>
-    <div>
-      <span class="when">Months 5–6</span>
-      <b>Widen what worked</b>
-      <ul>
-        <li>Add Club Houses if the main metric and repeat orders improved</li>
-        <li>Test cancelling while the order is still at the Club House, and count the waste</li>
-        <li>Start on reporting several wrong items in one go</li>
-      </ul>
-      <p class="done">Done when: the team reviews kept and missed times by Club House every week and acts on them</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>How I’d know it worked</h2>
-  <div class="measure">
-    <div><span class="lbl">Main metric</span><p>Of orders that miss the first time shown, the share where the customer got a new time before it passed and the order arrived by it. Cancelled orders count as misses.</p></div>
-    <div><span class="lbl">Must not get worse</span><p>How many minutes later the new time is. A very late time is easy to keep.</p></div>
-    <div><span class="lbl">Does it matter?</span><p>Whether late customers contact support less and order again within 14 days, compared with late customers who saw today’s screen.</p></div>
-  </div>
-  <div class="later"><span class="lbl">What I don’t know yet</span>
-    <ul>
-      <li>How many orders are late, and how much of that comes from riders, stops or packing</li>
-      <li>What the app shows today when an order runs late</li>
-      <li>What the Promise Engine already does, and what is being built</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Four fair questions</h2>
-  <dl class="asks">
-    <dt>Why not just deliver faster?</dt>
-    <dd>More riders cost money, and speed isn’t what you want to be known for. Your co-founder has said customers will wait 20 to 30 minutes for better quality. This is about keeping that wait predictable.</dd>
-    <dt>What if you already have this?</dt>
-    <dd>Then I’d start with your numbers: how often the new time is sent before the old one passes, and how often it holds. The reviews suggest at least one of those still slips.</dd>
-    <dt>What about personal data?</dt>
-    <dd>The new time uses only what an order already needs: the store, the stops and the rider’s live location. I wouldn’t collect anything new about the customer or score individual riders. India’s main data protection duties start on 13 May 2027, so before a live test I’d agree with legal how long location records are kept and what riders are told.</dd>
-    <dt>What would make you stop?</dt>
-    <dd>If late customers come back as often as everyone else, if most delays can’t be spotted early, or if people who get a new time behave no differently.</dd>
-  </dl>
-</section>
-
-<section>
-  <h2>Why me</h2>
-  <p>Part of my job is deciding what happens when a step in a customer journey fails. At Mercedes-Benz India I specified the manual check that takes over when an ID check fails in a new loan system. It has been tested in user acceptance testing and isn’t live yet.</p>
-  <p>I also like working where the work happens. I sat with dealer sales teams, cut the manual fields that slowed them most, and had 7 fields filled in automatically for 36 dealerships. That’s been tested too, but isn’t live yet. I’ve trained 62 sales and business users on the new workflow. I haven’t worked in grocery or delivery before, which is why my plan starts in your Club Houses.</p>
-  <div class="next">
-    <a href="../../case/dishwasher-fit-check.html"><span class="mono">Closest project</span><b>Dishwasher fit check: what 67 unhappy reviews were really about</b></a>
-    <a href="../../case/kyc-recovery-study.html"><span class="mono">Also relevant</span><b>The KYC recovery gap: helping blocked customers get unstuck</b></a>
-  </div>
-</section>
-
+<section><div class="w"><h2>Where people get stuck</h2><div class="figs"><p><b>29+</b> of 298 recent low-star Play Store reviews are about a late order</p><p><b>16</b> of those describe a time that kept moving or stayed wrong, or no useful answer while waiting</p><p><b>30 min</b> is what the app listing promises, with live tracking</p></div><p class="note">Reviews with one to three stars, 1 Oct to 26 Dec 2026. They show a pattern, not how often it happens.</p><p class="lead">Three problems stood out in those 298 reviews. People who write low-star reviews aren’t typical customers, so treat these counts as a pattern, not a rate.</p><div class="pb"><article><h3>The delivery time slips without a clear update</h3><dl><div><dt>Evidence</dt><dd>At least 29 reviews are about a late order. In 6, the time shown kept moving or stayed wrong. In 13, the customer couldn’t get a useful answer while waiting. Three describe both.</dd></div><div><dt>Who it hurts</dt><dd>Anyone planning a meal, a school run or a trip to work around the delivery</dd></div><div><dt>Likely cost</dt><dd>Repeat support chats, and customers who don’t trust the next time they see</dd></div></dl></article><aside><div><h3>An item arrives spoiled or below par</h3><dl><div><dt>Evidence</dt><dd>At least 34 reviews describe stale, spoiled or poor items.</dd></div><div><dt>Who it hurts</dt><dd>Customers who pay more because they expect better</dd></div><div><dt>Likely cost</dt><dd>Refunds, waste, and doubt about the main promise</dd></div></dl></div><div><h3>Getting a problem fixed takes too long</h3><dl><div><dt>Evidence</dt><dd>At least 18 reviews. Some say the time to report had closed, or that they could report only one item at a time.</dd></div><div><dt>Who it hurts</dt><dd>Customers with a fair complaint, and the support team</dd></div><div><dt>Likely cost</dt><dd>Repeat contacts, and a small mistake turning into a lost customer</dd></div></dl></div></aside></div></div></section><section class="fx"><div class="w"><h2>What I’d fix first, and why</h2><table>
+<thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead>
+<tbody>
+<tr class="pick"><td>Tell late customers once, early, with a time that holds</td><td data-l="Impact">High for people whose order is late</td><td data-l="Effort">Medium: needs an estimate that can spot trouble early</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
+<tr><td>Report every wrong item in one go, with one answer</td><td data-l="Impact">Medium</td><td data-l="Effort">Low to medium</td><td data-l="How sure I am">Low: only a few reviews mention it</td></tr>
+<tr><td>Show Club House teams item complaints by batch, the same day</td><td data-l="Impact">Could be high</td><td data-l="Effort">Medium: depends on stock systems I can’t see</td><td data-l="How sure I am">Low</td></tr>
+</tbody>
+</table><p class="note">More reviews mention poor items than late ones. I’d still start with the time, because it can be tested in one area without changing suppliers, stock or staffing, and it fits what your Promise Engine is for.</p></div></section><div class="band"><div class="w"><h2>The prototype</h2><div class="prog"><div class="tx"><p>Drag a marker through one evening. When there’s no rider, a stop is added or the ride is slow, the app sends one new time with the reason, before the first one passes.</p><p>If that time won’t hold either, the app stops guessing. A named person checks with the rider and gives the last time.</p><p>It doesn’t make deliveries faster. It makes the wait something people can plan around. Cancelling for a refund is a later test, because your terms don’t allow it once an order is accepted and fresh food can go to waste.</p><a class="btn" href="prototype.html">Click through it</a><p class="fine">A concept I built to show the idea, not FirstClub’s real product or data. It hasn’t been tested with customers.</p></div><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="order.png" width="652" height="1382" alt="Prototype order screen: arriving by 7:58 pm, first shown 7:42 pm crossed out, with the reason for the change"></a><figcaption>One message, 15 minutes before the first time passes.</figcaption></figure><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" width="652" height="1382" alt="Phone screen: the new time won’t hold, so a named person at the store has checked with the rider and given a last time"></a><figcaption>If the new time won’t hold, a person gives the last one.</figcaption></figure></div><figure class="tm"><div class="sc"><table><thead><tr><th>Why it was late</th><th>Late orders</th><th>Spotted before the first time passed</th><th>Minutes of warning, middle order</th></tr></thead><tbody><tr><td>No rider in time</td><td data-l="Late orders">120</td><td data-l="Spotted before the first time passed">108</td><td data-l="Minutes of warning, middle order">14</td></tr><tr><td>A stop was added</td><td data-l="Late orders">90</td><td data-l="Spotted before the first time passed">81</td><td data-l="Minutes of warning, middle order">11</td></tr><tr><td>Slow on the way</td><td data-l="Late orders">60</td><td data-l="Spotted before the first time passed">33</td><td data-l="Minutes of warning, middle order">4</td></tr><tr><td>Packing took longer</td><td data-l="Late orders">30</td><td data-l="Spotted before the first time passed">24</td><td data-l="Minutes of warning, middle order">9</td></tr></tbody></table></div><figcaption>The second tab: run it silently first, then choose how much room to add. Every number in it is made up.</figcaption></figure></div></div><section><div class="w"><h2>My first 6 months</h2><div class="pl cols"><div><h3><span class="m">Months 1–2</span><br>Find out how big it is</h3><ul>
+<li>Work shifts with Club House teams, riders and support, and follow late orders from start to finish</li>
+<li>Count orders that miss the first time shown, and check if those customers come back less often</li>
+<li>Work out new times silently and see how many would have held</li>
+</ul><p class="dn">Done when: we know the size, know how early trouble can be spotted, and have decided to go on or stop</p></div><div><h3><span class="m">Months 3–4</span><br>Test it in one area</h3><ul>
+<li>Send one new time for late orders around one Club House</li>
+<li>Split late orders at random and compare all of them</li>
+<li>Give Club House teams a simple way to take over when a time won’t hold</li>
+</ul><p class="dn">Done when: the test has a clear result, good or bad</p></div><div><h3><span class="m">Months 5–6</span><br>Widen what worked</h3><ul>
+<li>Add Club Houses if the main metric and repeat orders improved</li>
+<li>Test cancelling while the order is still at the Club House, and count the waste</li>
+<li>Start on reporting several wrong items in one go</li>
+</ul><p class="dn">Done when: the team reviews kept and missed times by Club House every week and acts on them</p></div></div></div></section><section><div class="w"><h2>How I’d know it worked</h2><div class="ms"><p class="big"><b>Main metric</b><span>Of orders that miss the first time shown, the share where the customer got a new time before it passed and the order arrived by it. Cancelled orders count as misses.</span></p><div class="sm"><p><b>Must not get worse</b><span>How many minutes later the new time is. A very late time is easy to keep.</span></p><p><b>Does it matter?</b><span>Whether late customers contact support less and order again within 14 days, compared with late customers who saw today’s screen.</span></p></div></div><div class="dk"><h3>What I don’t know yet</h3><ul>
+<li>How many orders are late, and how much of that comes from riders, stops or packing</li>
+<li>What the app shows today when an order runs late</li>
+<li>What the Promise Engine already does, and what is being built</li>
+</ul></div></div></section><section><div class="w"><h2>Four fair questions</h2><dl class="qa"><div><dt>Why not just deliver faster?</dt><dd>More riders cost money, and speed isn’t what you want to be known for. Your co-founder has said customers will wait 20 to 30 minutes for better quality. This is about keeping that wait predictable.</dd></div><div><dt>What if you already have this?</dt><dd>Then I’d start with your numbers: how often the new time is sent before the old one passes, and how often it holds. The reviews suggest at least one of those still slips.</dd></div><div><dt>What about personal data?</dt><dd>The new time uses only what an order already needs: the store, the stops and the rider’s live location. I wouldn’t collect anything new about the customer or score individual riders. India’s main data protection duties start on 13 May 2027, so before a live test I’d agree with legal how long location records are kept and what riders are told.</dd></div><div><dt>What would make you stop?</dt><dd>If late customers come back as often as everyone else, if most delays can’t be spotted early, or if people who get a new time behave no differently.</dd></div></dl></div></section><section><div class="w so"><div><h2>What already works</h2><p>Most people are happy: 324 of the newest 500 reviews (6 Nov to 27 Dec) gave five stars.</p><ul>
+<li>Quality comes through. About 4 in 10 of the 670 four- and five-star reviews since October mention “fresh” or “quality”.</li>
+<li>You don’t race on speed. That leaves room to give a time that’s honest, not just short.</li>
+<li>Every one of the 29 late-order reviews has a reply from FirstClub.</li>
+</ul></div></div></section><section><div class="w"><h2>What I looked at</h2><p>Everything here is public. FirstClub doesn’t deliver where I live yet, so I haven’t placed an order, and I haven’t seen your data or internal tools. I checked all of it on 28 Dec 2026.</p><table>
+<thead><tr><th>Source</th><th>What I checked</th></tr></thead>
+<tbody>
+<tr><td>Play Store reviews</td><td data-l="What I checked">298 reviews with one to three stars (1 Oct to 26 Dec), sorted by problem in a single pass. Each count is “at least”.</td></tr>
+<tr><td>Play Store listing</td><td data-l="What I checked">What the app promises about delivery time, tracking and support</td></tr>
+<tr><td>FirstClub’s terms</td><td data-l="What I checked">What customers are told about delivery times, cancelling and refunds</td></tr>
+<tr><td>Supply Chain product job post</td><td data-l="What I checked">What the team owns, including the Promise Engine: availability and delivery time</td></tr>
+<tr><td>Co-founder interview, BestMediaInfo, 16 Apr 2026</td><td data-l="What I checked">Why speed isn’t central to how FirstClub wants to be seen</td></tr>
+</tbody>
+</table></div></section>
+<section class="me"><div class="w"><h2>Why me</h2><div><p>Part of my job is deciding what happens when a step in a customer journey fails. At Mercedes-Benz India I specified the manual check that takes over when an ID check fails in a new loan system. It has been tested in user acceptance testing and isn’t live yet.</p><p>I also like working where the work happens. I sat with dealer sales teams, cut the manual fields that slowed them most, and had 7 fields filled in automatically for 36 dealerships. That’s been tested too, but isn’t live yet. I’ve trained 62 sales and business users on the new workflow. I haven’t worked in grocery or delivery before, which is why my plan starts in your Club Houses.</p><div class="btns"><a class="btn" href="../../#contact">Get in touch</a></div><div class="nx"><a href="../../case/dishwasher-fit-check.html"><b>Dishwasher fit check: what 67 unhappy reviews were really about</b><span>Closest project</span></a><a href="../../case/kyc-recovery-study.html"><b>The KYC recovery gap: helping blocked customers get unstuck</b><span>Also relevant</span></a></div></div></div></section>
 </main>
-<footer>Concept by Sreelakshmi Prakash, not affiliated with FirstClub. Based on public information as of 28 Dec 2026.</footer>
-</div>
+<footer class="w">Concept by Sreelakshmi Prakash, not affiliated with FirstClub. Based on public information as of 28 Dec 2026.</footer>
+<script>
+(function(){var s=document.getElementById('ord'),g=function(i){return document.getElementById(i)},T={rider:[15,'7:27',46,'7:58','We’re still finding a rider. Your order is packed and waiting at the store.'],stop:[18,'7:30',42,'7:54','Your rider is dropping off another order first.'],slow:[23,'7:35',43,'7:55','Your rider is on the way, but moving slower than planned.']};
+function put(k){var t=T[k],a=t[0]-3,b=t[2]-a,x=function(m){return 'translateX(calc('+((m-a)/b*100)+'% - '+((m-a)/b*22)+'px))'};a=12;b=34;g('s1').style.transform=x(t[0]);g('s2').style.transform=x(30);g('s3').style.transform=x(t[2]);g('t').textContent=t[3];g('e1').textContent='Told at '+t[1];g('s1').className=k==='slow'?'en':'';g('e3').textContent=t[3];g('p').textContent=t[4]}
+put('rider');s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});put(b.dataset.k)})})();
+</script>
 </body>
 </html>
