@@ -84,16 +84,17 @@
 .slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
 @media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
 /* BRAND START */
-body.az{--bg:#E6EAEC;--paper:#FFFFFF;--ink:#1B1D21;--muted:#50565E;--line:#BCC4C9;--shadow:rgba(27,29,33,.2);--p:#17617C;--c:#17617C;--cs:#EEF3F5;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:SS,Impact,sans-serif;--body:PS,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.az{--bg:#15181B;--paper:#22272B;--ink:#F0F3F5;--muted:#B9C1C8;--line:#434B52;--shadow:rgba(0,0,0,.6);--p:#17617C;--c:#7CC4DB;--cs:#2D3439;--on-proj:#FFFFFF;--on-accent:#15181B}}
-:root[data-theme="dark"] body.az{--bg:#15181B;--paper:#22272B;--ink:#F0F3F5;--muted:#B9C1C8;--line:#434B52;--shadow:rgba(0,0,0,.6);--p:#17617C;--c:#7CC4DB;--cs:#2D3439;--on-proj:#FFFFFF;--on-accent:#15181B}
-/* the opening is a cardboard box with its return label */
+body.az{--bg:#EAEDED;--paper:#FFFFFF;--ink:#0F1111;--muted:#565959;--line:#D5D9D9;--shadow:rgba(15,17,17,.18);--p:#232F3E;--c:#C45500;--cs:#FFF4E5;--on-proj:#FFFFFF;--on-accent:#0F1111;--display:SS,Impact,sans-serif;--body:PS,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.az{--bg:#131921;--paper:#232F3E;--ink:#FFFFFF;--muted:#CCCCCC;--line:#3A4553;--shadow:rgba(0,0,0,.6);--p:#37475A;--c:#FF9900;--cs:#2C3846;--on-proj:#FFFFFF;--on-accent:#0F1111;color-scheme:dark}}
+:root[data-theme="dark"] body.az{--bg:#131921;--paper:#232F3E;--ink:#FFFFFF;--muted:#CCCCCC;--line:#3A4553;--shadow:rgba(0,0,0,.6);--p:#37475A;--c:#FF9900;--cs:#2C3846;--on-proj:#FFFFFF;--on-accent:#0F1111;color-scheme:dark}
+/* Amazon squid ink and orange; the opening is a cardboard box with its return label, sealed with dark tape */
 body.az{font-size:17.5px}
 body.az :is(h1,h2,.lbl){font-weight:400;letter-spacing:0}
-body.az .tab{background:#17617C;color:#fff;border-radius:0}
+body.az .tab{background:#232F3E;color:#fff;border-radius:0;box-shadow:inset 0 -4px 0 #FF9900}
+body.az .links a.main{background:#FF9900;border-color:#FF9900;color:#0F1111}body.az .links a.main:hover{background:#FFA41C;border-color:#FFA41C}
+body.az .bn{color:var(--ink);text-decoration:underline;text-decoration-color:#FF9900;text-decoration-thickness:.12em;text-underline-offset:.14em}
 body.az .head{border-radius:0;border:0;position:relative}
 body.az .links a{border-radius:3px}
-body.az .bn{color:var(--c)}
 body.az .head h1{line-height:1.03}
 body.az :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.az :is(.probs dl,.plan ul){font-size:16.5px}
 .carton{justify-self:end;width:100%;max-width:400px;margin:0;display:block}
@@ -125,7 +126,7 @@ body.az .tablewrap td{color:var(--ink)}
         <div class="links"><a class="main" href="prototype.html">Try the prototype</a><a href="../../">My portfolio</a></div>
       </div>
       <a class="carton" href="prototype.html" aria-label="Open the prototype"><svg viewBox="0 0 400 420" role="img" aria-label="Drawing of a cardboard box with a return label. The label says the ID check is not finished, and a stamp says look inside first.">
-<path d="M0 62L52 6h296l52 56z" fill="#D9B283"/><path d="M0 62h400v358H0z" fill="#C79B6B"/><path d="M0 62h400" stroke="#A97C4D" stroke-width="3"/><path d="M168 6h64l10 56h-84z" fill="#2A7893"/><path d="M158 62h84v40l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5z" fill="#17617C"/>
+<path d="M0 62L52 6h296l52 56z" fill="#D9B283"/><path d="M0 62h400v358H0z" fill="#C79B6B"/><path d="M0 62h400" stroke="#A97C4D" stroke-width="3"/><path d="M168 6h64l10 56h-84z" fill="#232F3E"/><path d="M158 62h84v40l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5z" fill="#232F3E"/>
 <path d="M56 122h288v232H56z" fill="#fff"/><path d="M84 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M90 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M96 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M102 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M108 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M114 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M120 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M126 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M132 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M138 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M144 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M150 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M156 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M162 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M168 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M174 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M180 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M186 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M192 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M198 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M204 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M210 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M216 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M222 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M228 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M234 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M240 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M246 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M252 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M258 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M264 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M270 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M276 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M282 150v44" stroke="#1B1D21" stroke-width="3"/><path d="M288 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M294 150v44" stroke="#1B1D21" stroke-width="1"/><path d="M300 150v44" stroke="#1B1D21" stroke-width="4"/><path d="M306 150v44" stroke="#1B1D21" stroke-width="2"/><path d="M312 150v44" stroke="#1B1D21" stroke-width="1"/>
 <path d="M72 210h256M72 274h256" stroke="#1B1D21" stroke-width="2.500"/>
 <text x="74" y="234" font-family="PS,sans-serif" font-size="16" fill="#50565E">ID check</text><text x="74" y="262" font-family="SS,Impact,sans-serif" font-size="25" fill="#A9252F">Not finished</text>
