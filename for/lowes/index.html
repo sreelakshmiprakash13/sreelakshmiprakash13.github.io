@@ -4,233 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Lowe’s: my first 6 months · Sreelakshmi Prakash</title>
+<title>My first 6 months at Lowe’s · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at Lowe’s, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../../case/case.css">
+
 <style>
 @font-face{font-family:RD;src:url(fonts/rhd.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:RT;src:url(fonts/rht.woff2) format("woff2");font-weight:300 700;font-display:swap}
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
-.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
-.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
-.plan ul{margin:12px 0 0;font-size:16px}
-.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
-.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.probs div.top{border-top:3px solid var(--c)}
-.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
-.probs dl{margin:0;font-size:15px}
-.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
-.probs dd{margin:2px 0 0}
-.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.measure div{padding:20px 24px 24px 0;min-width:0}
-.measure div+div{border-left:1px solid var(--line);padding-left:24px}
-.measure .lbl{margin-bottom:8px}
-.measure p{margin:0;font-size:17px;line-height:1.45}
-.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
-.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
-.proto img{border:0!important;border-radius:33px!important}
-.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
-.fine{font-size:14px;color:var(--muted);max-width:44em}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
-.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
-.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
-.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
-.move b{color:var(--ink);font-weight:600}
-.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
-.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
-.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
-.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
-.collage .slip strong{font-size:clamp(19px,2vw,24px)}
-.slip{margin:0;padding:0}
-.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
-.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
-.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
-.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
-@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
-@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){
-  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
-  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
-  .note-fix span{animation:fade .5s ease 1s both}
-}
-.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
-.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
-.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
-.stats .kpi b{color:var(--c)}
-.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
-.pshot a{display:block;border-radius:28px}
-.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
-.pshot p:last-child{margin-bottom:0}
-.air .teamshot{margin-top:40px}
-.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
-@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
-@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
-  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
-@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
-.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
-.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
-.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
-.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
-@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
-/* BRAND START */
-body.lo{--bg:#E8EAED;--paper:#FFFFFF;--ink:#121A2E;--muted:#4B556B;--line:#C3C9D4;--shadow:rgba(18,26,46,.2);--p:#012169;--c:#012169;--cs:#E3E9F6;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:RD,system-ui,sans-serif;--body:RT,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.lo{--bg:#0B1020;--paper:#141C33;--ink:#EEF1F8;--muted:#B0B9CC;--line:#2F3A56;--shadow:rgba(0,0,0,.6);--p:#3E6AD0;--c:#FFC81F;--cs:#1E2B4D;--on-proj:#FFFFFF;--on-accent:#121A2E}}
-:root[data-theme="dark"] body.lo{--bg:#0B1020;--paper:#141C33;--ink:#EEF1F8;--muted:#B0B9CC;--line:#2F3A56;--shadow:rgba(0,0,0,.6);--p:#3E6AD0;--c:#FFC81F;--cs:#1E2B4D;--on-proj:#FFFFFF;--on-accent:#121A2E}
-/* a tape measure runs along the top of the page, and the slip is a job tag */
-body.lo :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b){font-weight:800;letter-spacing:-.028em}
-body.lo h2{font-size:clamp(31px,4vw,44px)}
-body.lo .head h1{line-height:1.02;font-size:clamp(35px,4.4vw,54px)}
-body.lo .bn{color:var(--c)}
-body.lo .tab{background:#012169;color:#fff;border-radius:8px 8px 0 0}
-body.lo .head{border-radius:0;border:0;position:relative;padding-top:clamp(52px,6vw,80px)}
-body.lo .head:before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:repeating-linear-gradient(90deg,#121A2E 0 2.5px,transparent 2.5px 80px) 0 0/100% 26px no-repeat,repeating-linear-gradient(90deg,rgba(18,26,46,.8) 0 1.5px,transparent 1.5px 10px) 0 0/100% 11px no-repeat,linear-gradient(#FFD75A,#FFC81F 25%,#F2B400)}
-body.lo .links a{border-radius:8px}
-body.lo .collage .slip-card{color:#121A2E;background:#fff;border:0;border-radius:4px;clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%,0 24px)}
-body.lo .collage .slip-card:before{content:"";display:block;width:20px;height:20px;border:5px solid #F2B400;border-radius:50%;margin:9px auto 0}
-body.lo .says.bk{background:#fff;padding-top:8px}
-body.lo .says.ap{background:#FFC81F;border-top:0}
-body.lo .slip-foot{color:#3A445C;background:#fff}
-body.lo :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.lo .probs dl{font-size:16px}
-body.lo .teamshot img{border-radius:0;box-shadow:none}
-body.lo .tablewrap td{font-size:17px;color:var(--ink)}
-/* BRAND END */
-/* first screen: the idea, then the three questions a busy reader asks */
-.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
-.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
-.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
-.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
-.lede+.move{margin-bottom:0}
-@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
+:root{color-scheme:light;--bg:#F1F2F4;--paper:#FDFDFE;--ink:#121A2E;--mut:#4B556B;--line:#CDD2DB;--sh:rgba(0,8,40,.4);--band:#DDE1E8;--hot:#012169;--act:#012169;--act2:#0A2F86;--on-act:#FDFDFE;--top:#012169;--top2:#12368F;--on-top:#FDFDFE;--ring:#012169;--ring-top:#FFC81F;--why:#FFC81F;--on-why:#121A2E;--me:#121A2E;--on-me:#FDFDFE;--rule-me:#5E6A84;--pick:#012169;--on-pick:#FDFDFE;--tape:#FFC81F;--tape2:#B57F00;--red:#C5221F;--r:4px;--rp:6px;--dw:800;--d:RD,system-ui,sans-serif;--b:RT,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:var(--act) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--b);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--act);color:var(--on-act)}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:var(--dw);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(36px,4.8vw,62px);line-height:1.06}h3{font-size:clamp(23px,2.2vw,29px);line-height:1.18}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}ul{padding-left:20px;margin:0}li{margin:0 0 8px}dl,dd,figure{margin:0}
+.top{background:var(--top);color:var(--on-top);--ring:var(--ring-top)}
+.fold{display:flex;flex-direction:column;min-height:clamp(600px,calc(100svh - 56px),880px)}
+nav{display:flex;align-items:baseline;gap:8px 28px;padding:20px 0;font-size:16px;font-weight:600}nav a,nav span{white-space:nowrap;text-decoration:none}nav span{font-weight:400;margin-right:auto}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding:0 0 32px}
+.lede{font-size:clamp(18px,1.55vw,20px);line-height:1.5;margin:20px 0 8px;max-width:52ch}
+.own{font-size:16px;font-weight:600;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;text-decoration:none;font:700 17px/1.2 var(--b);padding:0 24px;border-radius:var(--r);background:var(--act);color:var(--on-act);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--act2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:none;color:var(--on-top);box-shadow:inset 0 0 0 2px var(--on-top)}.btn.o:hover{background:var(--top2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:600 16px/1.2 var(--b);min-height:44px;padding:0 16px;border-radius:var(--r);border:2px solid var(--act);background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),transform .1s var(--ease)}.seg button:hover{background:var(--bg)}.seg button:active{transform:translateY(1px)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--why);color:var(--on-why);padding:24px max(24px,calc(50% - 590px));gap:0 clamp(32px,6vw,84px)}
+.why dt{font:var(--dw) 21px/1.25 var(--d)}.why dd{font-size:17px;line-height:1.42;margin-top:4px}
+.by{padding:20px 0 0}.by p{font-size:16px;color:var(--mut);margin:0}
+section{padding:clamp(72px,9vw,128px) 0 0}
+.note{font-size:16px;color:var(--mut);margin:20px 0 0}
+h2+p{margin-top:20px}
+.figs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);align-items:end;margin:40px 0 0}
+.figs p{margin:0;max-width:32ch;line-height:1.42}.figs b{display:block;font:var(--dw) 72px/1 var(--d);font-variant-numeric:tabular-nums;margin:0 0 8px}.figs p:first-child b{font-size:clamp(116px,14vw,190px);line-height:.92;color:var(--hot)}
+table{border-collapse:collapse;width:100%;margin-top:36px}th{text-align:left;font-size:16px;color:var(--mut);font-weight:600;padding:0 24px 12px 0}td{padding:16px 24px 16px 0;vertical-align:top;border-top:1px solid var(--line);font-size:17px;line-height:1.42}td:first-child{font-weight:600;width:25%}td:last-child{width:30%}
+td a,.note a{text-underline-offset:3px;text-decoration-thickness:1px}
+.band{background:var(--band);margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) 0}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,300px);gap:40px clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.prog img{width:100%;filter:drop-shadow(0 20px 28px var(--sh))}.prog a.im{display:block}.prog p{font-size:18px}.prog .btn{margin-top:8px}
+.prog figcaption{font-size:16px;line-height:1.4;color:var(--mut);margin-top:20px}
+.pb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(32px,6vw,84px);margin-top:40px}.pb article{align-self:start;background:var(--pick);color:var(--on-pick);padding:clamp(24px,3.2vw,40px);border-radius:var(--rp)}.pb article h3{font-size:clamp(27px,3vw,40px);line-height:1.1;margin-bottom:20px}.pb dt{font-weight:700;font-size:16px}.pb dd{font-size:18px;line-height:1.48;margin-bottom:12px}.pb aside>div{padding:0 0 20px}.pb aside>div+div{border-top:1px solid var(--line);padding-top:24px}.pb aside h3{margin-bottom:12px}.pb aside dt{color:var(--mut)}.pb aside dd{font-size:17px;margin-bottom:8px}
+.lead{margin:44px 0 0}.fx td:first-child{width:34%}.fx td:last-child{width:26%}.fx .pick td{font-weight:600;border-top:3px solid var(--hot)}.fx .pick td:first-child{font:var(--dw) 22px/1.25 var(--d);color:var(--hot)}
+.tm{margin-top:64px}.tm .sc{background:var(--paper);color:var(--ink);border-radius:var(--rp);padding:clamp(20px,3vw,36px)}.tm table{margin:0}.tm td{font-variant-numeric:tabular-nums}.tm figcaption{font-size:16px;color:var(--mut);margin-top:16px}
+.dk{margin-top:40px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px)}.so>div{max-width:840px}.so ul{margin-top:8px}
+.what{margin-top:clamp(48px,6vw,72px)}.what .cap,.fine{font-size:16px;color:var(--mut);margin:16px 0 0}
+.pl{margin-top:40px}.pl .m{color:var(--hot)}.pl h3{margin:0 0 16px}.pl ul{font-size:17px}.pl .dn{font-size:17px;font-weight:600;margin:16px 0 0}
+.pl.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(32px,6vw,84px)}
+.pl.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.pl.rows h3,.pl.rows .dn{margin:0}
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);margin-top:36px}.ms b{display:block;font-size:17px;color:var(--hot)}.ms .big{font:var(--dw) clamp(25px,2.8vw,37px)/1.22 var(--d);max-width:none;margin:0}.ms .big b{font:700 17px/1.4 var(--b);margin-bottom:4px}.ms .sm p{margin:0 0 20px}.ms span{display:block}.ms span::first-letter{text-transform:uppercase}
+.qa{margin-top:40px}.qa div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.qa dt{font:var(--dw) clamp(22px,2.1vw,27px)/1.2 var(--d)}.qa dd{font-size:18px}
+.me{background:var(--me);color:var(--on-me);--ring:var(--on-me);margin-top:clamp(72px,9vw,128px);padding:clamp(60px,8vw,112px) 0}
+.me .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,84px)}.me p{font-size:20px}.me h2+div p:first-child{margin-top:0}.me .btns{margin-top:28px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}.nx a{text-decoration:none;border-top:1px solid var(--rule-me);padding-top:16px}.nx b{font:var(--dw) 21px/1.25 var(--d);display:block}.nx span{font-size:16px;display:block;margin-top:4px}.nx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{font-size:16px;color:var(--mut);padding:28px 0 48px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1040px){.prog{grid-template-columns:minmax(0,300px) minmax(0,300px);justify-content:center}.prog .tx{grid-column:1/-1}}
+@media (max-width:820px){.w{width:calc(100% - 36px)}body{font-size:17px}.fold{min-height:0}
+.hero,.figs,.dk,.pb,.ms,.me .w,.nx,.pl.cols,.pl.rows>div,.qa div{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding-bottom:32px}
+.why{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline:18px}
+table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td{border:0;padding:4px 0}td[data-l]:before{content:attr(data-l) ": ";color:var(--mut)}}
+@media (max-width:640px){nav{padding:12px 0;gap:0 12px;font-size:14.5px;display:grid;grid-template-columns:1fr auto auto}nav span{grid-column:1/-1;grid-row:2}.hero{padding-top:8px;gap:20px}.lede{font-size:17px;line-height:1.42;margin:12px 0 8px}.own{font-size:15px;margin-bottom:16px}.btn{padding:0 20px;font-size:16px;min-height:44px}.prog{grid-template-columns:minmax(0,1fr)}.prog a.im,.prog figure{max-width:300px;margin-inline:auto}}
+@media (max-width:359px){nav{grid-template-columns:auto 1fr;gap:4px 16px}nav a:first-child,nav span{grid-column:1/-1;grid-row:auto}}
+body{font-size:18px}h1{font-size:clamp(46px,5.8vw,78px);line-height:.98;letter-spacing:-.045em}h2{letter-spacing:-.035em}h3,.why dt,.qa dt,.nx b,.ms .big{letter-spacing:-.02em}
+.top .btn:not(.o){background:var(--tape);color:var(--ink)}.top .btn:not(.o):hover{background:var(--paper)}
+/* a job tag tied to the washer, over a tape measure that counts days */
+.jb{width:100%;max-width:500px;justify-self:end}
+.jb>p{font:800 23px/1.2 var(--d);letter-spacing:-.02em;margin:0 0 12px}.jb .seg{margin-bottom:20px;--ring:var(--ring-top)}.jb .seg button{background:var(--top);color:var(--on-top);border-color:var(--on-top)}.jb .seg button:hover{background:var(--top2)}.jb .seg button[aria-pressed=true]{background:var(--on-top);color:var(--hot)}
+.tg{background:var(--paper);color:var(--ink);padding:20px 24px 20px;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%,0 28px)}.tg:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:var(--top);margin:0 auto 12px}
+.tg strong{display:block;font:800 28px/1.1 var(--d);letter-spacing:-.03em;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.tg dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.32}.tg dl>div:last-child{border:0;padding-bottom:0}.tg dt{font-size:16px;color:var(--mut)}.tg dd{font-size:17px;font-weight:700}
+.tp{background:var(--tape);color:var(--ink);display:grid;grid-template-columns:repeat(5,1fr);height:76px;margin-top:12px;border-radius:3px}.tp div{border-left:2px solid var(--ink);padding:6px 0 0 8px;font:800 23px/1 var(--d);height:44px}.tp div:first-child{border:0}.tp span{display:block;font:700 15px/1.2 var(--b);margin-top:8px;white-space:nowrap}
+.me .btn{background:var(--tape);color:var(--ink)}.me .btn:hover{background:var(--paper)}
+@media (max-width:820px){.jb{justify-self:stretch;max-width:none}}
+@media (max-width:640px){h1{font-size:43px}.jb>p{font-size:20px;margin-bottom:8px}.jb .seg{gap:6px;margin-bottom:12px}.jb .seg button{padding:0 11px;font-size:15px}.tg{padding:10px 16px 12px;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%,0 20px)}.tg:before{width:14px;height:14px;margin-bottom:6px}.tg strong{font-size:22px;padding-bottom:8px}.tg dl>div{grid-template-columns:86px minmax(0,1fr);gap:8px;padding:5px 0}.tg dt{font-size:15px}.tg dd{font-size:15px}.tp{height:64px;margin-top:8px}.tp div{padding:5px 0 0 6px;font-size:19px;height:36px}.tp span{font-size:14px;margin-top:6px}}
+
 </style>
 </head>
-<body class="air lo">
-<div class="wrap">
-<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
-<main>
-<header class="hero">
-  <span class="tab"><span>My first 6 months at Lowe’s</span><span>Concept</span></span>
-  <div class="head">
-    <div class="hgrid">
-      <div>
-        <h1>Install stopped? She shouldn’t have to chase</h1>
-        <p class="lede">A stuck valve, a copper water line, the wrong outlet. Here, the installer’s reason becomes one answer for the customer, the store and the call center: why it stopped, who has the case, and when she’ll hear next.</p>
-        <p class="move"><b>My own concept, not affiliated with Lowe’s.</b></p>
-        <div class="links">
-          <a class="main" href="prototype.html">Try the prototype</a>
-          <a href="../../">My portfolio</a>
-        </div>
-      </div>
-      <div class="collage">
-        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 190, 168 236 M149 226 L170 238 L149 245"/></svg></div>
-        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: a tag tells the customer why her washer isn’t connected, who fixes it, who has the case and when the next update comes" width="688" height="1570"></a>
-        <figure class="slip"><div class="slip-card">
-          <div class="says bk"><span>The installer</span><b>“The valve won’t turn.”</b></div>
-          <div class="says ap"><span>The customer</span><b>“So what happens now?”</b></div>
-          <p class="slip-foot">A made-up visit. The new washer is in her laundry room, not connected.</p>
-        </div></figure>
-      </div>
-    </div>
-    <dl class="why3">
-      <div><dt>What it asks of people</dt><dd>The reason and photo an installer may already record. If not, one of each.</dd></div>
-      <div><dt>If they ignore it</dt><dd>If nobody picks up the case by its date, it moves to one named manager.</dd></div>
-      <div><dt>Why it’s worth it</dt><dd>An appliance that can’t be used can still come back. A clear next step helps keep the sale.</dd></div>
-    </dl>
-    <p class="by">By Sreelakshmi Prakash. Based on Lowe’s public pages, earnings calls and app reviews, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
-  </div>
-</header>
-
-<section>
-  <h2>The prototype</h2>
-  <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png" width="748" height="1392"><img src="team.png" alt="A job tag showing why the washer isn’t connected, who fixes it, who has the case, the next update and the money, above a tape measure marked with the dates" width="2208" height="1393"></picture></a><figcaption>What the store sees. The facts and dates are the same for the customer and the call center. The case is made up.</figcaption></figure>
-  <div class="pshot" style="margin-top:48px">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Installer’s phone screen: a short list of reasons, a photo of the valve and two safety checks" width="688" height="1564"></a>
-    <div>
-      <p>Some delivery software already makes the driver give a reason before leaving. If Lowe’s has that, this uses it and asks for nothing new. If not, the installer picks one reason, takes one photo of the connection and says how the home was left. If there’s a gas smell or sparks, there’s no form at all, only “stop and get everyone out”.</p>
-      <p>The customer then sees why it stopped, who fixes what, who has her case, and when she’ll hear back. If no rule covers the money, it says a person will decide and by when. It never guesses.</p>
-      <p>If the desk misses its own deadline, the case moves to one named manager. The return visit is booked only once the repair is done.</p>
-      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
-    </div>
-  </div>
-  <p class="fine" style="margin-top:24px">A concept I built to show the idea, not Lowe’s real product, rules or data. It hasn’t been tested with customers, store staff or installers.</p>
-</section>
-
-<section>
-  <h2>Why I picked this</h2>
-  <p>I looked for something a Lowe’s product team in Bengaluru could work on. Lowe’s India has written publicly about scheduling, rescheduling and help with installation issues, though I couldn’t confirm which team owns it. And customers can now choose their installation date as they buy, which makes a visit that can’t finish matter more.</p>
-  <div class="tablewrap wide"><table><thead><tr><th>Public page</th><th>What it says, checked on 28 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
-  <tr><td>Lowe’s refrigerator installation page</td><td data-l="Says">It can’t be connected without a working valve within 6 feet, or to a copper water line</td><td data-l="Can’t tell">What happens to the order after that, and who tells the customer</td></tr>
-  <tr><td>Lowe’s returns policy</td><td data-l="Says">A major appliance has 48 hours from delivery. Installation fees aren’t refunded unless Lowe’s made the error.</td><td data-l="Can’t tell">Whether the 48 hours keep running while a repair is pending</td></tr>
-  <tr><td>Lowe’s earnings call, 18 Nov 2026</td><td data-l="Says">Customers can choose an installation date when they buy. Home services grew for a tenth quarter.</td><td data-l="Can’t tell">How many visits can’t be finished, and why</td></tr>
-  <tr><td>DispatchTrack, a delivery software company</td><td data-l="Says">Drivers can be made to give a reason and get a code from support before leaving a failed stop</td><td data-l="Can’t tell">What the customer sees afterwards, and what Lowe’s own tools already do</td></tr>
-  </tbody></table></div>
-  <p class="note">So reasons and photos aren’t a new idea. What I’d add is the promise that follows: one shared answer, one owner and a deadline.</p>
-  <p class="note">The reviews are a weak signal, and they can’t show how big this is. I searched 900 low-star Play Store reviews from 1 Jul to 27 Dec 2026 and read the matches once. At least 6 are about a delivery or installation that got stuck, mostly over scheduling or nobody calling. That’s why my first job would be to count.</p>
-</section>
-
-<section>
-  <h2>What else I considered</h2>
-  <div class="probs">
-  <div class="top"><b>The visit can’t finish, and the next step isn’t clear</b><dl><dt>Who it hurts</dt><dd>The customer, the store staff who get the call, and the installer</dd><dt>Why first</dt><dd>It adds nothing to checkout, and it can be tried by hand</dd></dl></div>
-  <div><b>Ask if the home is ready before the visit</b><dl><dt>Who it hurts</dt><dd>Customers who lose a day waiting for a visit that can’t work</dd><dt>Why not first</dt><dd>Lowe’s says about 70% of appliance sales are urgent, so extra questions could slow them. And people can’t always tell if a valve is bad.</dd></dl></div>
-  <div><b>A wrong detail on a seller’s listing</b><dl><dt>Who it hurts</dt><dd>Outside sellers on Lowe’s Marketplace, and the people who buy from them</dd><dt>Why not first</dt><dd>Barcode, brand and model lock once a listing goes through, but I found few public signs of how often they’re wrong</dd></dl></div>
-  </div>
-</section>
-
-<section>
-  <h2>My first 6 months</h2>
-  <div class="plan">
-  <div><span class="when">Months 1–2</span><b>Find out how often it happens</b><ul><li>Listen in on store and call center conversations, and talk to installers</li><li>In one area, count every installation of appliances that need water, and how many couldn’t finish</li><li>Read the stuck ones: why they stopped, how long they took, how often the customer called</li></ul><p class="done">Done when: we know the size of it. If it’s rare, or usually fixed within two days, I’d stop and say so</p></div>
-  <div><span class="when">Months 3–4</span><b>Send the answer by hand</b><ul><li>Agree the reasons, the owner and the return rule with the people who run installations</li><li>The install desk sends the same answer to the customer and the store in one area</li><li>Compare it with a similar area that carries on as usual</li></ul><p class="done">Done when: we can say if people got a working appliance sooner, and what it cost in staff time</p></div>
-  <div><span class="when">Months 5–6</span><b>Put it in the store tool, or drop it</b><ul><li>If it helped, build one shared record in the tool store staff already use</li><li>Use the photos and reasons installers already record, if they exist</li><li>Share the most common reasons with the people who train installers and book visits</li></ul><p class="done">Done when: one area uses it without me, or we’ve written down why it didn’t work</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>How I’d know it worked</h2>
-  <div class="measure">
-    <div><span class="lbl">Main metric, always as a pair</span><p>Days from the first stop until the customer says it works. And how many got there without having to chase us.</p></div>
-    <div><span class="lbl">Must not get worse</span><p>Cancelled orders, the installer’s time on each visit, and safety stops.</p></div>
-    <div><span class="lbl">Does it matter?</span><p>Appliances kept and working, out of all the visits that couldn’t finish.</p></div>
-  </div>
-  <p class="note">Days are easy to fake: close the case early, or pause the clock while “waiting for the customer”. So the clock never pauses, cancelled cases stay in the count, and only the customer can say it works.</p>
-</section>
-
-<section>
-  <h2>Four fair questions</h2>
-  <dl class="asks">
-    <dt>Don’t we already have this?</dt>
-    <dd>Maybe some of it. Coordinators, project managers for premium installs and internal systems all exist. From outside I can’t see whether the customer, the store and the call center share one answer. If they do, I’d find that out in month 1 and drop this.</dd>
-    <dt>Isn’t this more work for installers?</dt>
-    <dd>Yes, on a visit that already went wrong. So it’s one reason, one photo and two checks, and I’d use whatever they already record. I’d measure that time and expect to pay for it.</dd>
-    <dt>What about personal data?</dt>
-    <dd>One close-up of the connection, with no people or rooms in it. Store staff see the case; product teams only need counts. I’d delete the photo once the job is closed and not disputed. US privacy rules vary by state, so legal would set how long it’s kept.</dd>
-    <dt>What would make you stop?</dt>
-    <dd>If few visits get stuck, if most are fixed within two days anyway, or if nobody has the time to own the late cases. Without that person, this is only a nicer way to wait.</dd>
-  </dl>
-</section>
-
-<section>
-  <h2>Why me</h2>
-  <p>I’ve written the rules for a case that gets stuck. At Mercedes-Benz India, when an identity check fails in our new loan system, a person has to take over. I wrote down who picks it up, the time limit, who takes over if it’s late, what they can decide and how the case gets back on track. If one document can’t be read, only that one is sent again.</p>
-  <p>I also start with the people who use the tool. I sat with dealer sales staff at their dealerships, and they told me which fields slowed them down most, so I cut those. Both have been tested with business users and aren’t live yet. I haven’t worked in US retail or installation, which is why my plan starts by listening to the people who have.</p>
-  <div class="next">
-    <a href="../../case/kyc-recovery-study.html"><span class="mono">Closest project</span><b>Why borrowers who changed their phone number can’t finish KYC</b></a>
-    <a href="../../"><span class="mono">Everything else</span><b>My portfolio</b></a>
-  </div>
-</section>
-
-</main>
-<footer>Concept by Sreelakshmi Prakash, not affiliated with Lowe’s. Based on public information as of 28 Dec 2026.</footer>
+<body>
+<div class="top"><div class="w fold">
+<nav aria-label="Site"><a href="../../">Sreelakshmi Prakash</a><span>My first 6 months at Lowe’s</span><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<header class="hero"><div><h1>Install stopped? She shouldn’t have to chase</h1><p class="lede">A stuck valve, a copper water line, the wrong outlet. Here, the installer’s reason becomes one answer for the customer, the store and the call center: why it stopped, who has the case, and when she’ll hear next.</p><p class="own">My own concept, not affiliated with Lowe’s.</p><div class="btns"><a class="btn" href="prototype.html">Try the prototype</a><a class="btn o" href="../../">My portfolio</a></div></div><div class="jb" id="jb"><p>Why did the install stop?</p><div class="seg" role="group" aria-label="Why did the install stop?"><button type="button" data-k="valve" aria-pressed="true">Stuck valve</button><button type="button" data-k="outlet" aria-pressed="false">Wrong outlet</button><button type="button" data-k="part" aria-pressed="false">Missing part</button></div>
+<div aria-live="polite"><div class="tg"><strong>Your washer isn’t connected yet</strong><dl><div><dt>Why</dt><dd id="a">The water valve won’t turn</dd></div><div><dt>The fix</dt><dd id="b">Your plumber replaces the valve</dd></div><div><dt>Who has it</dt><dd>Install desk</dd></div><div><dt>Next update</dt><dd>Tue, Jan 12, 6 pm</dd></div><div><dt>The money</dt><dd id="c">Answer by Wed, Jan 13</dd></div></dl></div>
+<div class="tp"><div>11<span>Stopped</span></div><div>12<span>Update</span></div><div>13<span id="m">Money</span></div><div>14</div><div>15</div></div></div></div></header>
 </div>
+<dl class="why"><div><dt>What it asks of people</dt><dd>The reason and photo an installer may already record. If not, one of each.</dd></div><div><dt>If they ignore it</dt><dd>If nobody picks up the case by its date, it moves to one named manager.</dd></div><div><dt>Why it’s worth it</dt><dd>An appliance that can’t be used can still come back. A clear next step helps keep the sale.</dd></div></dl>
+</div>
+<div class="w by"><p>By Sreelakshmi Prakash. Based on Lowe’s public pages, earnings calls and app reviews, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p></div>
+<main>
+<section><div class="w"><h2>Why I picked this</h2><p>I looked for something a Lowe’s product team in Bengaluru could work on. Lowe’s India has written publicly about scheduling, rescheduling and help with installation issues, though I couldn’t confirm which team owns it. And customers can now choose their installation date as they buy, which makes a visit that can’t finish matter more.</p><table><thead><tr><th>Public page</th><th>What it says, checked on 28 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+<tr><td>Lowe’s refrigerator installation page</td><td data-l="What it says, checked on 28 Dec 2026">It can’t be connected without a working valve within 6 feet, or to a copper water line</td><td data-l="What I can’t tell">What happens to the order after that, and who tells the customer</td></tr>
+<tr><td>Lowe’s returns policy</td><td data-l="What it says, checked on 28 Dec 2026">A major appliance has 48 hours from delivery. Installation fees aren’t refunded unless Lowe’s made the error.</td><td data-l="What I can’t tell">Whether the 48 hours keep running while a repair is pending</td></tr>
+<tr><td>Lowe’s earnings call, 18 Nov 2026</td><td data-l="What it says, checked on 28 Dec 2026">Customers can choose an installation date when they buy. Home services grew for a tenth quarter.</td><td data-l="What I can’t tell">How many visits can’t be finished, and why</td></tr>
+<tr><td>DispatchTrack, a delivery software company</td><td data-l="What it says, checked on 28 Dec 2026">Drivers can be made to give a reason and get a code from support before leaving a failed stop</td><td data-l="What I can’t tell">What the customer sees afterwards, and what Lowe’s own tools already do</td></tr>
+</tbody></table><p class="note">So reasons and photos aren’t a new idea. What I’d add is the promise that follows: one shared answer, one owner and a deadline.</p><p class="note">The reviews are a weak signal, and they can’t show how big this is. I searched 900 low-star Play Store reviews from 1 Jul to 27 Dec 2026 and read the matches once. At least 6 are about a delivery or installation that got stuck, mostly over scheduling or nobody calling. That’s why my first job would be to count.</p></div></section><section><div class="w"><h2>What else I considered</h2><div class="pb"><article><h3>The visit can’t finish, and the next step isn’t clear</h3><dl><div><dt>Who it hurts</dt><dd>The customer, the store staff who get the call, and the installer</dd></div><div><dt>Why first</dt><dd>It adds nothing to checkout, and it can be tried by hand</dd></div></dl></article><aside><div><h3>Ask if the home is ready before the visit</h3><dl><div><dt>Who it hurts</dt><dd>Customers who lose a day waiting for a visit that can’t work</dd></div><div><dt>Why not first</dt><dd>Lowe’s says about 70% of appliance sales are urgent, so extra questions could slow them. And people can’t always tell if a valve is bad.</dd></div></dl></div><div><h3>A wrong detail on a seller’s listing</h3><dl><div><dt>Who it hurts</dt><dd>Outside sellers on Lowe’s Marketplace, and the people who buy from them</dd></div><div><dt>Why not first</dt><dd>Barcode, brand and model lock once a listing goes through, but I found few public signs of how often they’re wrong</dd></div></dl></div></aside></div></div></section><div class="band"><div class="w"><h2>The prototype</h2><div class="prog"><div class="tx"><p>Some delivery software already makes the driver give a reason before leaving. If Lowe’s has that, this uses it and asks for nothing new. If not, the installer picks one reason, takes one photo of the connection and says how the home was left. If there’s a gas smell or sparks, there’s no form at all, only “stop and get everyone out”.</p><p>The customer then sees why it stopped, who fixes what, who has her case, and when she’ll hear back. If no rule covers the money, it says a person will decide and by when. It never guesses.</p><p>If the desk misses its own deadline, the case moves to one named manager. The return visit is booked only once the repair is done.</p><a class="btn" href="prototype.html">Click through it</a><p class="fine">A concept I built to show the idea, not Lowe’s real product, rules or data. It hasn’t been tested with customers, store staff or installers.</p></div><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" width="688" height="1564" alt="Installer’s phone screen: a short list of reasons, a photo of the valve and two safety checks"></a><figcaption>What the installer records: one reason, one photo, two checks.</figcaption></figure><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="order.png" width="688" height="1570" alt="Prototype screen: a tag tells the customer why her washer isn’t connected, who fixes it, who has the case and when the next update comes"></a><figcaption>What the customer sees before the van leaves.</figcaption></figure></div><figure class="tm"><div class="sc"><table><thead><tr><th>Who is looking</th><th>What they see as well</th><th>What they can say</th></tr></thead><tbody><tr><td>Dana, the customer</td><td data-l="What they see as well">She can say the reason is wrong, reach the desk that has her case, and tell us when the repair is done</td><td data-l="What they can say">“I know what’s next, and I didn’t have to ask.”</td></tr><tr><td>The store</td><td data-l="What they see as well">How the home was left, the photo, and what Dana has already been told</td><td data-l="What they can say">“I can see it, Dana. The install desk has your case and will update you by 6 pm on Tuesday.”</td></tr><tr><td>The call center</td><td data-l="What they see as well">The photo, how the home was left, and every time Dana has got in touch</td><td data-l="What they can say">“You don’t need to explain it again. I have the photo and the reason here.”</td></tr></tbody></table></div><figcaption>The facts and dates are the same for the customer and the call center. The case is made up.</figcaption></figure></div></div><section><div class="w"><h2>My first 6 months</h2><div class="pl rows"><div><h3><span class="m">Months 1–2</span><br>Find out how often it happens</h3><ul><li>Listen in on store and call center conversations, and talk to installers</li><li>In one area, count every installation of appliances that need water, and how many couldn’t finish</li><li>Read the stuck ones: why they stopped, how long they took, how often the customer called</li></ul><p class="dn">Done when: we know the size of it. If it’s rare, or usually fixed within two days, I’d stop and say so</p></div><div><h3><span class="m">Months 3–4</span><br>Send the answer by hand</h3><ul><li>Agree the reasons, the owner and the return rule with the people who run installations</li><li>The install desk sends the same answer to the customer and the store in one area</li><li>Compare it with a similar area that carries on as usual</li></ul><p class="dn">Done when: we can say if people got a working appliance sooner, and what it cost in staff time</p></div><div><h3><span class="m">Months 5–6</span><br>Put it in the store tool, or drop it</h3><ul><li>If it helped, build one shared record in the tool store staff already use</li><li>Use the photos and reasons installers already record, if they exist</li><li>Share the most common reasons with the people who train installers and book visits</li></ul><p class="dn">Done when: one area uses it without me, or we’ve written down why it didn’t work</p></div></div></div></section><section><div class="w"><h2>How I’d know it worked</h2><div class="ms"><p class="big"><b>Main metric, always as a pair</b><span>Days from the first stop until the customer says it works. And how many got there without having to chase us.</span></p><div class="sm"><p><b>Must not get worse</b><span>Cancelled orders, the installer’s time on each visit, and safety stops.</span></p><p><b>Does it matter?</b><span>Appliances kept and working, out of all the visits that couldn’t finish.</span></p></div></div><p class="note">Days are easy to fake: close the case early, or pause the clock while “waiting for the customer”. So the clock never pauses, cancelled cases stay in the count, and only the customer can say it works.</p></div></section><section><div class="w"><h2>Four fair questions</h2><dl class="qa"><div><dt>Don’t we already have this?</dt><dd>Maybe some of it. Coordinators, project managers for premium installs and internal systems all exist. From outside I can’t see whether the customer, the store and the call center share one answer. If they do, I’d find that out in month 1 and drop this.</dd></div><div><dt>Isn’t this more work for installers?</dt><dd>Yes, on a visit that already went wrong. So it’s one reason, one photo and two checks, and I’d use whatever they already record. I’d measure that time and expect to pay for it.</dd></div><div><dt>What about personal data?</dt><dd>One close-up of the connection, with no people or rooms in it. Store staff see the case; product teams only need counts. I’d delete the photo once the job is closed and not disputed. US privacy rules vary by state, so legal would set how long it’s kept.</dd></div><div><dt>What would make you stop?</dt><dd>If few visits get stuck, if most are fixed within two days anyway, or if nobody has the time to own the late cases. Without that person, this is only a nicer way to wait.</dd></div></dl></div></section>
+<section class="me"><div class="w"><h2>Why me</h2><div><p>I’ve written the rules for a case that gets stuck. At Mercedes-Benz India, when an identity check fails in our new loan system, a person has to take over. I wrote down who picks it up, the time limit, who takes over if it’s late, what they can decide and how the case gets back on track. If one document can’t be read, only that one is sent again.</p><p>I also start with the people who use the tool. I sat with dealer sales staff at their dealerships, and they told me which fields slowed them down most, so I cut those. Both have been tested with business users and aren’t live yet. I haven’t worked in US retail or installation, which is why my plan starts by listening to the people who have.</p><div class="btns"><a class="btn" href="../../#contact">Get in touch</a></div><div class="nx"><a href="../../case/kyc-recovery-study.html"><b>Why borrowers who changed their phone number can’t finish KYC</b><span>Closest project</span></a><a href="../../"><b>My portfolio</b><span>Everything else</span></a></div></div></div></section>
+</main>
+<footer class="w">Concept by Sreelakshmi Prakash, not affiliated with Lowe’s. Based on public information as of 28 Dec 2026.</footer>
+<script>
+(function(){var s=document.getElementById('jb'),g=function(i){return document.getElementById(i)},T={valve:['The water valve won’t turn','Your plumber replaces the valve','Answer by Wed, Jan 13','Money'],outlet:['The outlet isn’t right','Your electrician replaces the outlet','Answer by Wed, Jan 13','Money'],part:['A part is missing','Lowe’s brings the right hose','No extra charge','']};
+s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=T[b.dataset.k];s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});['a','b','c','m'].forEach(function(i,k){g(i).textContent=t[k]})})})();
+</script>
 </body>
 </html>
