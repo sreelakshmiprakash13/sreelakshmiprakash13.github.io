@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Flipkart concept: why did the price drop? | Sreelakshmi Prakash</title>
+<meta name="description" content="A concept for Flipkart’s exchange team: show the proof when an old phone’s price drops at the door.">
+<style>
+@font-face{font-family:In;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:In;src:url(fonts/rupee.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+/* one price scale runs through every step: the marker slides as proof is added or fails */
+:root{--bg:#F1F3F6;--ink:#172337;--soft:#4A5568;--rule:#D6DBE3;--blue:#1F5FD0;--sun:#FFE11B;--sun2:#F5C400;--red:#B3261E;--ok:#1B6E3C;--f:In,system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f);padding:0 max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}button:active{transform:translateY(1px)}
+:is(button,a):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding:26px 0 24px;box-shadow:0 0 0 100vmax var(--blue);clip-path:inset(0 -100vmax)}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap}
+h1{font:800 clamp(34px,4.8vw,56px)/1.02 var(--f);letter-spacing:-.035em;margin:0;text-wrap:balance}
+header p{margin:12px 0 0;max-width:60ch}header a{color:#fff}header p.cc{margin-top:6px;font-size:16px;font-weight:600;color:var(--sun)}
+.steps{list-style:none;display:flex;margin:0 0 26px;padding:0;border-bottom:1px solid var(--rule)}.steps li{flex:1;min-width:0;display:flex}
+.steps button{width:100%;border:0;background:none;padding:14px 10px 13px 0;text-align:left;font-weight:600;font-size:16px;line-height:1.2;min-height:56px;color:var(--soft)}
+.steps [aria-current=step]{color:var(--blue);box-shadow:inset 0 -4px 0 var(--blue)}.steps .past button{color:var(--ink)}
+h2{font:800 clamp(27px,3vw,36px)/1.1 var(--f);letter-spacing:-.028em;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;color:var(--soft);max-width:60ch}.lead b{color:var(--ink);font-weight:600}.lead+.lead,.dec+.lead,.ck+.lead{margin-top:14px}
+.stage{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+/* price scale */
+.rail{background:var(--sun);margin:0 0 30px;padding:18px 24px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 36px;align-items:center}
+.rail .n span{display:block;font-size:16px;line-height:1.3}.rail .n b{display:block;font:800 34px/1.1 var(--f);letter-spacing:-.03em;margin-top:2px}
+.bar{position:relative;padding:18px 0 0}
+.bar i{display:block;height:12px;border:solid var(--ink);border-width:0 3px 3px}
+.bar u{position:absolute;top:0;left:var(--x);width:0;height:0;border:11px solid transparent;border-top:16px solid var(--blue);border-bottom:0;transform:translateX(-11px);transition:left .5s cubic-bezier(.3,.8,.3,1)}
+.bar div{display:flex;justify-content:space-between;gap:16px;font-size:16px;line-height:1.3;margin-top:7px}.bar div span:last-child{text-align:right}.bar div b{font-weight:700}
+.rail.off{display:flex;flex-wrap:wrap;justify-content:space-between}.rail.off .bar{display:none}
+/* phone */
+.phone{width:340px;max-width:100%;min-height:500px;border:3px solid var(--ink);border-radius:34px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.stat{height:34px;flex:none;display:flex;align-items:end;padding:0 26px 4px;font-size:15px;font-weight:600;background:var(--blue);color:#fff}
+.app{flex:1;display:flex;flex-direction:column;padding:16px 18px 18px}
+.app h3{font:700 23px/1.2 var(--f);letter-spacing:-.02em;margin:0 0 8px}.app p{margin:0;font-size:16px;line-height:1.42;color:var(--soft)}
+.old{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;padding:10px 0;border-block:1px solid var(--rule);margin:4px 0 12px;font-size:16px;line-height:1.3}.old svg{width:62px;height:62px;display:block}.old b{display:block;font-weight:600;font-size:17px}.old span{color:var(--soft)}
+.sum{margin:0 0 12px;padding:0;list-style:none}.sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);line-height:1.3;font-size:16.5px}.sum b{font-weight:700;white-space:nowrap}.sum .m b{color:var(--red)}.sum .g b{color:var(--ok)}.sum .t{border-bottom:3px solid var(--ink);font-weight:700}
+.shot{position:relative;margin:0 0 12px}.shot img{width:100%;height:auto;display:block}.shot figcaption{font-size:16px;line-height:1.35;color:var(--soft);margin-top:7px}.shot b{color:var(--ink);font-weight:600}
+.pin{background:#FFF8CC;padding:12px 14px;margin:0 0 12px;line-height:1.35}.pin b{display:block;font-weight:700;font-size:17px}.app .pin p{color:var(--ink)}
+.pin.g{background:#DFF1E5}.pin.r{background:#FBE6E4}.pin.b{background:#E6EEFC}
+.btn{min-height:52px;border:1.8px solid var(--blue);border-radius:4px;background:#fff;font-weight:600;width:100%;margin-top:9px;padding:9px 14px;line-height:1.22;text-align:left;color:var(--blue)}.btn small{display:block;font-weight:400;font-size:16px;color:var(--soft);margin-top:2px}
+.btn.f{background:var(--sun);border-color:var(--sun2);color:var(--ink)}.btn.f small{color:var(--ink)}
+.date{margin-top:auto!important;padding-top:12px}.date b{color:var(--ink)}
+.dl{list-style:none;margin:0 0 10px;padding:0}.dl li{padding:8px 0;border-bottom:1px solid var(--rule);line-height:1.35;font-size:16px;color:var(--soft)}.dl b{display:block;font-weight:700;font-size:17px;color:var(--ink)}
+.nx{border:0;border-radius:4px;font-weight:700;min-height:52px;padding:9px 24px;margin-top:26px;background:var(--blue);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}.seg button{border:1.8px solid var(--ink);background:transparent;border-radius:4px;min-height:48px;padding:7px 15px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.dec{background:var(--sun);padding:15px 20px;margin-top:20px;max-width:64ch}.dec b.h{display:block;font:800 22px/1.2 var(--f);letter-spacing:-.02em;margin-bottom:3px}
+.open{background:#fff;padding:15px 18px;margin-top:20px;max-width:64ch}.open span{display:block;font-weight:700;margin-bottom:2px}
+.ck{list-style:none;margin:18px 0 0;padding:0;background:#fff;border-top:3px solid var(--ink)}
+.ck li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) 82px;gap:3px 18px;padding:12px 16px;border-bottom:1px solid var(--rule);line-height:1.36;align-items:baseline}.ck b{font-weight:600}.ck span{color:var(--soft)}.ck i{font-style:normal;font-weight:700;color:var(--ok);white-space:nowrap;text-align:right}.ck .no i{color:var(--red)}.ck .no{background:#FFFBE0}
+.cap{margin:18px 0 -8px;font-weight:700}.alt{margin:0;font-weight:600}.nt{display:none}
+.now{display:none}.steps .n{display:none}
+table{width:100%;border-collapse:collapse;margin-top:20px;background:#fff}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule);line-height:1.4;vertical-align:top}thead th{background:var(--ink);color:#fff;font-weight:600}tbody th{font-weight:600;width:34%}td{color:var(--soft)}
+footer{margin-top:38px;font-size:16px;color:var(--soft);max-width:88ch}
+@media (prefers-reduced-motion:reduce){.bar u{transition:none}}
+@media(max-width:820px){.in header p:not(.cc),.in footer{display:none}.in h1{font-size:25px}.in header{padding-top:16px;padding-bottom:14px}.in header p.cc{font-weight:400;margin-top:2px}
+.steps{gap:6px;margin:14px 0;border:0}.steps button{padding:0;text-align:center;min-height:44px;background:#fff}.steps [aria-current=step]{background:var(--blue);color:#fff;box-shadow:none}.steps .n{display:block}.steps .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.now{display:block;margin:0 0 6px;color:var(--soft);font-weight:600;font-size:16px;order:-3}
+#v{display:flex;flex-direction:column}.stage,.stage>div:not(.phone){display:contents}h2{order:-2}.alt{order:-1;margin:0 0 4px}.stage .seg{order:-1;margin:8px 0 18px}.nt{display:block;order:1;margin:0 0 6px;font-weight:700;font-size:16px;color:var(--blue)}.phone{align-self:center;min-height:0;margin-bottom:22px}.app{padding-bottom:22px}.date{margin-top:4px!important}
+.stage :is(.cap,.ck,.lead,.dec,.open){order:2;margin:0 0 14px}.stage .cap{margin-bottom:8px}.stage .nx{order:3;align-self:flex-start;margin:6px 0 30px}#v>.nx{align-self:flex-start}
+.rail{order:4;margin:0 -16px;padding:18px 16px;grid-template-columns:1fr auto;gap:14px}.rail .n b{font-size:27px}.bar{grid-column:1/-1;order:3}.rail .n:last-child{text-align:right}.rail.off{display:block}.rail.off .n:last-child{text-align:left;margin-top:14px}
+.seg.w{display:grid;grid-template-columns:1fr 1fr}.seg.w button{text-align:left;line-height:1.2;padding:7px 11px}
+.ck li{grid-template-columns:minmax(0,1fr) 82px;padding:12px 13px}.ck span{grid-column:1/-1;grid-row:2}
+table,tbody,tr,tbody th,td{display:block;width:auto!important;border:0}thead{display:none}tr{border-bottom:1px solid var(--rule);padding:12px 14px}:is(tbody th,td){padding:2px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="hd">
+  <div><h1>Why did the price drop?</h1><p>You swap your old phone for a new one. The app says one price, and at the door it becomes another. This concept has one rule for that moment: no proof, no cut.</p><p class="cc">Concept by Sreelakshmi Prakash, not affiliated with Flipkart</p></div>
+  <a href="./">Back to the plan</a></div>
+</header>
+<ol class="steps" id="steps"></ol>
+<main id="v" tabindex="-1"></main>
+<footer>A concept by Sreelakshmi Prakash, not affiliated with Flipkart. The customer, phones, photos, prices, cuts, dates and limits shown here are made up, and nothing has been tested with customers or exchange experts. I can’t see Flipkart’s own tools, so some of this may exist already.</footer>
+</div>
+<script>
+(function(){
+var ST=['Before the visit','At the door','She doesn’t agree','Checked again','Can’t be exchanged','Test it first'];
+var S={m:0,d:'test',r:'wait',x:'lock',z:''};
+var AG={1:[5400,'₹2,000'],2:[6200,'₹1,200'],3:[6600,'₹800']};
+var Z={
+agree:['All done. Enjoy your new phone','',function(){var a=AG[S.m===1?1:S.d==='test'?2:3];return [a[0],'Final price',a[1],'She paid']}],
+keep:['You’re keeping your old phone','Pay ₹7,400 in the app, and the new phone is yours today. You haven’t lost anything on the old one.',function(){return [0,'Old phone','₹7,400','To pay, to keep the new one','She keeps it']}],
+back:['The new phone is going back','Your ₹10,599 goes back to the account you paid from. You keep your old phone.',function(){return [0,'Old phone','₹10,599','She gets back','She keeps it']}],
+time:['Pick a time that suits you','Thu 21 Jan, 4 to 7 pm, or Fri 22 Jan, 10 am to 1 pm. Your price stays held either way.'],
+out:['Thanks, you’re signed out','The checks can start now. Nothing has been taken off your price.',function(){return [7400,'Expected price','₹0','To pay so far']}]};
+function back(c){return '<svg viewBox="0 0 62 62" role="img" aria-label="Back of an old phone"><rect x="17" y="2" width="28" height="58" rx="5" fill="#33506F" stroke="#172337" stroke-width="1.500"/><rect x="20" y="5" width="11" height="17" rx="3" fill="#172337"/><circle cx="25.500" cy="10" r="3" fill="#8DA3BC"/><circle cx="25.500" cy="17" r="3" fill="#8DA3BC"/>'+(c?'<path d="M43 34l-6 4-3 6-7 4" fill="none" stroke="#fff" stroke-width="1.200"/>':'')+'</svg>'}
+function photo(k){return '<img src="'+(k?'crack':'unclear')+'.jpg" width="900" height="675" alt="'+(k?'Close photo of the back of a phone. A thin line about 4 cm long, with two short branches, next to a centimetre card':'Blurred photo of the back of a phone. A pale streak could be a crack or a reflection')+'">'}
+function old(t){return '<div class="old">'+back(1)+'<div><b>Your old phone</b><span>'+(t||'128 GB, 3 years old')+'</span></div></div>'}
+function phone(t,b,d){if(S.z)b='<h3>'+Z[S.z][0]+'</h3>'+(S.z==='agree'?pin('g','You paid '+AG[S.m===1?1:S.d==='test'?2:3][1]+' in the app','Your receipt shows each cut and its proof.')+'<p style="margin-bottom:12px">You erased your old phone after agreeing the price, and before handing it over.</p>':'<p>'+Z[S.z][1]+'</p>')+btn('Go back to the choices','','data-z=""');return '<div class="phone"><div class="stat">'+t+'</div><div class="app">'+b+(d?'<p class="date">'+d+'</p>':'')+'</div></div>'}
+function pin(c,a,b){return '<div class="pin '+c+'" role="status"><b>'+a+'</b><p>'+b+'</p></div>'}
+function sum(a){return '<ul class="sum">'+a.map(function(x){return '<li class="'+(x[2]||'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></li>'}).join('')+'</ul>'}
+function btn(a,s,k,f){return '<button class="btn'+(f?' f':'')+'" '+k+'>'+a+(s?'<small>'+s+'</small>':'')+'</button>'}
+function nx(x,m,k){return '<button class="nx" data-m="'+m+'"'+(k||'')+'>'+x+'</button>'}
+function seg(k,a,l){return '<div class="seg w" role="group" aria-label="'+l+'">'+a.map(function(x){return '<button data-'+k+'="'+x[0]+'" aria-pressed="'+(S[k]===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function inr(n){return '₹'+n.toLocaleString('en-IN')}
+var last=100;
+function rail(p,l,pay,pl,off){var g=Z[S.z];if(g&&g[2]){var a=g[2]();p=a[0];l=a[1];pay=a[2];pl=a[3];off=a[4]}
+var x=(p-3500)/39,o=last;last=off?last:x;return '<div class="rail'+(off?' off':'')+'"><div class="n"><span>'+l+'</span><b>'+(off?off:inr(p))+'</b></div><div class="bar" style="--x:'+o+'%" data-x="'+x+'"><u></u><i></i><div><span>Lowest <b>₹3,500</b></span><span>Expected <b>₹7,400</b></span></div></div><div class="n"><span>'+pl+'</span><b>'+pay+'</b></div></div>'}
+var V=[
+function(){return rail(7400,'Her old phone','₹10,599','Paid for the new one')+'<div class="stage">'+phone('Tue 19 Jan, 7:10',
+'<h3>What could change your price</h3>'+old()+sum([['Expected price','₹7,400','t'],['Deep scratch on the screen','− ₹900'],['Cracked back','− ₹1,200'],['Camera not working','− ₹1,000'],['Mic not working','− ₹800'],['Lowest price','₹3,500','t']])+'<p>We won’t go below ₹3,500 if it’s this model, switches on and is unlocked.</p>','<b>Don’t erase it yet.</b> Back it up today. You’ll erase it at the door, after you agree the price.')
++'<div><p class="nt">Why it works this way</p><h2>Two prices, not one</h2><p class="lead">Nandini is buying a ₹17,999 phone. Her old one is worth ₹7,400 if it’s as she described, so she’s paid ₹10,599. Before anyone comes, she sees what could change that, and the lowest it can go.</p><p class="lead"><b>The lowest price is what’s left if everything on the list is wrong.</b> This list is short, to keep the example simple. A real one would be longer, with the battery, water damage and parts that aren’t original. But if something isn’t on the list, it can’t lower her price.</p><p class="lead">Flipkart has a separate service for selling a phone, and its page says there’s already a chart of cuts inside the order. I’d start from that, and show it before the visit.</p><div class="open"><span>Who this is for</span>Exchanges without a guaranteed price. On some launches, Flipkart has fixed the price, so there’s nothing to argue about at the door.</div>'+nx('The expert arrives',1)+'</div></div>'},
+function(){return rail(5400,'Price at the door','₹2,000','She’d have to pay')+'<div class="stage">'+phone('Wed 20 Jan, 11:20',
+'<h3>Two things changed your price</h3><figure class="shot">'+photo(1)+'<figcaption><b>Cracked back, − ₹1,200.</b> You said “no cracks”. This one is about 4 cm long.</figcaption></figure>'+pin('','Mic test failed, − ₹800','You said it works. The test couldn’t hear your voice.')+sum([['Price now','₹5,400','t']])+btn('I agree','Pay ₹2,000 in the app','data-z="agree"',1)+btn('I don’t agree','','data-m="2" data-d="test"'))
++'<div><p class="nt">Why it works this way</p><h2>Every cut comes with its proof</h2><p class="lead">The cuts show up on Nandini’s own phone, not only on the expert’s. A mark on the outside needs a clear photo beside a size card. A part that should work needs a test, done in front of her.</p><p class="cap">What was checked</p><ul class="ck">'
++[['Screen','No deep scratches','OK'],['Camera','Took a clear photo','OK'],['Back','Cracked. Photo taken','− ₹1,200'],['Mic','The test heard nothing','− ₹800']].map(function(x){return '<li class="'+(x[2]==='OK'?'':'no')+'"><b>'+x[0]+'</b><span>'+x[1]+'</span><i>'+x[2]+'</i></li>'}).join('')+'</ul>'
++'<p class="lead" style="margin-top:16px"><b>She pays only in the app,</b> never to the expert. That protects honest experts too, because nobody can say they asked for more. If the payment won’t go through in 10 minutes, the expert leaves with the new phone and comes back another day, at the same price.</p><p class="lead" style="margin-top:14px"><b>The expert’s time matters.</b> Photos and repeat tests make a visit longer. I’d time them first, and make sure nobody earns less for doing them properly.</p>'+nx('She doesn’t agree',2,' data-d="test"')+'</div></div>'},
+function(){var d=S.d,X={
+test:[6200,'₹1,200','She says the mic works','<h3>The mic works</h3>'+pin('g','₹800 is back','The second test heard you clearly. When two tests don’t match, there’s no cut.')+sum([['Expected price','₹7,400'],['Cracked back','− ₹1,200','m'],['Price now','₹6,200','t']])+btn('I agree','Pay ₹1,200 in the app','data-z="agree"',1),
+'The first test was on a noisy staircase, so it runs once more somewhere quieter, with both of them watching. This time it works, and that cut comes off. Only the mic is tested again, not the whole phone.</p><p class="lead">So one failed test isn’t proof by itself. It has to fail twice if she disagrees.'],
+photo:[6600,'₹800','The photo doesn’t show a crack','<h3>We’ve removed this cut</h3><figure class="shot">'+photo(0)+'<figcaption><b>This photo isn’t clear.</b> It could be a crack or a reflection.</figcaption></figure>'+pin('g','₹1,200 is back','No clear photo, no cut.')+sum([['Mic not working','− ₹800','m'],['Price now','₹6,600','t']])+btn('I agree','Pay ₹800 in the app','data-z="agree"',1),
+'What if the photo had looked like this? The expert can take it again. If the crack still doesn’t show, that cut comes off, and the visit moves on. Nobody has to win an argument.'],
+still:[5400,'₹2,000','The photo is clear, and she still disagrees','<h3>You can still get your new phone</h3><p style="margin-bottom:8px">You agree about the mic. But you say the line on the back is a scratch, not a crack.</p>'+btn('Take it, and have the crack checked','Pay ₹2,000 now. Answer by Wed 27 Jan','data-m="3" data-r="wait"',1)+btn('Keep your old phone','Pay ₹7,400 for the new one','data-z="keep"')+btn('Send the new phone back','Keep the old one, get ₹10,599 back','data-z="back"'),
+'A scratch on the back isn’t on the list, and a crack is. So the answer is worth ₹1,200. The old phone goes for a second look, and she takes the new one today.']}[d];
+return rail(X[0],'Price now',X[1],'She’d have to pay')+'<div class="stage">'+phone('Wed 20 Jan, '+'11:32',X[3])+'<div><p class="nt">Why it works this way</p><h2>'+X[2]+'</h2><p class="alt">One of three things can happen. Each starts from the ₹5,400 price at the door.</p>'+seg('d',[['test','The test was wrong'],['photo','The photo isn’t clear'],['still','She still disagrees']],'Why she disagrees')+'<p class="lead">'+X[4]+'</p>'+(d==='still'?'<p class="lead"><b>This is only for marks on the outside, on cuts of ₹1,000 or more.</b> That number is my example. The right one is where a second look costs less than the cut it’s checking.</p>':'')+nx(d==='still'?'What happens to the old phone?':d==='test'?'What if it’s about the photo?':'What if the photo is clear?',d==='still'?3:2,d==='still'?' data-r="wait"':' data-d="'+(d==='test'?'photo':'still')+'"')+'</div></div>'},
+function(){var r=S.r,X={
+wait:[5400,'₹2,000','She paid','Erased, sealed, then checked again','<h3>We’ll check the crack again</h3><ul class="dl"><li><b>Done at the door</b>You erased the phone and signed out. We photographed it and sealed it.</li><li><b>By Wed 27 Jan</b>Someone new checks the back</li><li><b>By Fri 29 Jan</b>If we can’t confirm the crack, you get ₹1,200 back</li></ul><p>Your new phone is yours either way. Its own return dates don’t change.</p>','Everything that needs the phone switched on was finished at the door. So it can be erased before it’s sealed, and none of her data travels with it.'],
+same:[5400,'₹2,000','She paid','Two people agree, so the cut stays','<h3>The back glass is cracked</h3>'+pin('b','Your price stays ₹5,400','A second person checked it without seeing the first answer. The line goes through the glass.')+'<figure class="shot">'+photo(1)+'</figure><p>There’s nothing more to pay.</p>','She doesn’t get the money, but she gets a real answer: what was found, and that someone new looked at it.'],
+off:[6600,'₹1,200','She gets back','If it isn’t clear, she gets the money','<h3>You’ll get ₹1,200 back</h3>'+pin('g','We couldn’t confirm the crack','The second person couldn’t say it goes through the glass.')+sum([['Final price','₹6,600','t']])+'<p>It’ll reach the account you paid from by Fri 29 Jan.</p>','A tie goes to the customer. If the second person can’t confirm the cut, it comes off. Nobody asks for a third opinion. The mic cut stays, because she agreed to it.'],
+seal:[6600,'₹1,200','She gets back','Once it leaves her, it’s not her problem','<h3>You’ll get ₹1,200 back</h3>'+pin('','We can’t finish this check','The seal was open when the phone reached us. That’s ours to sort out, not yours.')+'<p>It’ll reach the account you paid from by Fri 29 Jan.</p>','The phone’s number and seal were photographed at her door. If the seal is broken, or it’s a different phone inside, that happened after she handed it over. She still gets her money back, and the team looks into it.']}[r];
+return rail(X[0],r==='wait'?'Price for now':'Final price',X[1],X[2])+'<div class="stage">'+phone(r==='wait'?'Wed 20 Jan, 11:58':'Wed 27 Jan, 4:15',X[4])+'<div><p class="nt">Why it works this way</p><h2>'+X[3]+'</h2>'+seg('r',[['wait','Sent for a second look'],['same','The crack is real'],['off','Can’t confirm it'],['seal','The seal is broken']],'What the second look finds')+'<p class="lead">'+X[5]+'</p>'+(r==='wait'?'<p class="cap">What the second person sees</p><ul class="ck"><li><b>The sealed phone</b><span>Its number has to match the photo from the door</span><i>Yes</i></li><li><b>The list of cuts</b><span>What counts as a crack for this model</span><i>Yes</i></li><li class="no"><b>The first answer</b><span>The price, the photo and who did the visit</span><i>No</i></li></ul>':r==='off'?'<div class="open"><span>Who pays this back? I don’t know yet</span>It depends on who does the check, who resells the phone, and what they’ve agreed. If the person making the cut never loses anything when it’s wrong, better photos won’t fix much. It’s the first thing I’d ask finance.</div>':'')+nx('And if there’s no exchange at all?',4,' data-x="lock"')+'</div></div>'},
+function(){var x=S.x,X={
+lock:['Locked phones get ten minutes first','<h3>Your old phone is still locked</h3>'+old('Still signed in to your account')+pin('','Sign out and we’ll carry on','The expert will wait 10 minutes. We’ll never ask for your password.')+btn('I’ve signed out','','data-z="out"',1)+btn('I can’t sign out now','See your other choices','data-x="off"'),'She can fix this one herself, so she gets 10 minutes. That’s the most any visit waits, whether it’s for signing out, charging or a payment.',1],
+model:['A different phone isn’t a price cut','<h3>This is a different phone</h3>'+pin('b','You chose the 128 GB one','This one has 64 GB, so we can’t exchange it on this order.')+btn('Keep the old phone','Pay ₹7,400 and take the new one','data-z="keep"',1)+btn('Send the new phone back','Get your ₹10,599 back','data-z="back"'),'It may be an honest mix-up, so the screen only says what doesn’t match. There’s no bargaining at the door over a new price.',1],
+off:['It won’t switch on, or stays locked','<h3>We can’t take this phone today</h3>'+pin('b','We can’t check it','It has to switch on and be unlocked. We charged it for 10 minutes first.')+btn('Keep the old phone','Pay ₹7,400 and take the new one','data-z="keep"',1)+btn('Send the new phone back','Get your ₹10,599 back','data-z="back"'),'She was told before the visit that the phone has to switch on and be unlocked. The new phone doesn’t have to go back.</p><p class="lead"><b>This is kept apart from price cuts on purpose.</b> If a refusal could look like a very low price, “lowest price” would stop meaning anything.',1],
+app:['If our side can’t check, she loses nothing','<h3>We couldn’t check your phone today</h3>'+pin('','Our app stopped working','This is our problem. Your price list and your new phone are held for you.')+'<ul class="dl"><li><b>Thu 21 Jan, 10 am to 1 pm</b>A new visit, with an exchange expert</li></ul>'+btn('Choose another time','','data-z="time"')+'<p style="margin-top:12px">Don’t erase your old phone yet.</p>','At least 3 of the reviews describe something like this: no exchange expert that day, one who didn’t know the steps, or an exchange option missing from the system. It isn’t the customer’s fault, so it can’t change her price.',0]}[x];
+return (x==='app'?rail(7400,'Price held','₹0','To pay today'):rail(0,'Old phone',x==='lock'?'Nothing yet':'₹7,400',x==='lock'?'To pay':'To pay, if she keeps the new one',x==='lock'?'Checks not started':'No exchange'))+'<div class="stage">'+phone('Wed 20 Jan, 11:24',X[1])+'<div><p class="nt">Why it works this way</p><h2>'+X[0]+'</h2>'+seg('x',[['lock','It’s locked'],['model','Different model'],['off','Won’t switch on'],['app','Our app stopped']],'Why it can’t be exchanged')+'<p class="lead">'+X[2]+'</p>'+nx('How I’d test this',5)+'</div></div>'},
+function(){return '<h2>First, find out if the cuts are fair</h2><p class="lead">I’d take three months of exchanges without a guaranteed price. Nothing needs to be built for this.</p><table><thead><tr><th>What I’d count</th><th>What it tells us</th></tr></thead><tbody><tr><th>How many prices dropped, by how much, for which check</th><td>If only a few dropped, this isn’t worth building.</td></tr><tr><th>Whether a second grade exists</th><td>If the warehouse grades each phone again, I’d compare the two. If it doesn’t, two people would grade the same 200 phones without seeing each other’s answers.</td></tr><tr><th>How often the two agree, for each check</th><td>If they nearly always agree, the cuts are fair. Then I’d build only the photo and the reason. If they often disagree about scratches, scratches shouldn’t cut anyone’s price yet.</td></tr></tbody></table><div class="dec"><b class="h">Agree the stop numbers before opening the data</b>How few drops is too few, and how much agreement is enough.</div><p class="lead">If it’s still worth doing, I’d run it by hand in one city, and send the photo and the reason by message. The app comes after that.</p><table><thead><tr><th>What I’d watch</th><th>How it’s counted</th></tr></thead><tbody><tr><th>Price drops that end well</th><td>Out of all visits where the price dropped: the exchange was finished, and there was no complaint in the next 14 days.</td></tr><tr><th>Must not get worse</th><td>Exchanges finished, minutes at the door, and money lost on phones worth less than we paid.</td></tr><tr><th>Cuts that get reversed</th><td>If one check is often reversed, we pause that cut until the test or the training is fixed.</td></tr></tbody></table><p class="lead" style="margin-top:16px">I’d also ask how experts are paid. If a bigger cut ever means more money for someone, that has to change first. There are no results here, because nothing has been tested.</p>'}];
+var $v;
+function render(){document.querySelector('.wrap').classList.toggle('in',S.m>0);$v=document.getElementById('v');document.getElementById('steps').innerHTML=ST.map(function(x,i){return '<li class="'+(i<S.m?'past':'')+'"><button data-m="'+i+'"'+(i===S.m?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span><span class="t">'+x+'</span></button></li>'}).join('');$v.innerHTML='<p class="now">Step '+(S.m+1)+' of 6: '+ST[S.m]+'</p>'+V[S.m]();
+ var b=$v.querySelector('.bar');if(b){b.offsetWidth;b.style.setProperty('--x',b.dataset.x+'%')}}
+document.querySelector('.wrap').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,keep=1,q='';
+ S.z=d.z||'';if(d.z!==undefined){render();$v.querySelector('.phone .btn').focus({preventScroll:true});return}
+ ['d','r','x'].forEach(function(n){if(d[n]!==undefined){S[n]=d[n];q='[data-'+n+'="'+d[n]+'"]'}});
+ if(d.m!==undefined&&+d.m!==S.m){if(b.closest('.steps')&&+d.m===3)S.r='wait';S.m=+d.m;keep=0}else if(!q)return;
+ render();if(!keep&&!b.closest('.steps')){document.getElementById('steps').scrollIntoView({block:'start'});$v.focus({preventScroll:true})}else if(!keep){document.querySelector('.steps [aria-current]').focus({preventScroll:true})}else{var f=document.querySelector('.seg '+q)||document.querySelector(q);if(f)f.focus({preventScroll:true})}});
+render();window.go=function(o){for(var k in o)S[k]=o[k];render()};
+})();
+</script>
+</body>
+</html>
