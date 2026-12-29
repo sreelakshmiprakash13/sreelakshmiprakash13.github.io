@@ -100,6 +100,13 @@ body.cr .slip-foot{color:#33403A;background:#fff;border-top:1.5px solid #101513}
 body.cr :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.cr .probs dl{font-size:16px}
 body.cr .teamshot img{border-radius:0}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air cr">
@@ -107,13 +114,13 @@ body.cr .teamshot img{border-radius:0}
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>For CRED</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at CRED</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">CRED</span></h1>
-        <p class="lede">Some members are offered a loan, tap withdraw, and get an error with no reason and no date. I prototyped a withdrawal that tells them what’s wrong, who has it, and when they’ll hear next.</p>
-        <p class="move"><b>The number I’d move:</b> members whose withdrawal fails and who get the money, or a clear final answer, within 3 days.</p>
+        <h1>If they can’t withdraw it, stop offering it</h1>
+        <p class="lede">At least 26 low-star reviews describe a loan offer or limit that was showing, but the money couldn’t be taken out or didn’t arrive. Here, the amount and the loan ads stop, and the app says what’s wrong and when it’ll write again.</p>
+        <p class="move"><b>My own concept, not affiliated with CRED.</b></p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
           <a href="../../">My portfolio</a>
@@ -129,12 +136,12 @@ body.cr .teamshot img{border-radius:0}
         </div></figure>
       </div>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>Based on</b><span>Public reviews, CRED’s terms and RBI’s rules</span></div>
-      <div><b>Looked at</b><span>28 Dec 2026</span></div>
-      <div><b>What this is</b><span>My own concept work, not affiliated with CRED</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>Nothing from the member, unless there’s one detail to fix.</dd></div>
+      <div><dt>If they ignore it</dt><dd>The offer that doesn’t work is gone either way.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>Each ad for a loan that fails makes the offers that do work harder to believe.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on public reviews, CRED’s terms and RBI’s rules, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 

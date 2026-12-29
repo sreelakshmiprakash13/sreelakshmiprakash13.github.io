@@ -100,6 +100,13 @@ body.rz .says.bk{background:#FFE9A8}
 body.rz .says.ap{background:#FCE0D9;border-top:2px dashed #8A2412}
 body.rz .slip-foot{color:#50607A}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air rz">
@@ -107,13 +114,13 @@ body.rz .slip-foot{color:#50607A}
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>For Razorpay</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Razorpay</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Razorpay</span></h1>
-        <p class="lede">Some small businesses pay for KYC, then hear that Razorpay can’t support what they sell. I prototyped a sign-up that tells them before they pay or share any ID, and names the exact thing to fix if something is wrong later.</p>
-        <p class="move"><b>The number I’d move:</b> businesses that pay the fee and are then turned down for what they sell.</p>
+        <h1>Say “we can’t support this” before taking the fee</h1>
+        <p class="lede">Some small businesses pay for KYC, and only then hear that Razorpay can’t support what they sell. Here, that question comes first, before any fee or ID.</p>
+        <p class="move"><b>My own concept, not affiliated with Razorpay.</b></p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
           <a href="../../">My portfolio</a>
@@ -129,12 +136,12 @@ body.rz .slip-foot{color:#50607A}
         </div></figure>
       </div>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>Based on</b><span>Public reviews, Razorpay’s help pages and terms, and RBI’s rules</span></div>
-      <div><b>Looked at</b><span>28 Dec 2026</span></div>
-      <div><b>What this is</b><span>My own concept work, not affiliated with Razorpay</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>One question the shop answers anyway, moved to the start.</dd></div>
+      <div><dt>If they ignore it</dt><dd>They can’t miss it, because sign-up already needs the answer.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>Less time spent checking shops that were always going to be turned down, and nobody pays to hear “no”.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on public reviews, Razorpay’s help pages and terms, and RBI’s rules, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 

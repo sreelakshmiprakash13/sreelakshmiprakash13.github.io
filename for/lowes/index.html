@@ -104,6 +104,13 @@ body.lo :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.lo .pro
 body.lo .teamshot img{border-radius:0;box-shadow:none}
 body.lo .tablewrap td{font-size:17px;color:var(--ink)}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air lo">
@@ -111,14 +118,13 @@ body.lo .tablewrap td{font-size:17px;color:var(--ink)}
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>Concept for Lowe’s</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Lowe’s</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Lowe’s</span></h1>
-        <p class="lede">Sometimes an installer arrives and can’t finish: a stuck valve, a copper water line, the wrong outlet. I prototyped what the customer sees next: why it stopped, who owns the case, and a date for the next update.</p>
-        <p class="move" style="margin-bottom:10px"><b>My own concept, not affiliated with Lowe’s.</b></p>
-        <p class="move"><b>The number I’d move:</b> days from the visit that stopped to an appliance that works, without the customer having to chase.</p>
+        <h1>Install stopped? She shouldn’t have to chase</h1>
+        <p class="lede">A stuck valve, a copper water line, the wrong outlet. Here, the installer’s reason becomes one answer for the customer, the store and the call center: why it stopped, who has the case, and when she’ll hear next.</p>
+        <p class="move"><b>My own concept, not affiliated with Lowe’s.</b></p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
           <a href="../../">My portfolio</a>
@@ -134,12 +140,12 @@ body.lo .tablewrap td{font-size:17px;color:var(--ink)}
         </div></figure>
       </div>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>For</b><span>Lowe’s India’s product teams in Bengaluru</span></div>
-      <div><b>Based on</b><span>Lowe’s public pages, earnings calls and app reviews</span></div>
-      <div><b>What this is</b><span>My own concept work, not affiliated with Lowe’s</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>The reason and photo an installer may already record. If not, one of each.</dd></div>
+      <div><dt>If they ignore it</dt><dd>If nobody picks up the case by its date, it moves to one named manager.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>An appliance that can’t be used can still come back. A clear next step helps keep the sale.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on Lowe’s public pages, earnings calls and app reviews, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 
@@ -149,7 +155,7 @@ body.lo .tablewrap td{font-size:17px;color:var(--ink)}
   <div class="pshot" style="margin-top:48px">
     <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Installer’s phone screen: a short list of reasons, a photo of the valve and two safety checks" width="688" height="1564"></a>
     <div>
-      <p>The installer picks one reason, takes one photo of the connection and says how the home was left. If there’s a gas smell or sparks, there’s no form at all, only “stop and get everyone out”.</p>
+      <p>Some delivery software already makes the driver give a reason before leaving. If Lowe’s has that, this uses it and asks for nothing new. If not, the installer picks one reason, takes one photo of the connection and says how the home was left. If there’s a gas smell or sparks, there’s no form at all, only “stop and get everyone out”.</p>
       <p>The customer then sees why it stopped, who fixes what, who has her case, and when she’ll hear back. If no rule covers the money, it says a person will decide and by when. It never guesses.</p>
       <p>If the desk misses its own deadline, the case moves to one named manager. The return visit is booked only once the repair is done.</p>
       <div class="links"><a class="main" href="prototype.html">Click through it</a></div>

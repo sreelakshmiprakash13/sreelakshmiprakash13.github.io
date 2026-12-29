@@ -101,6 +101,13 @@ body.sc .says.ap{background:#33170F;border-top:2px dashed #FF7559}body.sc .says.
 body.sc .says span,body.sc .slip-foot{color:#BDB5AD}
 body.sc .teamshot img{box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(0,0,0,.6)}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air sc">
@@ -108,13 +115,13 @@ body.sc .teamshot img{box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(0,0,0,.6
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>For Scapia</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Scapia</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Scapia</span></h1>
-        <p class="lede">Some customers have the card in hand while the app still says it’s reviewing them. I prototyped a way for the app to notice, correct itself and point them to the right bank.</p>
-        <p class="move"><b>The number I’d move:</b> cards the app shows correctly within 24 hours of the bank issuing them.</p>
+        <h1>The card has arrived. The app should know</h1>
+        <p class="lede">At least 14 of 334 recent low-star reviews say the bank had approved or issued the card, but the app didn’t show it. A daily check compares the two, and the app corrects itself.</p>
+        <p class="move"><b>My own concept, not affiliated with Scapia.</b></p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
           <a href="../../">My portfolio</a>
@@ -130,12 +137,12 @@ body.sc .teamshot img{box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(0,0,0,.6
         </div></figure>
       </div>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>Based on</b><span>Public reviews, your help pages and one bank’s card terms</span></div>
-      <div><b>Looked at</b><span>28 Dec 2026</span></div>
-      <div><b>What this is</b><span>My own concept work, not affiliated with Scapia or any bank</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>Nothing from the customer. One bank shares a daily status, and the team looks at the gaps.</dd></div>
+      <div><dt>If they ignore it</dt><dd>The app gets corrected anyway.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>An approved card earns nothing until it’s switched on, and one partner bank closes it after 30 days.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on public reviews, help pages and one bank’s card terms, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 

@@ -107,6 +107,13 @@ body.fk .tablewrap td{color:var(--ink)}
 @media (max-width:900px){.two-p{grid-template-columns:1fr 1fr}.two-p>div{grid-column:1/-1}}
 @media (max-width:760px){.proof{order:1;justify-self:center;max-width:340px;margin:6px 0 12px}}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air fk">
@@ -114,24 +121,23 @@ body.fk .tablewrap td{color:var(--ink)}
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>Concept for Flipkart</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Flipkart</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Flipkart</span></h1>
-        <p class="lede"><b>Why did the price drop?</b> You swap an old phone for a new one, and at the door the old one is suddenly worth less. I prototyped one rule for that moment: no proof, no cut. It’s for exchanges without a guaranteed price.</p>
-        <p class="move" style="margin-bottom:10px"><b>My own concept, not affiliated with Flipkart.</b></p>
-        <p class="move"><b>The number I’d move:</b> visits where the price drops, and the exchange still ends well for both sides.</p>
+        <h1>No proof, no price cut</h1>
+        <p class="lede">You swap an old phone, and at the door it’s suddenly worth less. Here, she sees the lowest possible price before the visit, and every cut comes with a photo or a test. It’s for exchanges without a guaranteed price.</p>
+        <p class="move"><b>My own concept, not affiliated with Flipkart.</b></p>
         <div class="links"><a class="main" href="prototype.html">Try the prototype</a><a href="../../">My portfolio</a></div>
       </div>
       <a class="proof" href="prototype.html" aria-label="Open the prototype"><img src="crack.jpg" width="900" height="675" alt="Close photo of a thin crack on the back of a phone, next to a centimetre card"><span class="sc" role="img" aria-label="Price scale from 3,500 to 7,400 rupees. The price at the door is 5,400."><b class="mk">₹5,400 at the door</b><i></i><span><span>Lowest ₹3,500</span><span>Expected ₹7,400</span></span></span></a>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>For</b><span>Exchange and re-commerce product teams in Bengaluru</span></div>
-      <div><b>Based on</b><span>App reviews and public pages</span></div>
-      <div><b>What this is</b><span>A made-up case, not real Flipkart data</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>Nothing if the price holds. A photo or a test only when it drops.</dd></div>
+      <div><dt>If they ignore it</dt><dd>The lowest price still holds, if it’s the right phone and it switches on.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>Fewer exchanges that fall apart at the door, with the new phone in the expert’s hands.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on app reviews and public pages, checked 29 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 
@@ -160,9 +166,10 @@ body.fk .tablewrap td{color:var(--ink)}
     <a href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Phone screen: two things changed your price. A photo of the cracked back beside a size card, and a mic test that failed. Buttons: I agree, and I don’t agree."></a>
     <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: you can still get your new phone. Take it and have the crack checked, keep the old phone, or send the new phone back."></a>
     <div>
+      <p><b>Before the visit,</b> she sees the lowest price and everything that could change it.</p>
       <p><b>If a test failed,</b> it runs once more. When the two results don’t match, the cut comes off.</p>
       <p><b>If the photo doesn’t show the problem,</b> the cut comes off.</p>
-      <p><b>If the photo is clear and she still disagrees,</b> she takes the new phone and pays the difference in the app. Someone new checks the old one. If they can’t confirm the cut, she gets the money back.</p>
+      <p><b>Later, only if many cuts are disputed,</b> she could take the new phone while someone new checks the old one. That step costs money, so it has to earn its place.</p>
       <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
     </div>
   </div>
@@ -173,8 +180,8 @@ body.fk .tablewrap td{color:var(--ink)}
   <h2>My first 6 months</h2>
   <div class="plan">
   <div><span class="when">Months 1–2</span><b>Find out if the cuts are fair</b><ul><li>Go on visits with exchange experts, and sit with support</li><li>Take three months of exchanges without a guaranteed price, and count the drops for each check</li><li>Compare the price at the door with any later grade</li><li>Learn how experts are paid, and who loses money when a cut is wrong</li></ul><p class="done">Done when: we know which checks people disagree on. If two people nearly always give the same answer, we only build the photo and the reason</p></div>
-  <div><span class="when">Months 3–4</span><b>Try it by hand in one city</b><ul><li>Send the photo, the reason and the amount by message</li><li>Run a failed test once more before cutting the price</li><li>Offer a second look for bigger cuts on the outside</li></ul><p class="done">Done when: we can say how many cuts were reversed, and what a second look costs</p></div>
-  <div><span class="when">Months 5–6</span><b>Build the small part, or drop it</b><ul><li>Show the lowest price before the visit</li><li>Put the proof in the customer’s app and the expert’s app</li><li>Pause any cut that keeps getting reversed</li></ul><p class="done">Done when: one city runs without me, or we’ve written down why it didn’t work</p></div>
+  <div><span class="when">Months 3–4</span><b>Try it by hand in one city</b><ul><li>Show the lowest price before the visit</li><li>When the price drops, send the photo or test result, the reason and the amount by message</li><li>Run a failed test once more before cutting the price</li></ul><p class="done">Done when: we can say how many cuts are still disputed once people see the proof</p></div>
+  <div><span class="when">Months 5–6</span><b>Build the small part, or drop it</b><ul><li>Put the lowest price and the proof in the customer’s app and the expert’s app</li><li>Pause any cut that keeps getting reversed</li><li>Try the second look only if many cuts are still disputed</li></ul><p class="done">Done when: one city runs without me, or we’ve written down why it didn’t work</p></div>
   </div>
 </section>
 

@@ -109,6 +109,13 @@ body.my .tablewrap td{color:var(--ink)}
 @media (max-width:900px){.two-p{grid-template-columns:1fr 1fr}.two-p>div{grid-column:1/-1}}
 @media (max-width:760px){.pocket{order:1;justify-self:center;max-width:340px;margin:6px 0 12px}}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air my">
@@ -116,14 +123,13 @@ body.my .tablewrap td{color:var(--ink)}
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>Concept for Myntra</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Myntra</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Myntra</span></h1>
-        <p class="lede">Some returns are refused at the door because the tag is missing or doesn’t match, and the customer says it arrived that way. I prototyped a way to check the packing record first, before anyone has to argue about it.</p>
-        <p class="move" style="margin-bottom:10px"><b>My own concept, not affiliated with Myntra.</b></p>
-        <p class="move"><b>The number I’d move:</b> returns refused for a tag that a person later has to accept.</p>
+        <h1>Before refusing a missing tag, check if one was packed</h1>
+        <p class="lede">At least 28 low-star reviews say an item arrived with no tag, or a broken one, and the return or exchange was then refused. The packing record may already know why. Here, it’s checked at the door by itself.</p>
+        <p class="move"><b>My own concept, not affiliated with Myntra.</b></p>
         <div class="links"><a class="main" href="prototype.html">Try the prototype</a><a href="../../">My portfolio</a></div>
       </div>
       <a class="pocket" href="prototype.html" aria-label="Open the prototype"><svg viewBox="0 0 390 430" role="img" aria-label="Drawing of a jeans pocket with a paper note that says It came like this, and a yellow seal tag with a number that doesn’t match">
@@ -136,12 +142,12 @@ body.my .tablewrap td{color:var(--ink)}
 <g class="tl"><path d="M285 62c-30 40-26 88 6 118" fill="none" stroke="#FFD21F" stroke-width="7" stroke-linecap="round"/><g transform="rotate(8 290 215)"><path d="M212 182h136a26 26 0 010 66H212z" fill="#FFD21F"/><circle cx="352" cy="215" r="7" fill="#27406A"/><text x="224" y="207" font-family="AS,Arial,sans-serif" font-size="15" fill="#14213A">Tag number</text><text x="224" y="236" font-family="AS,Arial,sans-serif" font-weight="800" font-size="27" fill="#14213A">7304 1791</text><path d="M306 241h31" stroke="#B3202C" stroke-width="3.500"/></g></g>
 <g transform="rotate(3 280 350)"><path d="M186 302h184v88H186z" fill="#fff"/><text x="202" y="331" font-family="AS,Arial,sans-serif" font-size="17" fill="#4A5872">Packing record</text><text x="202" y="368" font-family="AS,Arial,sans-serif" font-weight="800" font-size="31" fill="#14213A">7304 1726</text><path d="M296 374h36" stroke="#B3202C" stroke-width="3.500"/></g></svg></a>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>For</b><span>Myntra’s product teams in Bengaluru</span></div>
-      <div><b>Based on</b><span>App reviews, seller guides and Myntra Support’s public posts</span></div>
-      <div><b>What this is</b><span>A made-up case, not real Myntra data</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>Nothing new from the customer. The agent checks the item, and the screen says collect or hold.</dd></div>
+      <div><dt>If they ignore it</dt><dd>The question on arrival is optional. The record is checked anyway.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>Fewer honest returns refused, and fewer arguments left to the agent at the door.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on app reviews, seller guides and Myntra Support’s public posts, checked 29 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 
@@ -166,12 +172,12 @@ body.my .tablewrap td{color:var(--ink)}
   <h2>The prototype</h2>
   <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png"><img src="team.png" alt="Four hang tags on denim show what was known at packing, on arrival, when the return was asked for, and when it was decided. Below, two yellow seal tags show numbers that don’t match."></picture></a><figcaption>A made-up parcel. The number on the tag was packed on another order minutes later, so it’s treated as our mix-up and accepted.</figcaption></figure>
   <div class="two-p">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="The customer’s phone asks: is there a yellow plastic seal tag on your jeans?"></a>
     <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="The pickup agent’s phone says to put the item on hold, take two clear photos, and leave the jeans with the customer"></a>
+    <a href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="The customer’s phone asks: is there a yellow plastic seal tag on your jeans?"></a>
     <div>
-      <p><b>If the packing record has a gap,</b> the app asks one question on arrival. Everyone else is asked only if they start a return.</p>
-      <p><b>At the door,</b> the agent checks the jeans first. Worn jeans are never accepted, whatever the tag says. After that, the agent either collects or puts it on hold.</p>
+      <p><b>At the door,</b> the agent checks the jeans first. Worn jeans are never accepted, whatever the tag says. Then the packing record is checked by itself. If no tag was scanned, the agent’s screen just says “not needed”.</p>
       <p><b>On hold,</b> a person looks at the packing record, her note and the photos, and gives her an answer with a reason.</p>
+      <p><b>An optional extra:</b> where the record has a gap, the app can ask about the tag on arrival. Many people will skip it, so nothing depends on it.</p>
       <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
     </div>
   </div>
@@ -184,7 +190,7 @@ body.my .tablewrap td{color:var(--ink)}
   <div class="plan">
   <div><span class="when">Months 1–2</span><b>Sort the old refusals</b><ul><li>Spend days with pickup agents, a packing floor and support</li><li>Check that refusals, packing records and photos can be matched up</li><li>Take three months of tag refusals in one category, from two cities</li><li>Split them by type of tag, and by scanned, skipped or no record</li></ul><p class="done">Done when: we know how many were our side’s mistake. If it’s hardly any, I’d stop and say so</p></div>
   <div><span class="when">Months 3–4</span><b>Recheck by hand</b><ul><li>Agree the rules with the returns, fraud, seller and legal teams</li><li>In one category, a person rechecks refused returns</li><li>Compare it with a similar category that carries on as usual</li></ul><p class="done">Done when: we can say how many answers changed, and what that cost</p></div>
-  <div><span class="when">Months 5–6</span><b>Build the small part, or drop it</b><ul><li>Show the agent “not needed” when no tag was scanned</li><li>Add the tag question to every return request</li><li>Ask on arrival only where the record has a gap</li></ul><p class="done">Done when: one category runs without me, or we’ve written down why it didn’t work</p></div>
+  <div><span class="when">Months 5–6</span><b>Build the small part, or drop it</b><ul><li>Show the agent “not needed” when no tag was scanned</li><li>Add the tag question to every return request</li><li>Try the arrival question only if the record isn’t enough</li></ul><p class="done">Done when: one category runs without me, or we’ve written down why it didn’t work</p></div>
   </div>
 </section>
 

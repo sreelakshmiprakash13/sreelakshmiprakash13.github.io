@@ -103,6 +103,13 @@ body.te .slip-foot{color:#33435C;background:#fff;border-top:1.5px solid #10203A}
 body.te :is(.fine,.note,.probs dt,.plan .done,.move){font-size:16px}body.te .probs dl{font-size:16px}
 body.te .teamshot img{border-radius:0}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air te">
@@ -110,13 +117,13 @@ body.te .teamshot img{border-radius:0}
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>For Tesco</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Tesco</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Tesco</span></h1>
-        <p class="lede">Personal offers depend on labels about shoppers, like “has a cat”. Labels get old. Food has a use-by date, so I prototyped one for customer labels, checked before the offer goes out.</p>
-        <p class="move"><b>The number I’d move:</b> shoppers shown an offer because of a label that’s still true, without missing the ones who should have had it.</p>
+        <h1>Customer labels need a use-by date</h1>
+        <p class="lede">Someone bought cat food 14 months ago, so she’s still labelled “has a cat” and still gets cat offers. Here, each label gets a date based on how often people buy the product. After that, it drops out by itself.</p>
+        <p class="move"><b>My own concept, not affiliated with Tesco.</b></p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
           <a href="../../">My portfolio</a>
@@ -132,23 +139,23 @@ body.te .teamshot img{border-radius:0}
         </div></figure>
       </div>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>For</b><span>The Data and AI product team in Bengaluru</span></div>
-      <div><b>Based on</b><span>Tesco’s job posts and public pages, and app reviews</span></div>
-      <div><b>What this is</b><span>My own concept work, not affiliated with Tesco</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>Usually nothing. A colleague is asked only when old labels would take out a big share of an audience.</dd></div>
+      <div><dt>If they ignore it</dt><dd>Old labels still drop out.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>The offer budget goes to shoppers who might use it, not to a cat from last year.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on Tesco’s job posts and public pages, and app reviews, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 
 <section>
   <h2>The prototype</h2>
-  <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png" width="716" height="1268"><img src="team.png" alt="A shelf of packs showing 40,000 shoppers with the label Has a cat: 3,000 opted out, 2,000 left out on purpose, 7,000 in doubt because the label is past its date, and 28,000 who get the offer" width="2160" height="967"></picture></a><figcaption>What the colleague sees before sending. One pack is 1,000 shoppers. All the numbers are made up.</figcaption></figure>
+  <figure class="teamshot"><a href="prototype.html"><picture><source media="(max-width:640px)" srcset="team-m.png" width="716" height="1268"><img src="team.png" alt="A shelf of packs showing 40,000 shoppers with the label Has a cat: 3,000 opted out, 2,000 left out on purpose, 7,000 in doubt because the label is past its date, and 28,000 with no doubt" width="2160" height="967"></picture></a><figcaption>One offer, before any label drops out. Of the 7,000 in doubt, 4,000 only just passed their date and stay in. The other 3,000 drop out, so 32,000 get it. One pack is 1,000 shoppers. All the numbers are made up.</figcaption></figure>
   <div class="pshot" style="margin-top:48px">
     <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: a £1 off cat food offer with a Not for me button" width="688" height="1380"></a>
     <div>
-      <p>Before an offer goes out, the colleague sees how many labels came from real purchases, how many are guesses, and when to look again. The date comes from how often people buy the product. Cat food gets 3 months, and compost gets 15, because it’s mostly a spring buy.</p>
-      <p>Every shopper is counted once: opted out, left out on purpose, in doubt, or gets the offer. The screen suggests what to do about the doubtful ones and shows how many shoppers that costs.</p>
+      <p>Every label gets a date. A label just past it stays in, with a doubt noted. A label long past it, or one that was only ever a guess, drops out by itself. The date comes from how often people buy the product. Cat food gets 3 months, and compost gets 15, because it’s mostly a spring buy.</p>
+      <p>The colleague isn’t asked to approve anything on a normal day. The screen speaks up only when old labels would take out a big share of the audience. In the prototype that’s more than 8 in 100, which is my example.</p>
       <p>The answer is saved like a till receipt. So when someone asks why a group got nothing last week, there’s a reply. Later, the shopper can fix a wrong label with one tap.</p>
       <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
     </div>
@@ -204,11 +211,11 @@ body.te .teamshot img{border-radius:0}
     <dt>Your models already care about recent shopping. Why add this?</dt>
     <dd>They may well, and I can’t see that from outside. But a model knowing something is different from a colleague seeing it in time to decide. If month 1 shows the labels are already fresh, I’d drop this.</dd>
     <dt>Won’t this shrink an audience a supplier has paid for?</dt>
-    <dd>It could. So the screen shows how many shoppers each choice costs, and labels just past their date stay in by default, with the doubt noted. Only guesses and labels long past their date are left out unless the colleague says otherwise.</dd>
+    <dd>It could. So the screen shows how many shoppers each choice costs, and labels just past their date stay in, with the doubt noted. Only guesses and labels long past their date drop out, and the colleague is asked first if that’s a big share.</dd>
     <dt>What about personal data?</dt>
     <dd>Colleagues see counts, never names. There would be no labels about health, religion or pregnancy, and none that quietly stand in for them, so things like baby, alcohol and diet need a privacy review first. For UK shoppers, UK data protection law applies. The privacy team would decide how long a “Not for me” is kept.</dd>
     <dt>What would make you stop?</dt>
-    <dd>If few labels are old, if checked offers aren’t used more, or if the check makes sending an offer so slow that people work around it.</dd>
+    <dd>If few labels are old, if checked offers aren’t used more, or if the screen asks so often that people stop reading it.</dd>
   </dl>
 </section>
 

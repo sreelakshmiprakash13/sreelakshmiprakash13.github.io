@@ -106,6 +106,13 @@ body.me :is(.fine,.note,.probs dt,.plan .done,.move,.slip-foot){font-size:17px}b
 body.me .teamshot img{border-radius:0;box-shadow:none}
 body.me .tablewrap td{font-size:18px;color:var(--ink)}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
 </style>
 </head>
 <body class="air me">
@@ -113,14 +120,13 @@ body.me .tablewrap td{font-size:18px;color:var(--ink)}
 <nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
 <main>
 <header class="hero">
-  <span class="tab"><span>Concept for Meesho</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Meesho</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Meesho</span></h1>
-        <p class="lede">A customer asks for a return in time, and the pickup never comes. I prototyped one rule for that: the days we miss, and the days she then waits for us, are added back to her return window.</p>
-        <p class="move" style="margin-bottom:10px"><b>My own concept, not affiliated with Meesho.</b></p>
-        <p class="move"><b>The number I’d move:</b> days from asking for a return to the item being picked up, without the customer having to chase.</p>
+        <h1>If we miss your pickup, you get the days back</h1>
+        <p class="lede">At least 37 low-star reviews describe a return or exchange pickup that never came or kept moving, and the return window is usually 7 days. Here, the days we miss are added back by themselves.</p>
+        <p class="move"><b>My own concept, not affiliated with Meesho.</b></p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
           <a href="../../">My portfolio</a>
@@ -136,12 +142,12 @@ body.me .tablewrap td{font-size:18px;color:var(--ink)}
         </div></figure>
       </div>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>For</b><span>Meesho’s product teams in Bengaluru</span></div>
-      <div><b>Based on</b><span>Meesho’s policy and blog, and app reviews</span></div>
-      <div><b>What this is</b><span>My own concept work, not affiliated with Meesho</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>Nothing from the customer. The team records whose miss it was.</dd></div>
+      <div><dt>If they ignore it</dt><dd>The days are added anyway.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>A late pickup doesn’t turn into a lost customer, and the seller knows when to expect the item.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on Meesho’s policy and blog, and app reviews, checked 29 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 

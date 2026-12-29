@@ -95,6 +95,14 @@ body.ny .air .kpis,body.ny.air .kpis{border-top-color:var(--p)}
 body.ny .plan div,body.ny .probs div,body.ny.air .later,body.ny.air .card,body.ny.air .next a,body.ny.air .tablewrap{border-top-color:var(--ink)}
 body.ny .probs div.top{border-top-color:var(--p)}
 /* BRAND END */
+/* first screen: the idea, then the three questions a busy reader asks */
+.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
+.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
+.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
+.lede+.move{margin-bottom:0}
+@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
+.collage .slip{bottom:auto;top:1%;width:74%}.collage .note-fix{top:24%;bottom:-24%}.collage .slip strong{font-size:18px}
 </style>
 </head>
 <body class="air ny">
@@ -103,13 +111,13 @@ body.ny .probs div.top{border-top-color:var(--p)}
 <main>
 
 <header class="hero">
-  <span class="tab"><span>For Nykaa</span><span>Dec 2026</span></span>
+  <span class="tab"><span>My first 6 months at Nykaa</span><span>Concept</span></span>
   <div class="head">
     <div class="hgrid">
       <div>
-        <h1>What I’d do in my first 6 months at <span class="bn">Nykaa</span></h1>
-        <p class="lede">Sometimes the order and the customer tell different stories. I prototyped a way to question the status on the order itself and get an answer by a set time.</p>
-        <p class="move"><b>The number I’d move:</b> orders delivered and confirmed within 48 hours of a failed first attempt.</p>
+        <h1>When a delivery fails, ask the customer too</h1>
+        <p class="lede">The courier writes “customer unavailable”. In at least 52 recent one-star reviews, the customer says nobody really came or called. So the failed-delivery message asks one thing: did anyone come?</p>
+        <p class="move"><b>My own concept, not affiliated with Nykaa.</b></p>
         <div class="links">
           <a class="main" href="prototype.html">Try the prototype</a>
           <a href="../../">My portfolio</a>
@@ -117,7 +125,7 @@ body.ny .probs div.top{border-top-color:var(--p)}
       </div>
       <div class="collage">
         <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M70 232 C 108 244, 142 262, 180 290 M163 278 L182 292 L160 297"/></svg></div>
-        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype order page: a failed delivery marked customer unavailable, with a This isn’t right button under it" width="672" height="1426"></a>
+        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype order page: a failed delivery marked customer unavailable, and the question: did anyone come?" width="672" height="1426"></a>
         <figure class="slip">
           <div class="slip-card">
             <div class="slip-two">
@@ -129,12 +137,12 @@ body.ny .probs div.top{border-top-color:var(--p)}
         </figure>
       </div>
     </div>
-    <div class="meta">
-      <div><b>From</b><span>Sreelakshmi Prakash</span></div>
-      <div><b>Based on</b><span>Public reviews, help pages and two of my own orders</span></div>
-      <div><b>Looked at</b><span>27 Dec 2026</span></div>
-      <div><b>What this is</b><span>My own concept work, not affiliated with Nykaa</span></div>
-    </div>
+    <dl class="why3">
+      <div><dt>What it asks of people</dt><dd>One yes or no, inside the failed-delivery message.</dd></div>
+      <div><dt>If they ignore it</dt><dd>Nothing breaks. The order carries on as it does today.</dd></div>
+      <div><dt>Why it’s worth it</dt><dd>An order she still wants doesn’t get sent back because of one wrong record.</dd></div>
+    </dl>
+    <p class="by">By Sreelakshmi Prakash. Based on public reviews, help pages and two of my own orders, checked 27 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
   </div>
 </header>
 
@@ -200,7 +208,7 @@ body.ny .probs div.top{border-top-color:var(--p)}
   <div class="tablewrap wide"><table>
     <thead><tr><th>Idea</th><th>Impact</th><th>Effort</th><th>How sure I am</th></tr></thead>
     <tbody>
-      <tr class="pick"><td>Let customers question a status, and answer by a set time</td><td data-l="Impact">High for the people it affects</td><td data-l="Effort">Medium: needs courier records and people to check cases</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
+      <tr class="pick"><td>Ask “Did anyone come?” in the failed-delivery message, and answer by a set time</td><td data-l="Impact">High for the people it affects</td><td data-l="Effort">Medium: needs courier records and people to check cases</td><td data-l="How sure I am">Medium: the pattern is clear, the size isn’t</td></tr>
       <tr><td>One message when a date moves: the new date, the reason and the choices</td><td data-l="Impact">Medium: explains the delay but doesn’t remove it</td><td data-l="Effort">Low</td><td data-l="How sure I am">Medium</td></tr>
       <tr><td>Show why a return was refused, and let the customer add proof once</td><td data-l="Impact">Medium</td><td data-l="Effort">Medium: depends on return rules I can’t see</td><td data-l="How sure I am">Low</td></tr>
     </tbody>
@@ -213,7 +221,7 @@ body.ny .probs div.top{border-top-color:var(--p)}
   <div class="pshot">
     <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen showing what the courier recorded, what the customer said, and a choice of new delivery times" width="672" height="1426"></a>
     <div>
-      <p>The customer taps “This isn’t right” under the status and picks what happened. The app promises not to send the order back while it’s checked, lets them pick a new slot, and gives a time for the answer.</p>
+      <p>When a delivery fails, the message asks one thing: did anyone come? “Yes” is a simple rebooking. “No” means the order isn’t sent back while it’s checked. She picks a new slot and gets a time for the answer. She doesn’t have to find a button or explain it in a chat.</p>
       <p>Call, location and OTP records decide how fast a case is checked and who checks it. They never decide who is right, because being near an address isn’t the same as being at the door. A person makes that call, and any refund.</p>
       <p>You can change the courier’s record and watch the answer change. A second tab shows what the post-order team would see.</p>
       <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
@@ -240,7 +248,7 @@ body.ny .probs div.top{border-top-color:var(--p)}
       <span class="when">Months 3–4</span>
       <b>Test it with customers</b>
       <ul>
-        <li>Launch “This isn’t right” for failed deliveries in one city</li>
+        <li>Add “Did anyone come?” to the failed-delivery message in one city</li>
         <li>Agree with couriers what proof is shared, and how fast</li>
         <li>Try one clear message when a delivery date moves</li>
       </ul>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Nykaa concept: “This isn’t right” | Sreelakshmi Prakash</title>
+<title>Nykaa concept: did anyone come? | Sreelakshmi Prakash</title>
 <meta name="description" content="A concept for Nykaa: let customers question a wrong delivery status on the order itself and get an answer by a set time.">
 <style>
 @font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -142,12 +142,13 @@ footer{margin-top:32px;font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.app.enter>*,.app.enter .slip,.app.enter .tl li.next{animation:none}}
 @media(max-width:1000px){.stage{grid-template-columns:336px minmax(0,1fr)}.phone{grid-row:1/3}.ctl{grid-column:2}.why{grid-column:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}.stage>*{grid-column:1!important;grid-row:auto!important}.phone{justify-self:center;order:0}.why{order:1}.ctl{order:2}.grid,.bars{grid-template-columns:minmax(0,1fr)}.meter.m{display:none}th:nth-child(3),td:nth-child(3){display:none}td button{white-space:nowrap}th,td{padding:0 5px;font-size:14px}}
+.q1{margin-top:12px;padding:10px}.q1 b{display:block;margin-bottom:2px}.q1 .line{width:100%;margin-top:8px}.q1 .txt{width:100%}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1>“This isn’t right”</h1><p>When the order status and the customer disagree, keep the order moving, check the record and answer by a set time.</p></div>
+  <div><h1>Did anyone come?</h1><p>When a delivery fails, the message asks the customer. If the two stories don’t match, the order keeps moving while a person checks.</p></div>
   <a href="./">Back to the plan</a>
 </header>
 <div class="tabs" role="tablist">
@@ -187,7 +188,7 @@ footer{margin-top:32px;font-size:14px;color:var(--soft)}
     </div>
     <div class="exp">
       <h2>Is it working?</h2>
-      <p>Orders with a failed first attempt are split at random: half see “This isn’t right”, half see today’s screen. Every one of them is compared, not only people who tap, and an order that is cancelled or sent back counts as a miss.</p>
+      <p>Orders with a failed first attempt are split at random: half get the question, half see today’s screen. Every one of them is compared, not only people who tap, and an order that is cancelled or sent back counts as a miss.</p>
       <div class="bars" id="bars"></div>
     </div>
   </div>
@@ -240,9 +241,9 @@ function render(){
  if(d&&d.h.indexOf('10 am to 1 pm')>-1){d.slot=1;d.h=d.h.replace('10 am to 1 pm',S.slot);d.after=[d.after[0],d.after[1].replace('10 am to 1 pm',S.slot)]}
  $('navt').textContent=[k.nav,'This isn’t right','What we found',k.nav][S.step];
  $('back').style.visibility=S.step?'visible':'hidden';
- if(S.step===0){var last=k.tl[k.tl.length-1];h=head(k)+tl(k.tl.slice(0,-1))+'<div class="scard'+(last[0]==='bad'?'':' done')+'"><b>'+last[1]+'</b><span>'+last[2]+'</span><button class="line new" data-a="go">This isn’t right</button></div>'+ADDR+'<div class="foot"><button class="cta" data-a="noop">'+k.other+'</button></div>';
-  t='The customer can question the status';p='The button sits next to the status it questions, so nobody has to explain the order from scratch in a chat.';
-  tr=['Shown only when the latest status is a failed attempt, delivered, or a failed pickup.','The usual next step stays at the bottom for customers who agree with the status. It works as it does today, so this demo doesn’t follow it.']}
+ if(S.step===0){var last=k.tl[k.tl.length-1];h=head(k)+tl(k.tl.slice(0,-1))+'<div class="scard'+(last[0]==='bad'?'':' done')+'"><b>'+last[1]+'</b><span>'+last[2]+'</span>'+(S.k==='delivered'?'<button class="line new" data-a="go">This isn’t right</button>':'<div class="new q1"><b>Did anyone come?</b><button class="line" data-now="out">Yes, I missed it</button><button class="line" data-now="no">No, nobody came</button><button class="txt" data-a="go">Something else</button></div>')+'</div>'+ADDR+'<div class="foot"><button class="cta" data-a="noop">'+k.other+'</button></div>';
+  if(S.k==='delivered'){t='The customer can question the status';p='The button sits next to the status it questions, so nobody has to explain the order from scratch in a chat.'}else{t='One question, asked at the right moment';p='The message about the failed delivery asks one thing. She doesn’t have to find a button, open a chat or explain the order.'}
+  tr=[S.k==='delivered'?'Shown only when the latest status is a failed attempt, delivered, or a failed pickup.':'<b>If she doesn’t answer:</b> nothing breaks. The order carries on as it does today.','The usual next step stays at the bottom for customers who agree with the status. It works as it does today, so this demo doesn’t follow it.']}
  if(S.step===1){h='<h3>'+k.q+'</h3><p>Pick the closest one. We’ll check it against the courier’s record of this delivery.</p><div class="new">'+k.a.map(function(a){return'<button class="pick" data-ans="'+a[0]+'" aria-pressed="'+(S.ans===a[0])+'">'+a[1]+'</button>'}).join('')+'</div><div class="foot"><button class="cta" data-a="go" '+(S.ans?'':'disabled style="opacity:.45"')+'>Check my order</button></div>';
   t='One tap, in the customer’s words';p='Each answer leads somewhere different. “I was out” is just a rebooking. “Nobody came” starts a check.';
   tr=['No photo or call recording is asked for at this point, and the team’s view shows totals, not customer details.','The answer is saved in a fixed list, so it can be counted by courier and area.']}
@@ -269,9 +270,10 @@ $('controls').addEventListener('click',function(e){var b=e.target.closest('butto
  render();$('controls').querySelector(q).focus()});
 $('app').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;
  if(b.dataset.slot){S.slot=b.dataset.slot;render();var f=$('app').querySelector('[data-slot="'+S.slot+'"]');if(f)f.focus();return}
- if(b.dataset.ans){S.ans=b.dataset.ans;S.person=0}
- else if(a==='noop'){$('wp').textContent='That’s today’s path, left as it is. Tap “This isn’t right” to follow the new one.';return}else if(a==='go')S.step++;else if(a==='person')S.person=1;else if(a==='reset'){S.step=0;S.ans=null;S.person=0;S.slot=SL[0]}else return;render()});
-$('back').onclick=function(){if(S.step){S.step--;render()}};
+ if(b.dataset.now){S.ans=b.dataset.now;S.person=0;S.step=2}
+ else if(b.dataset.ans){S.ans=b.dataset.ans;S.person=0}
+ else if(a==='noop'){$('wp').textContent='That’s today’s path, left as it is. Answer the question above to follow the new one.';return}else if(a==='go')S.step++;else if(a==='person')S.person=1;else if(a==='reset'){S.step=0;S.ans=null;S.person=0;S.slot=SL[0]}else return;render()});
+$('back').onclick=function(){if(S.step){S.step=S.step===2&&S.k!=='delivered'&&(S.ans==='no'||S.ans==='out')?0:S.step-1;render()}};
 [['t1','cust','t2','team'],['t2','team','t1','cust']].forEach(function(x){$(x[0]).onclick=function(){$(x[1]).hidden=false;$(x[3]).hidden=true;$(x[0]).setAttribute('aria-selected','true');$(x[2]).setAttribute('aria-selected','false')}});
 /* team view: sample data, totals always add up from the areas */
 var D={'Courier A':[['102',310,41,29],['034',420,28,12],['076',265,17,6]],'Courier B':[['068',505,22,7],['102',380,19,5],['043',290,11,3]],'Courier C':[['037',240,30,21],['100',330,24,13],['034',210,12,5]]},sel='Courier A',asked={};
