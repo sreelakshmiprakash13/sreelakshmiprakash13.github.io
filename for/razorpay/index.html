@@ -4,234 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Razorpay: my first 6 months · Sreelakshmi Prakash</title>
+<title>My first 6 months at Razorpay · Sreelakshmi Prakash</title>
 <meta name="description" content="What I’d work on in my first 6 months at Razorpay, with one problem found in the product and a prototype of the fix.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../../case/case.css">
+
 <style>
 @font-face{font-family:Tasa;src:url(fonts/tasa.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Tasa;src:url(fonts/rupee.woff2) format("woff2");font-weight:400 800;unicode-range:U+20B9}
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px}
-.plan div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.plan b{display:block;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
-.plan .when{display:block;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
-.plan ul{margin:12px 0 0;font-size:16px}
-.plan .done{font-size:15px;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,48px);margin-top:32px;counter-reset:p}
-.probs div{border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
-.probs div.top{border-top:3px solid var(--c)}
-.probs b{display:block;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
-.probs dl{margin:0;font-size:15px}
-.probs dt{font-weight:600;color:var(--muted);font-size:13px;margin-top:10px}
-.probs dd{margin:2px 0 0}
-.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
-.measure div{padding:20px 24px 24px 0;min-width:0}
-.measure div+div{border-left:1px solid var(--line);padding-left:24px}
-.measure .lbl{margin-bottom:8px}
-.measure p{margin:0;font-size:17px;line-height:1.45}
-.proto{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:32px}
-.proto img{max-width:260px;width:100%;border-radius:26px;border:3px solid var(--ink);box-shadow:0 12px 26px var(--shadow)}
-.proto img{border:0!important;border-radius:33px!important}
-.asks{margin:32px 0 0}.asks dt{font-weight:600;font-size:18px;border-top:1px solid var(--line);padding-top:18px}.asks dd{margin:6px 0 22px;max-width:44em}
-.fine{font-size:14px;color:var(--muted);max-width:44em}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:32px}
-.hgrid h1{font-size:clamp(34px,4.2vw,52px)}
-.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:0 0 12px;max-width:34em}
-.move{font-size:15px;color:var(--muted);margin:0;max-width:40em}
-.move b{color:var(--ink);font-weight:600}
-.collage{position:relative;margin:0;padding:0;width:100%;max-width:380px;aspect-ratio:380/560;justify-self:end}
-.collage .ph{position:absolute;right:0;top:0;width:60%;transform:rotate(2.5deg);border-radius:24px}
-.collage .ph img{width:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
-.collage .slip{position:absolute;left:0;bottom:0;width:82%;transform:rotate(-3deg);filter:drop-shadow(0 14px 22px var(--shadow))}
-.collage .slip strong{font-size:clamp(19px,2vw,24px)}
-.slip{margin:0;padding:0}
-.note-fix{position:absolute;inset:0;pointer-events:none;z-index:3}
-.note-fix span{position:absolute;left:4%;top:19%;font-family:var(--sig);font-size:clamp(34px,3.6vw,44px);line-height:1;color:var(--c);transform:rotate(-8deg)}
-.note-fix svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.note-fix path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.collage .slip{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
-.collage:hover .slip{transform:rotate(-1.5deg) translateY(-6px);filter:drop-shadow(0 20px 26px var(--shadow))}
-@keyframes ph-in{from{opacity:0;transform:translateY(24px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
-@keyframes slip-in{from{opacity:0;transform:translate(-14px,-34px) rotate(-9deg)}to{opacity:1;transform:rotate(-3deg)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){
-  .collage .ph{animation:ph-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .collage .slip{animation:slip-in .6s cubic-bezier(.2,.8,.25,1.05) .45s both}
-  .note-fix path{stroke-dasharray:1;animation:draw .7s ease-out 1.05s both}
-  .note-fix span{animation:fade .5s ease 1s both}
-}
-.slip-card{background:var(--bg,#fff);background:#fff;color:#15241A;border:1.5px solid #15241A;padding:18px 0 16px}
-.slip small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.slip strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.slip-foot{margin:14px 0 0;padding:0 18px;font-size:14px;line-height:1.4;color:#506055;max-width:none}
-.air .kpis.stats{margin-top:clamp(56px,8vw,88px)}
-.stats .kpi b{color:var(--c)}
-.pshot{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
-.pshot a{display:block;border-radius:28px}
-.pshot img{width:100%;filter:drop-shadow(0 14px 22px var(--shadow))}
-.pshot p:last-child{margin-bottom:0}
-.air .teamshot{margin-top:40px}
-.teamshot img{border-radius:12px;box-shadow:0 12px 28px var(--shadow)}
-@media (max-width:640px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%;min-width:0!important}.tablewrap{overflow:visible}.tablewrap thead{display:none}.tablewrap tr{border-top:1px solid var(--line);padding:14px 0}.tablewrap td{border:0!important;padding:2px 0!important;background:none!important}.tablewrap td:first-child{font-weight:600}.tablewrap .pick{padding:14px!important;background:var(--cs)}.tablewrap td[data-l]:before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
-@media (max-width:760px){.plan,.probs,.proto{grid-template-columns:minmax(0,1fr);row-gap:32px}
-  .measure{grid-template-columns:minmax(0,1fr)}.measure div{padding:20px 0}.measure div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
-@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:16px}.hgrid>div:first-child{display:contents}.hgrid h1{order:0;margin:0}.collage{order:1;justify-self:center;max-width:360px;margin:8px 0 12px}.lede{order:2;margin:0}.move{order:3}.hgrid .links{order:4;margin-top:8px}.pshot{grid-template-columns:minmax(0,1fr)}.pshot a{max-width:220px}}
-.collage .slip-card{border-radius:16px;padding:0;overflow:hidden;color:#3B0F2B;border-color:#3B0F2B}
-.says{padding:14px 18px 13px}.says span{display:block;font-size:14px;line-height:1.3}.says b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,2.3vw,27px);letter-spacing:-.02em;line-height:1.15}
-.says.bk{background:#CFE9DC}.says.ap{background:#F3C6D3;border-top:2px dashed #C2183F}
-.slip-foot{color:#74485F;padding:12px 18px 14px;margin:0}
-@media (max-width:420px){.says{padding:11px 14px}.says b{font-size:21px}.slip-foot{font-size:13px;padding:10px 14px 12px}}
-/* BRAND START */
-body.rz{--bg:#F0F5FC;--paper:#FFFFFF;--ink:#0B1D3A;--muted:#50607A;--line:#D3DEEC;--shadow:rgba(15,45,95,.16);--p:#0D5BD8;--c:#0D5BD8;--cs:#DCE9FC;--on-proj:#FFFFFF;--on-accent:#FFFFFF;--display:Tasa,system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.rz{--bg:#0A1424;--paper:#121F35;--ink:#EAF1FB;--muted:#A9B8CD;--line:#243550;--shadow:rgba(0,0,0,.55);--p:#4C8DF5;--c:#7FB0FF;--cs:#152A4A;--on-proj:#FFFFFF;--on-accent:#0A1424}}
-:root[data-theme="dark"] body.rz{--bg:#0A1424;--paper:#121F35;--ink:#EAF1FB;--muted:#A9B8CD;--line:#243550;--shadow:rgba(0,0,0,.55);--p:#4C8DF5;--c:#7FB0FF;--cs:#152A4A;--on-proj:#FFFFFF;--on-accent:#0A1424}
-/* a shop with its shutter down: steel, painted marigold sign, Razorpay blue */
-body.rz :is(.head h1,h2,.plan b,.probs b,.kpi b,.slip strong,.next a b,.says b){font-weight:700;letter-spacing:-.035em}
-body.rz .head h1{line-height:1.02}
-body.rz .bn{color:var(--c)}
-body.rz .tab{background:#FFC21A;color:#3A0F22}
-body.rz .head{border-top:0;position:relative;overflow:hidden}
-body.rz .head:before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(180deg,#93A8C2 0 4px,#7C93B0 4px 5.5px);border-bottom:4px solid #4C6078}
-body.rz .head>.hgrid{padding-top:14px}
-body.rz .plan div,body.rz .probs div,body.rz.air .kpis,body.rz.air .later,body.rz.air .card,body.rz.air .next a,body.rz.air .tablewrap,body.rz .measure{border-top-color:var(--ink)}
-body.rz .collage .slip-card{color:#0B1D3A;border-color:#0B1D3A;background:#fff}
-body.rz .says.bk{background:#FFE9A8}
-body.rz .says.ap{background:#FCE0D9;border-top:2px dashed #8A2412}
-body.rz .slip-foot{color:#50607A}
-/* BRAND END */
-/* first screen: the idea, then the three questions a busy reader asks */
-.air .hero{padding-top:12px}.head .hgrid{margin-bottom:22px}.hgrid .collage{width:380px;max-width:none;zoom:.82}.hgrid :is(.pocket,.carton,.proof){max-width:350px}.head{padding-bottom:26px}.hgrid h1{font-size:clamp(33px,4vw,50px)}
-.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin:0}
-.why3 dt{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}.why3 dd{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink)}
-.by{font-size:16px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:80ch}
-.lede+.move{margin-bottom:0}
-@media (max-width:760px){.hgrid .collage{width:100%;max-width:350px;zoom:1}.why3{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid .lede{order:1;margin:0}.hgrid .move{order:1}.hgrid :is(.collage,.pocket,.carton,.proof){order:3}.hgrid .links{order:2;margin-top:4px}}
+@font-face{font-family:Body;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/rupee.woff2) format("woff2");font-weight:100 900;unicode-range:U+20B9}
+@font-face{font-family:Sign;src:url(fonts/baloo.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--bg:#F0F5FC;--paper:#FCFDFF;--ink:#0B1D3A;--mut:#4B5B75;--line:#CEDAEA;--sh:rgba(5,25,70,.34);--band:#DEE9FA;--hot:#0B4FBE;--act:#0D5BD8;--act2:#0A47AA;--on-act:#FCFDFF;--top:#0D5BD8;--top2:#0A47AA;--on-top:#FCFDFF;--ring:#0B4FBE;--ring-top:#FFC21A;--why:#0B1D3A;--on-why:#FCFDFF;--me:#0B1D3A;--on-me:#FCFDFF;--rule-me:#546A8E;--pick:#0D5BD8;--on-pick:#FCFDFF;--sign:#FFC21A;--signink:#3A0F22;--steel:#93A8C2;--steel2:#7489A6;--no:#A4262C;--wait:#875100;--r:999px;--rp:16px;--dw:700;--d:Tasa,system-ui,sans-serif;--b:Body,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scrollbar-color:var(--act) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--b);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--act);color:var(--on-act)}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:4px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:var(--dw);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(36px,4.8vw,62px);line-height:1.06}h3{font-size:clamp(23px,2.2vw,29px);line-height:1.18}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}ul{padding-left:20px;margin:0}li{margin:0 0 8px}dl,dd,figure{margin:0}
+.top{background:var(--top);color:var(--on-top);--ring:var(--ring-top)}
+.fold{display:flex;flex-direction:column;min-height:clamp(600px,calc(100svh - 56px),880px)}
+nav{display:flex;align-items:baseline;gap:8px 28px;padding:20px 0;font-size:16px;font-weight:600}nav a,nav span{white-space:nowrap;text-decoration:none}nav span{font-weight:400;margin-right:auto}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding:0 0 32px}
+.lede{font-size:clamp(18px,1.55vw,20px);line-height:1.5;margin:20px 0 8px;max-width:52ch}
+.own{font-size:16px;font-weight:600;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;text-decoration:none;font:700 17px/1.2 var(--b);padding:0 24px;border-radius:var(--r);background:var(--act);color:var(--on-act);transition:background-color .15s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--act2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:none;color:var(--on-top);box-shadow:inset 0 0 0 2px var(--on-top)}.btn.o:hover{background:var(--top2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:600 16px/1.2 var(--b);min-height:44px;padding:0 16px;border-radius:var(--r);border:2px solid var(--act);background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),transform .1s var(--ease)}.seg button:hover{background:var(--bg)}.seg button:active{transform:translateY(1px)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--why);color:var(--on-why);padding:24px max(24px,calc(50% - 590px));gap:0 clamp(32px,6vw,84px)}
+.why dt{font:var(--dw) 21px/1.25 var(--d)}.why dd{font-size:17px;line-height:1.42;margin-top:4px}
+.by{padding:20px 0 0}.by p{font-size:16px;color:var(--mut);margin:0}
+section{padding:clamp(72px,9vw,128px) 0 0}
+.note{font-size:16px;color:var(--mut);margin:20px 0 0}
+h2+p{margin-top:20px}
+.figs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);align-items:end;margin:40px 0 0}
+.figs p{margin:0;max-width:32ch;line-height:1.42}.figs b{display:block;font:var(--dw) 72px/1 var(--d);font-variant-numeric:tabular-nums;margin:0 0 8px}.figs p:first-child b{font-size:clamp(116px,14vw,190px);line-height:.92;color:var(--hot)}
+table{border-collapse:collapse;width:100%;margin-top:36px}th{text-align:left;font-size:16px;color:var(--mut);font-weight:600;padding:0 24px 12px 0}td{padding:16px 24px 16px 0;vertical-align:top;border-top:1px solid var(--line);font-size:17px;line-height:1.42}td:first-child{font-weight:600;width:25%}td:last-child{width:30%}
+td a,.note a{text-underline-offset:3px;text-decoration-thickness:1px}
+.band{background:var(--band);margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) 0}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,300px);gap:40px clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.prog img{width:100%;filter:drop-shadow(0 20px 28px var(--sh))}.prog a.im{display:block}.prog p{font-size:18px}.prog .btn{margin-top:8px}
+.prog figcaption{font-size:16px;line-height:1.4;color:var(--mut);margin-top:20px}
+.pb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(32px,6vw,84px);margin-top:40px}.pb article{align-self:start;background:var(--pick);color:var(--on-pick);padding:clamp(24px,3.2vw,40px);border-radius:var(--rp)}.pb article h3{font-size:clamp(27px,3vw,40px);line-height:1.1;margin-bottom:20px}.pb dt{font-weight:700;font-size:16px}.pb dd{font-size:18px;line-height:1.48;margin-bottom:12px}.pb aside>div{padding:0 0 20px}.pb aside>div+div{border-top:1px solid var(--line);padding-top:24px}.pb aside h3{margin-bottom:12px}.pb aside dt{color:var(--mut)}.pb aside dd{font-size:17px;margin-bottom:8px}
+.what{margin-top:clamp(48px,6vw,72px)}.what .cap,.fine{font-size:16px;color:var(--mut);margin:16px 0 0}
+.pl{margin-top:40px}.pl .m{color:var(--hot)}.pl h3{margin:0 0 16px}.pl ul{font-size:17px}.pl .dn{font-size:17px;font-weight:600;margin:16px 0 0}
+.pl.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(32px,6vw,84px)}
+.pl.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.pl.rows h3,.pl.rows .dn{margin:0}
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,6vw,84px);margin-top:36px}.ms b{display:block;font-size:17px;color:var(--hot)}.ms .big{font:var(--dw) clamp(25px,2.8vw,37px)/1.22 var(--d);max-width:none;margin:0}.ms .big b{font:700 17px/1.4 var(--b);margin-bottom:4px}.ms .sm p{margin:0 0 20px}.ms span{display:block}.ms span::first-letter{text-transform:uppercase}
+.qa{margin-top:40px}.qa div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px clamp(32px,6vw,84px);padding:28px 0;border-top:1px solid var(--line)}.qa dt{font:var(--dw) clamp(22px,2.1vw,27px)/1.2 var(--d)}.qa dd{font-size:18px}
+.me{background:var(--me);color:var(--on-me);--ring:var(--on-me);margin-top:clamp(72px,9vw,128px);padding:clamp(60px,8vw,112px) 0}
+.me .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,84px)}.me p{font-size:20px}.me h2+div p:first-child{margin-top:0}.me .btns{margin-top:28px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}.nx a{text-decoration:none;border-top:1px solid var(--rule-me);padding-top:16px}.nx b{font:var(--dw) 21px/1.25 var(--d);display:block}.nx span{font-size:16px;display:block;margin-top:4px}.nx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{font-size:16px;color:var(--mut);padding:28px 0 48px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1040px){.prog{grid-template-columns:minmax(0,300px) minmax(0,300px);justify-content:center}.prog .tx{grid-column:1/-1}}
+@media (max-width:820px){.w{width:calc(100% - 36px)}body{font-size:17px}.fold{min-height:0}
+.hero,.figs,.pb,.ms,.me .w,.nx,.pl.cols,.pl.rows>div,.qa div{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding-bottom:32px}
+.why{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline:18px}
+table,tbody,tr,td{display:block;width:100%!important}thead{display:none}tr{border-top:1px solid var(--line);padding:16px 0}td{border:0;padding:4px 0}td[data-l]:before{content:attr(data-l) ": ";color:var(--mut)}}
+@media (max-width:640px){nav{padding:12px 0;gap:0 12px;font-size:14.5px;display:grid;grid-template-columns:1fr auto auto}nav span{grid-column:1/-1;grid-row:2}.hero{padding-top:8px;gap:20px}.lede{font-size:17px;line-height:1.42;margin:12px 0 8px}.own{font-size:15px;margin-bottom:16px}.btn{padding:0 20px;font-size:16px;min-height:44px}.prog{grid-template-columns:minmax(0,1fr)}.prog a.im,.prog figure{max-width:300px;margin-inline:auto}}
+@media (max-width:359px){nav{grid-template-columns:auto 1fr;gap:4px 16px}nav a:first-child,nav span{grid-column:1/-1;grid-row:auto}}
+body{font-size:17.5px}h1{font-size:clamp(44px,5.1vw,68px);line-height:1;letter-spacing:-.04em}h2{letter-spacing:-.035em}h3,.why dt,.qa dt,.nx b,.ms .big{letter-spacing:-.02em}
+.top .btn:not(.o){background:var(--sign);color:var(--signink)}.top .btn:not(.o):hover{background:var(--paper)}
+/* a shop front: the shutter lifts only as far as the answer allows */
+.shop{width:100%;max-width:500px;justify-self:end;color:var(--ink);--ring:var(--ink)}
+.asks2{margin-bottom:16px;color:var(--on-top);--ring:var(--sign)}.asks2 p{font:700 22px/1.2 var(--d);margin:0 0 12px}
+.asks2 .seg button{border-color:var(--on-top);background:var(--top);color:var(--on-top)}.asks2 .seg button:hover{background:var(--top2)}.asks2 .seg button[aria-pressed=true]{background:var(--on-top);color:var(--hot)}
+.front{background:var(--paper);border-radius:8px;overflow:hidden;box-shadow:0 28px 40px -12px var(--sh)}
+.sg{background:var(--sign);color:var(--signink);font:700 27px/1.1 Sign,var(--d);padding:14px 24px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sg span{font:600 16px/1.2 var(--b)}
+.bay{position:relative;height:88px;overflow:hidden;background:var(--signink)}
+.sht{position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--steel) 0 9px,var(--steel2) 9px 11px);border-bottom:8px solid var(--ink);transition:transform .5s var(--ease)}
+.bay p{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-weight:600;color:var(--sign);max-width:none}
+.shop[data-v=go] .sht{transform:translateY(-52%)}.shop[data-v=lic] .sht{transform:translateY(-52%)}
+.say{padding:20px 24px 24px}.say strong{display:block;font:700 27px/1.14 var(--d);letter-spacing:-.025em;min-height:2.28em}.say>p{margin:8px 0 16px;font-size:17px;line-height:1.42;min-height:2.84em}
+.shop[data-v=no] strong{color:var(--no)}.shop[data-v=go] strong,.shop[data-v=lic] strong{color:var(--ink)}
+.say dl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);gap:0 20px;padding-top:12px}.say dt{font-size:16px;color:var(--mut)}.say dd{font-weight:700;font-size:18px}
+.me .btn{background:var(--sign);color:var(--signink)}.me .btn:hover{background:var(--paper)}
+@media (max-width:820px){.shop{justify-self:stretch;max-width:none}}
+@media (max-width:640px){h1{font-size:41px}.asks2{margin-bottom:12px}.asks2 p{font-size:19px;margin-bottom:8px}.asks2 .seg button{padding:0 14px;font-size:15px}.sg{padding:10px 16px 4px;font-size:22px}.sg span{font-size:15px}.bay{height:60px}.bay p{font-size:15px;bottom:2px}.say{padding:12px 16px 14px}.say strong{font-size:22px}.say>p{font-size:16px;margin:4px 0 8px}.say dl{padding-top:8px}.say dt{font-size:15px}.say dd{font-size:16.5px}}
+
 </style>
 </head>
-<body class="air rz">
-<div class="wrap">
-<nav><a href="../../">Sreelakshmi Prakash</a><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
-<main>
-<header class="hero">
-  <span class="tab"><span>My first 6 months at Razorpay</span><span>Concept</span></span>
-  <div class="head">
-    <div class="hgrid">
-      <div>
-        <h1>Say “we can’t support this” before taking the fee</h1>
-        <p class="lede">Some small businesses pay for KYC, and only then hear that Razorpay can’t support what they sell. Here, that question comes first, before any fee or ID.</p>
-        <p class="move"><b>My own concept, not affiliated with Razorpay.</b></p>
-        <div class="links">
-          <a class="main" href="prototype.html">Try the prototype</a>
-          <a href="../../">My portfolio</a>
-        </div>
-      </div>
-      <div class="collage">
-        <div class="note-fix" aria-hidden="true"><span>my fix</span><svg viewBox="0 0 380 560" preserveAspectRatio="none"><path pathLength="1" d="M74 160 C 104 166, 134 178, 168 200 M151 189 L170 202 L148 206"/></svg></div>
-        <a class="ph" href="prototype.html" aria-label="Open the prototype"><img src="order.png" alt="Prototype screen: you’re not approved, we still need to check 3 things, with what the fee pays for and what happens if the answer is no" width="688" height="1448"></a>
-        <figure class="slip"><div class="slip-card">
-          <div class="says bk"><span>First</span><b>The shop pays for KYC</b></div>
-          <div class="says ap"><span>Then it hears</span><b>“Not supported”</b></div>
-          <p class="slip-foot">How some reviewers describe it. The answer comes last.</p>
-        </div></figure>
-      </div>
-    </div>
-    <dl class="why3">
-      <div><dt>What it asks of people</dt><dd>One question the shop answers anyway, moved to the start.</dd></div>
-      <div><dt>If they ignore it</dt><dd>They can’t miss it, because sign-up already needs the answer.</dd></div>
-      <div><dt>Why it’s worth it</dt><dd>Less time spent checking shops that were always going to be turned down, and nobody pays to hear “no”.</dd></div>
-    </dl>
-    <p class="by">By Sreelakshmi Prakash. Based on public reviews, Razorpay’s help pages and terms, and RBI’s rules, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p>
-  </div>
-</header>
-
-<section>
-  <h2>The prototype</h2>
-  <div class="pshot">
-    <a href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" alt="Phone screen: we can’t take payments for tobacco or hookah. You haven’t paid, and you haven’t shared any ID." width="688" height="1448"></a>
-    <div>
-      <p>Three small shops sign up. The candle shop can go ahead. The baker is told which food licence she needs before she pays. The hookah shop hears “we can’t support this” while it has still paid nothing and shared no ID.</p>
-      <p>The shop’s shutter only goes all the way up when every check is done. Until then the screen says “you’re not approved”, and what the fee does and doesn’t buy.</p>
-      <p>Then play the reviewer: tick what’s wrong and watch what the shop sees. Ordinary mistakes get an exact reason. A fraud or risk check gets a general one, so nobody learns how to beat it.</p>
-      <div class="links"><a class="main" href="prototype.html">Click through it</a></div>
-    </div>
-  </div>
-  <figure class="teamshot"><a href="prototype.html"><img src="team.png" alt="The reviewer ticks two problems and the shop’s phone shows the same two items, with what was seen and what is needed" width="2160" height="1448"></a><figcaption>The reviewer ticks two problems, and the shop sees only those two. The shop and its details are made up.</figcaption></figure>
-  <p class="fine" style="margin-top:16px">A concept I built to show the idea, not Razorpay’s real product or data. It hasn’t been tested with merchants.</p>
-</section>
-
-<section>
-  <h2>Why I picked this</h2>
-  <p>I read 189 low-star Play Store reviews from 1 Jan to 27 Dec 2026, in a single pass. People who write these aren’t typical merchants, so the counts show a pattern, not how often it happens.</p>
-  <div class="kpis stats" style="margin-top:32px">
-  <div class="kpi"><b>33</b><span>of the 189 are about signing up, KYC or getting activated</span></div>
-  <div class="kpi"><b>5</b><span>of those say they paid first and were then rejected</span></div>
-  <div class="kpi"><b>4</b><span>say they couldn’t tell what was wrong, or couldn’t correct it</span></div>
-  </div>
-  <p class="note">Reviews with one to three stars and more than a few words. Each count is “at least”. All 33 have a public reply from Razorpay.</p>
-  <div class="tablewrap wide"><table><thead><tr><th>Your public pages</th><th>What they say, checked on 28 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
-  <tr><td>Account set-up guide</td><td data-l="Says">Business category is confirmed after the identity proof. I found no warning there for a business you can’t support.</td><td data-l="Can’t tell">Whether the app follows the same order today</td></tr>
-  <tr><td>Terms, and the KYC document list</td><td data-l="Says">Which businesses you don’t accept, and which certificate each kind of business needs</td><td data-l="Can’t tell">How far partner banks differ from that list</td></tr>
-  <tr><td>Onboarding API for partners</td><td data-l="Says">Only the items that need fixing are flagged, each with a reason</td><td data-l="Can’t tell">Whether a shop that signs up on its own gets the same</td></tr>
-  <tr><td>90-day offer terms</td><td data-l="Says">A ₹199 KYC fee, plus tax, may be charged</td><td data-l="Can’t tell">Exactly when, and whether it’s ever returned</td></tr>
-  </tbody></table></div>
-  <p class="note">You’re already making sign-up faster, with central KYC records and Agentic Onboarding. So I wouldn’t start there.</p>
-</section>
-
-<section>
-  <h2>What else I considered</h2>
-  <div class="probs">
-  <div class="top"><b>The “no” comes late, or doesn’t say what’s wrong</b><dl><dt>Who it hurts</dt><dd>Small businesses that can’t tell from a legal list whether they qualify</dd><dt>Why first</dt><dd>One small team can test it, and it uses lists you already publish.</dd></dl></div>
-  <div><b>A working account is restricted without a clear reason</b><dl><dt>Who it hurts</dt><dd>Businesses already taking payments. At least 7 of the 93 low-star reviews since July.</dd><dt>Why not first</dt><dd>It hurts more, but Risk and Legal decide what can be said. I’d go there next.</dd></dl></div>
-  <div><b>A payout is late or held</b><dl><dt>Who it hurts</dt><dd>Businesses that need that week’s sales. At least 15 of the same 93.</dd><dt>Why not first</dt><dd>The cause may sit with a bank, and I can’t see it from outside.</dd></dl></div>
-  </div>
-</section>
-
-<section>
-  <h2>My first 6 months</h2>
-  <div class="plan">
-  <div><span class="when">Months 1–2</span><b>Find out how big it is</b><ul><li>Sit with the people who review applications, and with support</li><li>Go through the last 90 days: who paid, who was turned down for what they sell, and what they told us at the start</li><li>Agree with Risk and Compliance which reasons can be named</li></ul><p class="done">Done when: we know if the early check is worth building. If few businesses are affected, I’d drop it and keep the fix list</p></div>
-  <div><span class="when">Months 3–4</span><b>Test it without showing anyone</b><ul><li>Run the early check on past applications</li><li>Count the late rejections it would have caught, and the good businesses it would have stopped by mistake</li><li>Have a person read every mistake, because old categories may be wrong too</li></ul><p class="done">Done when: the mistakes are few enough for Risk and Compliance to agree to a live test</p></div>
-  <div><span class="when">Months 5–6</span><b>Show it to a few</b><ul><li>Turn it on for a small share of new sign-ups, with the pass and stop levels agreed first</li><li>Offer the fix list to shops that sign up on their own</li><li>Start on what a restricted business gets told</li></ul><p class="done">Done when: we can say if fewer businesses pay and then hear “no”, without losing good ones</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>How I’d know it worked</h2>
-  <div class="measure">
-    <div><span class="lbl">Main metric</span><p>Of the businesses that pay the fee, the share later turned down for what they sell.</p></div>
-    <div><span class="lbl">Must not get worse</span><p>Good businesses stopped by mistake, sign-ups finished, and risky businesses getting through.</p></div>
-    <div><span class="lbl">Does it matter?</span><p>Time and documents spent before a “no”, problems fixed in one round, and new accounts opened after a rejection.</p></div>
-  </div>
-  <p class="note">The main metric will fall just because the “no” moves earlier. That’s why I’d also count everyone who starts, not only those who pay.</p>
-</section>
-
-<section>
-  <h2>Four fair questions</h2>
-  <dl class="asks">
-    <dt>Won’t dishonest businesses just pick a safer category?</dt>
-    <dd>Some will, and they can today. So the early check only repeats your public list and never touches risk signals. The first answer is kept, a changed answer goes to a person, and every later check still runs. It saves honest shops a wasted fee. It isn’t a fraud control.</dd>
-    <dt>What about personal data?</dt>
-    <dd>A shop you can’t support leaves without giving its PAN, identity proof or bank details. You’d still hold a phone number, an email and its answer, so it should know for how long. Messages never show a PAN, Aadhaar or account number. India’s main data protection duties start on 13 May 2027. Legal and Compliance would need to confirm the details, so I’d involve them from the first week.</dd>
-    <dt>Doesn’t Agentic Onboarding solve this?</dt>
-    <dd>It may solve part of it. Your blog says it works out the category from a website. I’d add what comes next: saying “we can’t support this” before the fee, and a path for shops with no website.</dd>
-    <dt>What would make you stop?</dt>
-    <dd>If very few businesses pay and are then turned down for what they sell, if the check stops good businesses too often, or if the public list is too far from what partner banks really accept.</dd>
-  </dl>
-</section>
-
-<section>
-  <h2>Why me</h2>
-  <p>I work on KYC from the lender’s side. At Mercedes-Benz India I specified what happens when an automatic PAN, Aadhaar or company check fails in a new loan system: a person takes over, so the application doesn’t get stuck. It has been tested in user acceptance testing and isn’t live yet. I also proposed how the system reads KYC documents, which the team adopted, and worked with Risk and Compliance on KYC, consent and audit-trail requirements.</p>
-  <p>On my own, I tested when software can be trusted to read a PAN or Aadhaar document and when a person should look, using 72 test uploads. I haven’t worked on payments, signing up merchants or merchant risk before, which is why my plan starts with the people who do.</p>
-  <div class="next">
-    <a href="../../case/ai-kyc-eval.html"><span class="mono">Closest project</span><b>When should a lender trust AI to read KYC documents?</b></a>
-    <a href="../../case/kyc-recovery-study.html"><span class="mono">Also relevant</span><b>The KYC recovery gap: helping blocked customers get unstuck</b></a>
-  </div>
-</section>
-
-</main>
-<footer>Concept by Sreelakshmi Prakash, not affiliated with Razorpay. Based on public information as of 28 Dec 2026.</footer>
+<body>
+<div class="top"><div class="w fold">
+<nav aria-label="Site"><a href="../../">Sreelakshmi Prakash</a><span>My first 6 months at Razorpay</span><a href="../../#work">My other work</a><a href="../../#contact">Contact</a></nav>
+<header class="hero"><div><h1>Say “we can’t support this” before taking the fee</h1><p class="lede">Some small businesses pay for KYC, and only then hear that Razorpay can’t support what they sell. Here, that question comes first, before any fee or ID.</p><p class="own">My own concept, not affiliated with Razorpay.</p><div class="btns"><a class="btn" href="prototype.html">Try the prototype</a><a class="btn o" href="../../">My portfolio</a></div></div><div class="shop" id="shop" data-v="no"><div class="asks2"><p>What will customers pay you for?</p><div class="seg" role="group" aria-label="What will customers pay you for?"><button type="button" data-k="hookah" aria-pressed="true">Hookah</button><button type="button" data-k="cakes" aria-pressed="false">Cakes</button><button type="button" data-k="candles" aria-pressed="false">Candles</button></div></div>
+<div class="front"><div class="sg"><b id="n">Hookah Point</b><span id="o">Can’t open</span></div><div class="bay" aria-hidden="true"><p>Not open yet</p><div class="sht"></div></div>
+<div class="say" aria-live="polite"><strong id="t">We can’t take payments for tobacco or hookah</strong><p id="p">It’s on the list of businesses Razorpay can’t accept today.</p><dl><div><dt>Fee paid</dt><dd id="f">Nothing</dd></div><div><dt>ID shared</dt><dd id="i">None</dd></div></dl></div></div></div></header>
 </div>
+<dl class="why"><div><dt>What it asks of people</dt><dd>One question the shop answers anyway, moved to the start.</dd></div><div><dt>If they ignore it</dt><dd>They can’t miss it, because sign-up already needs the answer.</dd></div><div><dt>Why it’s worth it</dt><dd>Less time spent checking shops that were always going to be turned down, and nobody pays to hear “no”.</dd></div></dl>
+</div>
+<div class="w by"><p>By Sreelakshmi Prakash. Based on public reviews, Razorpay’s help pages and terms, and RBI’s rules, checked 28 Dec 2026. The cases are made up, and nothing has been tested with customers yet.</p></div>
+<main>
+<section><div class="w"><h2>Why I picked this</h2><p>I read 189 low-star Play Store reviews from 1 Jan to 27 Dec 2026, in a single pass. People who write these aren’t typical merchants, so the counts show a pattern, not how often it happens.</p><div class="figs"><p><b>33</b> of the 189 are about signing up, KYC or getting activated</p><p><b>5</b> of those say they paid first and were then rejected</p><p><b>4</b> say they couldn’t tell what was wrong, or couldn’t correct it</p></div><p class="note">Reviews with one to three stars and more than a few words. Each count is “at least”. All 33 have a public reply from Razorpay.</p><table><thead><tr><th>Your public pages</th><th>What they say, checked on 28 Dec 2026</th><th>What I can’t tell</th></tr></thead><tbody>
+<tr><td>Account set-up guide</td><td data-l="Says">Business category is confirmed after the identity proof. I found no warning there for a business you can’t support.</td><td data-l="Can’t tell">Whether the app follows the same order today</td></tr>
+<tr><td>Terms, and the KYC document list</td><td data-l="Says">Which businesses you don’t accept, and which certificate each kind of business needs</td><td data-l="Can’t tell">How far partner banks differ from that list</td></tr>
+<tr><td>Onboarding API for partners</td><td data-l="Says">Only the items that need fixing are flagged, each with a reason</td><td data-l="Can’t tell">Whether a shop that signs up on its own gets the same</td></tr>
+<tr><td>90-day offer terms</td><td data-l="Says">A ₹199 KYC fee, plus tax, may be charged</td><td data-l="Can’t tell">Exactly when, and whether it’s ever returned</td></tr>
+</tbody></table><p class="note">You’re already making sign-up faster, with central KYC records and Agentic Onboarding. So I wouldn’t start there.</p></div></section><section><div class="w"><h2>What else I considered</h2><div class="pb"><article><h3>The “no” comes late, or doesn’t say what’s wrong</h3><dl><div><dt>Who it hurts</dt><dd>Small businesses that can’t tell from a legal list whether they qualify</dd></div><div><dt>Why first</dt><dd>One small team can test it, and it uses lists you already publish.</dd></div></dl></article><aside><div><h3>A working account is restricted without a clear reason</h3><dl><div><dt>Who it hurts</dt><dd>Businesses already taking payments. At least 7 of the 93 low-star reviews since July.</dd></div><div><dt>Why not first</dt><dd>It hurts more, but Risk and Legal decide what can be said. I’d go there next.</dd></div></dl></div><div><h3>A payout is late or held</h3><dl><div><dt>Who it hurts</dt><dd>Businesses that need that week’s sales. At least 15 of the same 93.</dd></div><div><dt>Why not first</dt><dd>The cause may sit with a bank, and I can’t see it from outside.</dd></div></dl></div></aside></div></div></section><div class="band"><div class="w"><h2>The prototype</h2><div class="prog"><div class="tx"><p>Three small shops sign up. The candle shop can go ahead. The baker is told which food licence she needs before she pays. The hookah shop hears “we can’t support this” while it has still paid nothing and shared no ID.</p><p>The shop’s shutter only goes all the way up when every check is done. Until then the screen says “you’re not approved”, and what the fee does and doesn’t buy.</p><p>Then play the reviewer: tick what’s wrong and watch what the shop sees. Ordinary mistakes get an exact reason. A fraud or risk check gets a general one, so nobody learns how to beat it.</p><a class="btn" href="prototype.html">Click through it</a><p class="fine">A concept I built to show the idea, not Razorpay’s real product or data. It hasn’t been tested with merchants.</p></div><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="prototype.png" width="688" height="1448" alt="Phone screen: we can’t take payments for tobacco or hookah. You haven’t paid, and you haven’t shared any ID."></a><figcaption>Hookah Point hears “no” first. A made-up shop.</figcaption></figure><figure><a class="im" href="prototype.html" aria-label="Open the prototype"><img src="fix.png" width="688" height="1450" alt="The reviewer ticks two problems and the shop’s phone shows the same two items, with what was seen and what is needed"></a><figcaption>The reviewer ticks two problems, and the shop sees only those two. The shop and its details are made up.</figcaption></figure></div></div></div><section><div class="w"><h2>My first 6 months</h2><div class="pl cols"><div><h3><span class="m">Months 1–2</span><br>Find out how big it is</h3><ul><li>Sit with the people who review applications, and with support</li><li>Go through the last 90 days: who paid, who was turned down for what they sell, and what they told us at the start</li><li>Agree with Risk and Compliance which reasons can be named</li></ul><p class="dn">Done when: we know if the early check is worth building. If few businesses are affected, I’d drop it and keep the fix list</p></div><div><h3><span class="m">Months 3–4</span><br>Test it without showing anyone</h3><ul><li>Run the early check on past applications</li><li>Count the late rejections it would have caught, and the good businesses it would have stopped by mistake</li><li>Have a person read every mistake, because old categories may be wrong too</li></ul><p class="dn">Done when: the mistakes are few enough for Risk and Compliance to agree to a live test</p></div><div><h3><span class="m">Months 5–6</span><br>Show it to a few</h3><ul><li>Turn it on for a small share of new sign-ups, with the pass and stop levels agreed first</li><li>Offer the fix list to shops that sign up on their own</li><li>Start on what a restricted business gets told</li></ul><p class="dn">Done when: we can say if fewer businesses pay and then hear “no”, without losing good ones</p></div></div></div></section><section><div class="w"><h2>How I’d know it worked</h2><div class="ms"><p class="big"><b>Main metric</b><span>Of the businesses that pay the fee, the share later turned down for what they sell.</span></p><div class="sm"><p><b>Must not get worse</b><span>Good businesses stopped by mistake, sign-ups finished, and risky businesses getting through.</span></p><p><b>Does it matter?</b><span>Time and documents spent before a “no”, problems fixed in one round, and new accounts opened after a rejection.</span></p></div></div><p class="note">The main metric will fall just because the “no” moves earlier. That’s why I’d also count everyone who starts, not only those who pay.</p></div></section><section><div class="w"><h2>Four fair questions</h2><dl class="qa"><div><dt>Won’t dishonest businesses just pick a safer category?</dt><dd>Some will, and they can today. So the early check only repeats your public list and never touches risk signals. The first answer is kept, a changed answer goes to a person, and every later check still runs. It saves honest shops a wasted fee. It isn’t a fraud control.</dd></div><div><dt>What about personal data?</dt><dd>A shop you can’t support leaves without giving its PAN, identity proof or bank details. You’d still hold a phone number, an email and its answer, so it should know for how long. Messages never show a PAN, Aadhaar or account number. India’s main data protection duties start on 13 May 2027. Legal and Compliance would need to confirm the details, so I’d involve them from the first week.</dd></div><div><dt>Doesn’t Agentic Onboarding solve this?</dt><dd>It may solve part of it. Your blog says it works out the category from a website. I’d add what comes next: saying “we can’t support this” before the fee, and a path for shops with no website.</dd></div><div><dt>What would make you stop?</dt><dd>If very few businesses pay and are then turned down for what they sell, if the check stops good businesses too often, or if the public list is too far from what partner banks really accept.</dd></div></dl></div></section>
+<section class="me"><div class="w"><h2>Why me</h2><div><p>I work on KYC from the lender’s side. At Mercedes-Benz India I specified what happens when an automatic PAN, Aadhaar or company check fails in a new loan system: a person takes over, so the application doesn’t get stuck. It has been tested in user acceptance testing and isn’t live yet. I also proposed how the system reads KYC documents, which the team adopted, and worked with Risk and Compliance on KYC, consent and audit-trail requirements.</p><p>On my own, I tested when software can be trusted to read a PAN or Aadhaar document and when a person should look, using 72 test uploads. I haven’t worked on payments, signing up merchants or merchant risk before, which is why my plan starts with the people who do.</p><div class="btns"><a class="btn" href="../../#contact">Get in touch</a></div><div class="nx"><a href="../../case/ai-kyc-eval.html"><b>When should a lender trust AI to read KYC documents?</b><span>Closest project</span></a><a href="../../case/kyc-recovery-study.html"><b>The KYC recovery gap: helping blocked customers get unstuck</b><span>Also relevant</span></a></div></div></div></section>
+</main>
+<footer class="w">Concept by Sreelakshmi Prakash, not affiliated with Razorpay. Based on public information as of 28 Dec 2026.</footer>
+<script>
+(function(){var s=document.getElementById('shop'),g=function(i){return document.getElementById(i)},T={hookah:['no','Hookah Point','Can’t open','We can’t take payments for tobacco or hookah','It’s on the list of businesses Razorpay can’t accept today.'],cakes:['lic','Meera’s Oven','Not open yet','For food, first send your FSSAI licence','A person checks it before you pay. The licence alone doesn’t mean you’re approved.'],candles:['go','Little Wick','Not open yet','You’re not approved. We still need to check 3 things','Your identity, bank account and shop. ₹234.82, paid once, pays for the checks.']};
+s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=T[b.dataset.k];s.dataset.v=t[0];s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});['n','o','t','p'].forEach(function(i,k){g(i).textContent=t[k+1]})})})();
+</script>
 </body>
 </html>
